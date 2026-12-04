@@ -1,0 +1,138 @@
+    <section class="legal">
+      <div class="enveloppe">
+        <div class="colonne" style="max-width:720px">
+          <p class="fil"><a href="index.html">← Revenir au livre</a></p>
+          <h1>Ta commande</h1>
+
+          <ol class="etapes">
+            <li aria-current="step"><span class="n">1</span> Récapitulatif</li>
+            <li><span class="n">2</span> Modifier si besoin</li>
+            <li><span class="n">3</span> Confirmation</li>
+          </ol>
+
+          <!-- ÉTAPE 1 — récapitulatif détaillé avec le prix total -->
+          <h2 class="filet">1. Ce que tu commandes</h2>
+          <div class="carte r-douce" style="margin-bottom:12px">
+            <table class="recap">
+              <caption class="visuellement-cache">Récapitulatif détaillé de la commande</caption>
+              <thead>
+                <tr><th scope="col">Article</th><th scope="col" class="montant">Prix</th></tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>
+                    <strong>Plaisir planifié</strong> — livre numérique, 73&nbsp;pages<br>
+                    <span class="note">PDF (A4, sommaire cliquable) et EPUB pour Kindle</span>
+                  </td>
+                  <td class="montant nombre">compris</td>
+                </tr>
+                <tr>
+                  <td>
+                    <strong>Les 7 outils</strong><br>
+                    <span class="note">Tableur budget, checklist, plan sur 30&nbsp;jours, templates
+                      d'enveloppes, simulateur d'intérêts composés, tracker d'objectifs, audit des
+                      abonnements — deux tableurs <code>.xlsx</code> et cinq fiches PDF, en version
+                      vierge et en version remplie</span>
+                  </td>
+                  <td class="montant nombre">compris</td>
+                </tr>
+                <tr>
+                  <td>Livraison électronique, immédiate</td>
+                  <td class="montant nombre">0,00&nbsp;€</td>
+                </tr>
+                <tr class="total">
+                  <td>Total à payer</td>
+                  <td class="montant nombre">14,90&nbsp;€</td>
+                </tr>
+              </tbody>
+            </table>
+            <p class="note" style="margin-top:14px">
+              <span class="a-completer">[À COMPLÉTER&nbsp;: mention de régime de TVA, variante imposée par les CGV §&nbsp;4]</span><br>
+              Aucun frais de livraison&nbsp;: le produit est délivré par voie électronique.
+            </p>
+          </div>
+
+          <!-- ÉTAPE 2 — possibilité de modifier -->
+          <h2 class="filet">2. Vérifie et modifie si besoin</h2>
+          <form method="post" action="/api/creer-session-paiement" id="commande"
+                data-evt-envoi="debut_checkout">
+            <p>C'est à cette adresse que partent le lien de téléchargement et la confirmation
+               de commande. Tu peux la corriger ici.</p>
+            <div class="champ">
+              <label for="email-commande">Ton adresse e-mail</label>
+              <input type="email" id="email-commande" name="email" required autocomplete="email"
+                     inputmode="email" aria-describedby="aide-commande">
+              <span class="aide" id="aide-commande">Vérifie-la&nbsp;: une faute de frappe et le livre n'arrive pas.</span>
+            </div>
+            <p class="note" style="margin-bottom:30px">
+              Pour changer le contenu de ta commande, <a href="index.html#acheter">reviens à la page du livre</a>.
+              Le livre et les 7 outils forment un seul ensemble, au prix unique de 14,90&nbsp;€.
+            </p>
+
+            <!-- ÉTAPE 3 — confirmation définitive -->
+            <h2 class="filet">3. Confirmation</h2>
+
+            <!-- Renoncement au droit de rétractation.
+                 Jamais pré-cochée. Obligatoire. Texte intégral visible, sans dépliage.
+                 Jamais fusionnée avec une acceptation des CGV. -->
+            <label class="case capitale" for="renoncement">
+              <input type="checkbox" id="renoncement" name="renoncement" value="oui" required>
+              <span>Je demande à accéder immédiatement au contenu numérique après mon paiement
+                    et je reconnais que <strong>je perds de ce fait mon droit de rétractation de
+                    14&nbsp;jours</strong>, le téléchargement valant exécution complète du contrat.</span>
+            </label>
+
+            <!-- La garantie commerciale doit être lisible en même temps que la case
+                 ci-dessus, avec la mention « indépendamment du droit de rétractation ». -->
+            <div class="garantie" style="margin-top:0">
+              <h3>Et en même temps&nbsp;: garantie commerciale 14&nbsp;jours</h3>
+              <p>Si le livre ne te sert à rien, écris-nous dans les 14&nbsp;jours suivant ton achat,
+                 à <span class="a-completer">[À COMPLÉTER&nbsp;: e-mail]</span>, en indiquant ton
+                 numéro de commande. Nous te remboursons intégralement, sans te demander de
+                 justification et sans condition. Tu n'as rien à renvoyer&nbsp;: les fichiers
+                 restent chez toi.</p>
+              <p style="margin-top:10px">Cette garantie est accordée par le vendeur,
+                 <strong>indépendamment du droit de rétractation et de son exception</strong>.</p>
+              <p class="note" style="margin-top:10px">Autrement dit&nbsp;: la case ci-dessus est une
+                 règle de droit — en téléchargeant tout de suite, tu renonces au délai légal. La
+                 garantie est un engagement du vendeur, qui te rend ces 14&nbsp;jours. Les deux
+                 coexistent. Le détail est dans les
+                 <a href="cgv.html">conditions générales de vente</a> (articles 8 et 9) et dans la
+                 <a href="remboursement.html">politique de remboursement</a>.</p>
+            </div>
+
+            <p class="note">En validant ta commande, tu acceptes les
+               <a href="cgv.html">conditions générales de vente</a> dans leur version en ligne
+               ce jour. Tu en reçois une copie avec ta confirmation de commande.</p>
+
+            {{AVERTISSEMENT}}
+
+            <div style="margin-top:24px">
+              <button type="submit" class="bouton large" data-evt="clic_commande_finale">
+                Commande avec obligation de paiement — 14,90&nbsp;€
+              </button>
+            </div>
+            <p class="note" style="margin-top:14px">
+              Paiement sécurisé par Stripe. Tu es redirigé vers la page de paiement de Stripe&nbsp;:
+              aucune donnée de carte ne transite par nous et nous ne les conservons pas.</p>
+          </form>
+
+          <!-- Information RGPD au point de collecte, adaptée à la finalité de la vente. -->
+          <div class="mention-rgpd">
+            <p>Ton adresse e-mail, ton numéro de commande, le produit acheté, le montant, la date et
+               l'horodatage de ton renoncement au droit de rétractation sont traités par
+               <span class="a-completer">[À COMPLÉTER&nbsp;: responsable]</span> pour exécuter la
+               vente, te livrer le fichier et assurer le service après-vente&nbsp;: la base légale
+               est l'exécution du contrat, puis l'obligation légale pour la facturation. Ces données
+               sont transmises à notre prestataire de paiement
+               <span class="a-completer">[À COMPLÉTER]</span> et à notre prestataire d'envoi
+               d'e-mails <span class="a-completer">[À COMPLÉTER]</span>. Conservation&nbsp;:
+               <span class="a-completer">[À COMPLÉTER]</span>. Tes données de carte bancaire ne nous
+               sont jamais transmises. Tu peux accéder à tes données, les rectifier, les faire
+               effacer, t'y opposer ou demander leur portabilité en écrivant à
+               <span class="a-completer">[À COMPLÉTER&nbsp;: e-mail]</span>.
+               <a href="confidentialite.html">Politique de confidentialité</a>.</p>
+          </div>
+        </div>
+      </div>
+    </section>

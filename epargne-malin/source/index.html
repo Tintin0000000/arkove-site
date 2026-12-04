@@ -1,0 +1,410 @@
+    <!-- ================================================== 10.1 Premier écran
+         Variante A — titre à gauche, couverture en volume à droite.
+         Aucune animation ici : titre, sous-titre, prix et bouton sont
+         visibles immédiatement (brief § 8). -->
+    <section class="premier-ecran">
+      <div class="enveloppe deux-colonnes">
+        <div>
+          <p class="sur-titre">Épargne Malin</p>
+          <h1>Gère ton argent<br>sans te priver</h1>
+          <p class="sous-titre">Une méthode de budget faite pour tenir, pas pour craquer au premier samedi soir.</p>
+          <p class="appui">Et une enveloppe «&nbsp;plaisir&nbsp;» que tu dépenses sans culpabiliser.</p>
+
+          <div class="bandeau-prix">
+            <span class="produit">Plaisir planifié</span>
+            <span class="note">— le livre + 7 outils</span>
+            <span class="montant">14,90&nbsp;€</span>
+            <span class="mention"><span class="a-completer">[À COMPLÉTER&nbsp;: mention de régime de TVA, variante imposée par les CGV §&nbsp;4]</span></span>
+          </div>
+
+          <ul class="jalons">
+            <li><svg class="icone" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3v12m0 0 4.5-4.5M12 15l-4.5-4.5M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>Téléchargement immédiat</li>
+            <li><svg class="icone" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H10a2 2 0 0 1 2 2 2 2 0 0 1 2-2h4.5A1.5 1.5 0 0 1 20 5.5v12a1.5 1.5 0 0 1-1.5 1.5H14a2 2 0 0 0-2 2 2 2 0 0 0-2-2H5.5A1.5 1.5 0 0 1 4 17.5zM12 6v14"/></svg>PDF et Kindle</li>
+            <li><svg class="icone" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3l7 3v5.5c0 4.2-2.9 7.9-7 9-4.1-1.1-7-4.8-7-9V6z"/><path d="M9 12l2 2 4-4.5"/></svg>Garantie 14&nbsp;jours</li>
+          </ul>
+
+          <div class="actions">
+            <a class="bouton" href="commande.html" data-evt="clic_achat_premier_ecran">Je veux la méthode — 14,90&nbsp;€</a>
+            <a class="bouton secondaire" href="extrait.html" data-evt="clic_extrait_premier_ecran">Lire un chapitre gratuitement</a>
+          </div>
+
+          <div style="margin-top:26px">
+            {{AVERTISSEMENT}}
+          </div>
+        </div>
+
+        <div class="visuel">
+          <img src="assets/img/couverture-3d-b-les-enveloppes-560.webp"
+               srcset="assets/img/couverture-3d-b-les-enveloppes-560.webp 560w, assets/img/couverture-3d-b-les-enveloppes-1100.webp 1100w"
+               sizes="(min-width: 900px) 460px, 86vw"
+               width="560" height="400" fetchpriority="high" decoding="async"
+               alt="La couverture de Plaisir planifié, en volume : quatre enveloppes de couleur sur fond crème.">
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================ 10.2 Le problème, nommé -->
+    <section class="fond-ombre">
+      <div class="enveloppe">
+        <div class="colonne revelable">
+          <h2 class="filet">Tu n'as pas un problème de volonté</h2>
+          <p class="chapeau">Tu gagnes correctement. Tu n'as pas de dettes folles. Et pourtant,
+             le 20 du mois, tu regardes ton compte et tu ne sais pas où c'est parti.</p>
+        </div>
+
+        <div class="grille trois" style="margin-top:34px">
+          <div class="carte reactive r-carnet revelable">
+            <svg class="icone" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 4h11l3 3v13H5z"/><path d="M8 10h8M8 14h5"/></svg>
+            <p style="margin-top:12px">Tu as déjà essayé de tout noter.<br><strong>Tu as tenu quelques jours.</strong></p>
+          </div>
+          <div class="carte reactive r-carnet revelable d1">
+            <svg class="icone" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l2.5 2.5"/></svg>
+            <p style="margin-top:12px">Tu as déjà décidé de «&nbsp;faire attention&nbsp;».<br><strong>Ça a marché jusqu'au premier anniversaire.</strong></p>
+          </div>
+          <div class="carte reactive r-carnet revelable d2">
+            <svg class="icone" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 8h16v10H4z"/><path d="M4 8l8-4 8 4M9 18v-4h6v4"/></svg>
+            <p style="margin-top:12px">Tu as déjà mis de l'argent de côté.<br><strong>Tu l'as repris trois semaines plus tard.</strong></p>
+          </div>
+        </div>
+
+        <div class="encadre revelable" style="margin-top:30px;max-width:72ch">
+          <p>Ce n'est pas un manque de discipline. C'est qu'une méthode qui repose sur la
+             privation ne tient jamais, parce que personne ne tient longtemps en se privant.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- =============================================== 10.3 Le retournement -->
+    <section class="fond-sombre">
+      <div class="enveloppe deux-colonnes">
+        <div class="revelable">
+          <h2 class="filet">Et si tu planifiais le plaisir au lieu de le supprimer&nbsp;?</h2>
+          <p>C'est tout le livre. Tu calcules une fois ce qui te reste vraiment pour vivre.
+             Tu le répartis dans quatre enveloppes. Et l'une d'elles, tu la dépenses
+             <strong>entièrement</strong>, pour toi, sans y repenser.</p>
+          <p>La culpabilité disparaît non pas parce que tu dépenses moins, mais parce que
+             tu sais que cette dépense était prévue.</p>
+        </div>
+        <div class="visuel revelable">
+          <!-- Le schéma SVG des quatre enveloppes annoncé au brief § 10.3 n'a pas été
+               fourni. Rendu ici en HTML/CSS avec la palette imposée, sans générer
+               d'image. À remplacer par le SVG dès que Quentin le transmet. -->
+          <div class="enveloppes-schema" role="img"
+               aria-label="Schéma : quatre enveloppes de tailles décroissantes, nommées quotidien, plaisir, projets et imprévus.">
+            <div class="col"><div class="barre e1"></div><span class="etiquette" aria-hidden="true">quotidien</span></div>
+            <div class="col"><div class="barre e2"></div><span class="etiquette" aria-hidden="true">plaisir</span></div>
+            <div class="col"><div class="barre e3"></div><span class="etiquette" aria-hidden="true">projets</span></div>
+            <div class="col"><div class="barre e4"></div><span class="etiquette" aria-hidden="true">imprévus</span></div>
+          </div>
+          <p class="petit" style="margin-top:18px;text-align:center;color:#C3BBAD">
+            <span class="a-completer">[À COMPLÉTER&nbsp;: schéma SVG des quatre enveloppes, annoncé au brief §&nbsp;10.3 mais non fourni]</span>
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================= 10.4 Ce que tu sais faire -->
+    <section>
+      <div class="enveloppe">
+        <div class="colonne revelable">
+          <p class="sur-titre">Ce que tu sais faire après</p>
+          <h2 class="filet">Quatre choses concrètes, dans cet ordre</h2>
+        </div>
+
+        <div class="grille quatre" style="margin-top:30px">
+          <div class="carte reactive r-douce revelable">
+            <span class="puce-numero" aria-hidden="true">1</span>
+            <h3 style="margin-top:14px">Ce soir, en trois minutes</h3>
+            <p>Tu connais le seul chiffre qui rend tout le reste calculable&nbsp;:
+               ce qui te reste vraiment pour vivre.</p>
+          </div>
+          <div class="carte reactive r-douce revelable d1">
+            <span class="puce-numero" aria-hidden="true">2</span>
+            <h3 style="margin-top:14px">Le même soir, en six minutes</h3>
+            <p>Tu as repéré ce que tu paies chaque mois sans y penser, et tu sais quoi en
+               faire&nbsp;: garder, négocier, arrêter.</p>
+          </div>
+          <div class="carte reactive r-douce revelable d2">
+            <span class="puce-numero" aria-hidden="true">3</span>
+            <h3 style="margin-top:14px">Dès ton prochain salaire</h3>
+            <p>Ton épargne part automatiquement, avant que tu puisses y toucher.
+               Tu n'as plus de décision à prendre.</p>
+          </div>
+          <div class="carte reactive r-douce revelable d3">
+            <span class="puce-numero" aria-hidden="true">4</span>
+            <h3 style="margin-top:14px">Au bout de quelques mois</h3>
+            <p>Tu as commencé ton matelas de sécurité par paliers, à ton rythme, et tu sais
+               ce que sont un livret réglementé, une assurance-vie et un PEA.
+               Sans que personne ne t'ait rien vendu.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================================================== 10.5 Le sommaire -->
+    <section class="fond-ombre" id="le-livre">
+      <div class="enveloppe deux-colonnes visuel-gauche">
+        <div class="visuel revelable">
+          <img src="assets/img/b-les-enveloppes-440.webp"
+               srcset="assets/img/b-les-enveloppes-440.webp 440w, assets/img/b-les-enveloppes-880.webp 880w"
+               sizes="(min-width: 900px) 360px, 70vw"
+               width="440" height="704" loading="lazy" decoding="async"
+               alt="La couverture de Plaisir planifié à plat.">
+        </div>
+        <div class="revelable">
+          <p class="sur-titre">Le sommaire</p>
+          <h2 class="filet">Dix chapitres, dans l'ordre où ça se fait</h2>
+          <ol class="sommaire">
+            <li><span>Ton argent ne file pas par hasard</span></li>
+            <li><span>Ce qui te reste vraiment pour vivre ta vie</span></li>
+            <li><span>Les abonnements que tu paies sans le savoir</span></li>
+            <li><span>Tes quatre enveloppes (sans une seule espèce)</span></li>
+            <li><span>L'enveloppe plaisir</span></li>
+            <li><span>Le rituel du jour de paie</span></li>
+            <li><span>Quand ça dérape</span></li>
+            <li><span>20&nbsp;€ par mois, c'est déjà gagné</span></li>
+            <li><span>Ton matelas de sécurité</span></li>
+            <li><span>Ce que c'est, sans rien te vendre</span></li>
+          </ol>
+
+          <div class="encadre ocre" style="margin-top:26px">
+            <p><strong>73&nbsp;pages</strong>, une heure de lecture. Lisible en une soirée,
+               agissable dès demain. Chaque chapitre contient une action concrète&nbsp;:
+               la version rapide se fait depuis ton téléphone en moins de dix minutes.</p>
+          </div>
+
+          <p style="margin-top:22px">
+            <a class="lien-texte" href="extrait.html" data-evt="clic_extrait_sommaire">Lire le chapitre 3 en entier, gratuitement →</a>
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================== 10.6 Les outils -->
+    <section>
+      <div class="enveloppe">
+        <div class="colonne revelable">
+          <p class="sur-titre">Les outils</p>
+          <h2 class="filet">Le livre explique. Les outils font le travail.</h2>
+        </div>
+
+        <div class="grille trois" style="margin-top:32px">
+
+          <article class="carte reactive r-carnet revelable">
+            <!-- tableur.png n'a pas été fournie : c'est un .xlsx, il n'en existe pas de
+                 capture automatique. Aucun visuel de substitution n'est utilisé. -->
+            <div style="background:var(--creme-ombre);border:1px dashed rgba(137,109,62,.55);border-radius:8px;padding:28px 18px;text-align:center;margin-bottom:18px">
+              <svg class="icone or" viewBox="0 0 24 24" aria-hidden="true" focusable="false" style="width:34px;height:34px;margin:0 auto"><path d="M4 5h16v14H4z"/><path d="M4 9.5h16M4 14.5h16M9.5 5v14M15 5v14"/></svg>
+              <p class="petit" style="margin:12px 0 0;color:var(--encre-douce)">
+                <span class="a-completer">[À COMPLÉTER&nbsp;: capture du tableur budget — fichier tableur.png non fourni]</span>
+              </p>
+            </div>
+            <h3>Le tableur budget</h3>
+            <p>Tu saisis tes chiffres, il calcule tes quatre enveloppes, suit ton mois et
+               te prévient quand tu dépasses. Fourni en version vierge et en version
+               remplie en exemple, au format <code>.xlsx</code>, avec la marche à suivre
+               pour l'importer dans Google&nbsp;Sheets.</p>
+            <p class="note"><span class="a-completer">[À COMPLÉTER&nbsp;: logiciels réellement testés]</span></p>
+          </article>
+
+          <article class="carte reactive r-carnet revelable d1">
+            <img src="assets/img/outil-3-520.webp"
+                 srcset="assets/img/outil-3-520.webp 520w, assets/img/outil-3-1040.webp 1040w"
+                 sizes="(min-width: 1000px) 320px, 86vw"
+                 width="520" height="736" loading="lazy" decoding="async"
+                 style="border-radius:6px;border:1px solid rgba(43,42,40,.1);margin-bottom:18px"
+                 alt="La fiche « Mon plan sur 30 jours » remplie : une action cochable par jour, avec sa durée.">
+            <h3>Le plan sur 30&nbsp;jours</h3>
+            <p>Une action par jour, un quart d'heure en général et jamais plus de
+               vingt-cinq minutes. Six jours ne demandent rien. Tu n'as pas à décider par
+               où commencer.</p>
+          </article>
+
+          <article class="carte reactive r-carnet revelable d2">
+            <img src="assets/img/outil-7-520.webp"
+                 srcset="assets/img/outil-7-520.webp 520w, assets/img/outil-7-1040.webp 1040w"
+                 sizes="(min-width: 1000px) 320px, 86vw"
+                 width="520" height="736" loading="lazy" decoding="async"
+                 style="border-radius:6px;border:1px solid rgba(43,42,40,.1);margin-bottom:18px"
+                 alt="La fiche « Mon audit des abonnements » remplie : un tableau de lignes à garder, négocier ou arrêter.">
+            <h3>L'audit des abonnements</h3>
+            <p>La fiche et le script de négociation qui vont avec le chapitre 3.</p>
+          </article>
+        </div>
+
+        <div class="deux-colonnes" style="margin-top:40px">
+          <div class="revelable">
+            <div class="encadre">
+              <p><strong>Et quatre autres&nbsp;:</strong> templates d'enveloppes, simulateur
+                 d'intérêts composés, tracker d'objectifs, checklist de mise en place.</p>
+            </div>
+            <p style="margin-top:20px">Chaque outil existe en version vierge et en version remplie en exemple.
+               Les fiches sont des PDF dont les lignes et les cases sont assez grandes pour
+               être annotées au doigt sur un écran&nbsp;: pas besoin d'imprimante.</p>
+            <p class="note">Deux tableurs <code>.xlsx</code> (budget, simulateur) et cinq fiches PDF.</p>
+          </div>
+          <div class="visuel revelable d1">
+            <img src="assets/img/trio-b-les-enveloppes-760.webp"
+                 srcset="assets/img/trio-b-les-enveloppes-760.webp 760w, assets/img/trio-b-les-enveloppes-1400.webp 1400w"
+                 sizes="(min-width: 900px) 500px, 92vw"
+                 width="760" height="543" loading="lazy" decoding="async"
+                 alt="Plaisir planifié sur trois supports : la version à imprimer, la tablette et le téléphone.">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================== 10.7 Qui écrit -->
+    <section class="fond-ombre serre">
+      <div class="enveloppe">
+        <div class="colonne revelable">
+          <p class="sur-titre">Qui écrit</p>
+          <h2 class="filet">Qui te parle</h2>
+          <p><span class="a-completer">[À COMPLÉTER&nbsp;: prénom]</span>, alternant en Bachelor
+             Banque &amp; Assurance. Je ne suis pas conseiller financier. Je ne te recommande
+             aucun produit financier et je ne touche aucune commission.</p>
+          <p>J'ai écrit la méthode que j'aurais voulu trouver&nbsp;: pas de jargon, pas de
+             promesse de richesse, pas de produit à te recommander. Juste ce qui marche
+             quand on gagne un salaire normal et qu'on veut continuer à sortir le samedi.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- =============================================== 10.8 Prix et achat -->
+    <section id="acheter">
+      <div class="enveloppe deux-colonnes">
+        <div class="revelable">
+          <div class="carte-prix">
+            <p class="sur-titre" style="margin-bottom:6px">Le livre et les 7 outils</p>
+            <p class="montant nombre">14,90&nbsp;€</p>
+            <p class="note" style="margin-bottom:0">
+              <span class="a-completer">[À COMPLÉTER&nbsp;: mention de régime de TVA, variante imposée par les CGV §&nbsp;4]</span>
+            </p>
+
+            <ul class="inclus">
+              <li><svg class="icone" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12.5 10 17l9-10"/></svg>
+                  <span><strong>Plaisir planifié</strong> — 73&nbsp;pages, en PDF pour lire sur écran ou imprimer, et en EPUB pour Kindle.</span></li>
+              <li><svg class="icone" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12.5 10 17l9-10"/></svg>
+                  <span><strong>Les 7 outils</strong> — deux tableurs <code>.xlsx</code> et cinq fiches PDF, en version vierge et en version remplie.</span></li>
+              <li><svg class="icone" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12.5 10 17l9-10"/></svg>
+                  <span>Téléchargement immédiat après paiement.</span></li>
+            </ul>
+
+            <div class="garantie">
+              <h3>Garantie commerciale 14&nbsp;jours</h3>
+              <p>Si le livre ne te sert à rien, écris-nous dans les 14&nbsp;jours suivant ton
+                 achat, à <span class="a-completer">[À COMPLÉTER&nbsp;: e-mail]</span>, en
+                 indiquant ton numéro de commande. Nous te remboursons intégralement, sans te
+                 demander de justification et sans condition. Tu n'as rien à renvoyer&nbsp;:
+                 les fichiers restent chez toi.</p>
+              <p style="margin-top:10px">Cette garantie est accordée par le vendeur,
+                 indépendamment du droit de rétractation et de son exception.</p>
+            </div>
+
+            {{AVERTISSEMENT}}
+
+            <div style="margin-top:22px">
+              <a class="bouton large" href="commande.html" data-evt="clic_achat_principal">Commander — 14,90&nbsp;€</a>
+            </div>
+            <p class="note" style="margin-top:14px">Paiement sécurisé par Stripe.
+               Aucune donnée de carte ne transite par nous.</p>
+          </div>
+        </div>
+
+        <div class="visuel revelable d1">
+          <img src="assets/img/tablette-b-les-enveloppes-560.webp"
+               srcset="assets/img/tablette-b-les-enveloppes-560.webp 560w, assets/img/tablette-b-les-enveloppes-1100.webp 1100w"
+               sizes="(min-width: 900px) 460px, 88vw"
+               width="560" height="400" loading="lazy" decoding="async"
+               alt="Plaisir planifié ouvert sur une tablette.">
+          <img src="assets/img/telephone-b-les-enveloppes-440.webp"
+               srcset="assets/img/telephone-b-les-enveloppes-440.webp 440w, assets/img/telephone-b-les-enveloppes-880.webp 880w"
+               sizes="(min-width: 900px) 320px, 66vw"
+               width="440" height="314" loading="lazy" decoding="async"
+               style="margin-top:14px;max-width:72%"
+               alt="Le même livre sur un téléphone : il se lit aussi bien en petit format.">
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================== 10.9 FAQ -->
+    <section class="fond-ombre">
+      <div class="enveloppe">
+        <div class="colonne revelable">
+          <p class="sur-titre">Questions</p>
+          <h2 class="filet">Ce qu'il faut savoir avant d'acheter</h2>
+        </div>
+
+        <div class="faq revelable" style="margin-top:26px">
+          <details>
+            <summary>C'est pour qui&nbsp;?</summary>
+            <div class="reponse"><div>
+              <p>Pour quelqu'un qui gagne un salaire, qui n'a pas de méthode, et qui ne veut
+                 pas arrêter de se faire plaisir. Si tes dépenses fixes dépassent déjà tes
+                 revenus, aucune méthode budgétaire ne résoudra ça, et ce livre ne le prétend pas.</p>
+            </div></div>
+          </details>
+          <details>
+            <summary>Je n'y connais rien, c'est trop tard&nbsp;?</summary>
+            <div class="reponse"><div>
+              <p>Non. Le livre part de zéro et n'emploie aucun terme sans l'expliquer tout de suite.</p>
+            </div></div>
+          </details>
+          <details>
+            <summary>J'ai déjà essayé de faire un budget.</summary>
+            <div class="reponse"><div>
+              <p>C'est justement le sujet du premier chapitre. La différence n'est pas la
+                 volonté, c'est la méthode.</p>
+            </div></div>
+          </details>
+          <details>
+            <summary>Ça parle d'investissement&nbsp;?</summary>
+            <div class="reponse"><div>
+              <p>Le livre explique des <strong>catégories</strong> de placements réglementés et
+                 les risques qui vont avec. Il ne recommande aucun produit, aucun fonds, aucune
+                 banque et aucun courtier, et n'en nomme aucun. C'est un contenu éducatif, pas
+                 un conseil en investissement.</p>
+            </div></div>
+          </details>
+          <details>
+            <summary>Comment je reçois le livre&nbsp;?</summary>
+            <div class="reponse"><div>
+              <p>Par email, immédiatement après le paiement. Un lien de téléchargement
+                 personnel et temporaire. Si tu ne le reçois pas, écris-nous et on te le renvoie.</p>
+            </div></div>
+          </details>
+          <details>
+            <summary>Quels formats&nbsp;?</summary>
+            <div class="reponse"><div>
+              <p>PDF, EPUB pour Kindle, les tableurs en <code>.xlsx</code> et les fiches en PDF.</p>
+            </div></div>
+          </details>
+          <details>
+            <summary>Et si ça ne me plaît pas&nbsp;?</summary>
+            <div class="reponse"><div>
+              <p>Garantie 14&nbsp;jours, sans justification. Voir la
+                 <a href="remboursement.html">politique de remboursement</a>.</p>
+            </div></div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================= 10.10 Dernier appel -->
+    <section class="fond-sombre">
+      <div class="enveloppe">
+        <div class="colonne centre revelable" style="text-align:center">
+          <h2 class="filet" style="display:inline-block">Plaisir planifié</h2>
+          <p class="nombre" style="font-family:var(--titre);font-size:clamp(2.2rem,7vw,3rem);font-weight:700;color:var(--or);line-height:1;margin:6px 0 10px">14,90&nbsp;€</p>
+          <p>Le livre, les 7 outils, et la garantie commerciale de 14&nbsp;jours.</p>
+          <div style="margin:26px 0 0;text-align:left">
+            {{AVERTISSEMENT}}
+          </div>
+          <div class="actions" style="justify-content:center">
+            <a class="bouton large" href="commande.html" data-evt="clic_achat_dernier_appel">Commander — 14,90&nbsp;€</a>
+          </div>
+          <p class="note" style="margin-top:16px;color:#C3BBAD">
+            Ou <a href="extrait.html" data-evt="clic_extrait_dernier_appel">lis d'abord le chapitre 3, gratuitement</a>.</p>
+        </div>
+      </div>
+    </section>

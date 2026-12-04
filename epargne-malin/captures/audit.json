@@ -1,0 +1,85 @@
+{
+  "captures": [
+    "captures/390/index.webp",
+    "captures/390/variante-b.webp",
+    "captures/390/extrait.webp",
+    "captures/390/merci.webp",
+    "captures/390/commande.webp",
+    "captures/390/telechargement.webp",
+    "captures/390/mentions-legales.webp",
+    "captures/390/cgv.webp",
+    "captures/390/remboursement.webp",
+    "captures/390/confidentialite.webp",
+    "captures/390/cookies.webp",
+    "captures/390/avertissement.webp",
+    "captures/1280/index.webp",
+    "captures/1280/variante-b.webp",
+    "captures/1280/extrait.webp",
+    "captures/1280/merci.webp",
+    "captures/1280/commande.webp",
+    "captures/1280/telechargement.webp",
+    "captures/1280/mentions-legales.webp",
+    "captures/1280/cgv.webp",
+    "captures/1280/remboursement.webp",
+    "captures/1280/confidentialite.webp",
+    "captures/1280/cookies.webp",
+    "captures/1280/avertissement.webp"
+  ],
+  "debordements": [],
+  "cookies": [],
+  "sansJs": [
+    {
+      "page": "index",
+      "invisibles": 0,
+      "texteVisible": 8120,
+      "boutonPresent": true,
+      "libelleBouton": "Je veux la méthode — 14,90 €"
+    },
+    {
+      "page": "commande",
+      "invisibles": 0,
+      "texteVisible": 4820,
+      "boutonPresent": true,
+      "libelleBouton": "Commande avec obligation de paiement — 14,90 €"
+    },
+    {
+      "page": "extrait",
+      "invisibles": 0,
+      "texteVisible": 2883,
+      "boutonPresent": true,
+      "libelleBouton": "Envoie-moi le chapitre"
+    }
+  ],
+  "focus": [
+    {
+      "page": "index",
+      "arrets": 22,
+      "sansContourVisible": 0,
+      "exemplesSansContour": [],
+      "liensDansUnePhrase": 1,
+      "zonesSous44px": []
+    },
+    {
+      "page": "commande",
+      "arrets": 18,
+      "sansContourVisible": 0,
+      "exemplesSansContour": [],
+      "liensDansUnePhrase": 4,
+      "zonesSous44px": []
+    },
+    {
+      "page": "extrait",
+      "arrets": 16,
+      "sansContourVisible": 0,
+      "exemplesSansContour": [],
+      "liensDansUnePhrase": 2,
+      "zonesSous44px": []
+    }
+  ],
+  "reseau": [],
+  "stockage": {
+    "localStorage": [],
+    "sessionStorage": [],
+    "documentCookie": ""
+  }
+}

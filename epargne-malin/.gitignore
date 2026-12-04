@@ -1,0 +1,4 @@
+serveur/donnees/
+serveur/.env
+.env
+node_modules/
