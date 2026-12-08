@@ -19,7 +19,8 @@ const attendre = (ms) => new Promise((r) => setTimeout(r, ms));
   await attendre(900);
 
   const nav = await chromium.launch();
-  const rapport = { captures: [], debordements: [], cookies: [], sansJs: [], focus: [], reseau: [] };
+  const rapport = { captures: [], debordements: [], cookies: [], sansJs: [], focus: [], reseau: [],
+                    contrasteRendu: [] };
 
   try {
     /* ---------- captures 390 px et 1280 px --------------------------------- */
@@ -157,6 +158,76 @@ const attendre = (ms) => new Promise((r) => setTimeout(r, ms));
       }
       await ctx.close();
     }
+    /* ---------- contraste du texte tel qu'il est rendu --------------------- */
+    /* Les contrastes théoriques sont calculés par outils/contrastes.py à partir
+       des couples prévus. Ce passage-ci mesure ce que le navigateur affiche
+       vraiment : il attrape les cas où une règle héritée l'emporte et pose,
+       par exemple, du texte crème sur un fond crème. */
+    {
+      const ctx = await nav.newContext({ viewport: { width: 1280, height: 900 }, locale: 'fr-FR' });
+      const page = await ctx.newPage();
+      for (const p of PAGES) {
+        await page.goto(`${BASE}/${p}.html`, { waitUntil: 'networkidle' });
+        await page.evaluate(() => document.querySelectorAll('.revelable').forEach((e) => e.classList.add('revele')));
+        const r = await page.evaluate(() => {
+          const lum = (c) => {
+            const f = (v) => (v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4);
+            return 0.2126 * f(c[0] / 255) + 0.7152 * f(c[1] / 255) + 0.0722 * f(c[2] / 255);
+          };
+          const lire = (s) => { const m = s.match(/[\d.]+/g); return m ? m.slice(0, 4).map(Number) : null; };
+          const ratio = (a, b) => { const x = lum(a), y = lum(b);
+            return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05); };
+          // Fond effectif : on remonte jusqu'à un fond opaque. Un dégradé ou une
+          // image ne se lit pas ainsi : on le signale au lieu de le supposer.
+          const fond = (el) => {
+            let e = el;
+            while (e) {
+              const s = getComputedStyle(e);
+              if (s.backgroundImage !== 'none') {
+                // Un dégradé n'a pas une couleur mais un intervalle : on prend
+                // toutes ses bornes et on retiendra la pire. Toute autre image
+                // (motif, photo) reste indécise : on le dit, on ne le suppose pas.
+                const stops = s.backgroundImage.match(/rgba?\([^)]*\)/g);
+                if (/gradient/.test(s.backgroundImage) && stops && stops.length) {
+                  const cs = stops.map(lire).filter((c) => c && (c.length < 4 || c[3] > 0.95))
+                                  .map((c) => c.slice(0, 3));
+                  if (cs.length) return { couleurs: cs };
+                }
+                return { indecis: true };
+              }
+              const c = lire(s.backgroundColor);
+              if (c && (c.length < 4 || c[3] > 0.95)) return { couleur: c.slice(0, 3) };
+              e = e.parentElement;
+            }
+            return { couleur: [255, 255, 255] };
+          };
+          const echecs = [], indecis = [];
+          for (const el of document.querySelectorAll('body *')) {
+            if (['SCRIPT', 'STYLE', 'SVG', 'PATH', 'RECT'].includes(el.tagName)) continue;
+            const propre = [...el.childNodes]
+              .filter((n) => n.nodeType === 3 && n.textContent.trim().length > 1)
+              .map((n) => n.textContent.trim()).join(' ');
+            if (!propre) continue;
+            const s = getComputedStyle(el);
+            if (s.visibility === 'hidden' || s.display === 'none' || Number(s.opacity) === 0) continue;
+            if (!el.getBoundingClientRect().height) continue;
+            const t = lire(s.color); if (!t) continue;
+            const fd = fond(el);
+            const taille = parseFloat(s.fontSize);
+            const gras = Number(s.fontWeight) >= 700 || s.fontWeight === 'bold';
+            const seuil = (taille >= 24 || (gras && taille >= 18.66)) ? 3 : 4.5;
+            const ou = `${el.tagName.toLowerCase()}${el.className && typeof el.className === 'string' ? '.' + el.className.split(' ')[0] : ''}`;
+            if (fd.indecis) { indecis.push(`${ou} « ${propre.slice(0, 30)} »`); continue; }
+            const v = Math.min(...(fd.couleurs || [fd.couleur]).map((c) => ratio(t.slice(0, 3), c)));
+            if (v < seuil) echecs.push({ ou, texte: propre.slice(0, 40),
+                                         ratio: Number(v.toFixed(2)), seuil, taille });
+          }
+          return { echecs, indecis: indecis.length, exemplesIndecis: indecis.slice(0, 4) };
+        });
+        rapport.contrasteRendu.push({ page: p, ...r });
+      }
+      await ctx.close();
+    }
   } finally {
     await nav.close();
     srv.kill();
@@ -175,4 +246,7 @@ const attendre = (ms) => new Promise((r) => setTimeout(r, ms));
   console.log('Stockage local      :', JSON.stringify(rapport.stockage));
   console.log('Sans JavaScript     :', JSON.stringify(rapport.sansJs, null, 1));
   console.log('Clavier             :', JSON.stringify(rapport.focus, null, 1));
+  const sousSeuil = rapport.contrasteRendu.flatMap((p) => p.echecs.map((e) => ({ page: p.page, ...e })));
+  console.log('Contraste rendu     :', sousSeuil.length ? JSON.stringify(sousSeuil, null, 1)
+    : `aucun texte sous son seuil (${rapport.contrasteRendu.reduce((n, p) => n + p.indecis, 0)} sur fond dégradé, non calculable)`);
 })();

@@ -31,7 +31,7 @@
     {
       "page": "index",
       "invisibles": 0,
-      "texteVisible": 8120,
+      "texteVisible": 8136,
       "boutonPresent": true,
       "libelleBouton": "Je veux la méthode — 14,90 €"
     },
@@ -77,6 +77,80 @@
     }
   ],
   "reseau": [],
+  "contrasteRendu": [
+    {
+      "page": "index",
+      "echecs": [],
+      "indecis": 0,
+      "exemplesIndecis": []
+    },
+    {
+      "page": "variante-b",
+      "echecs": [],
+      "indecis": 0,
+      "exemplesIndecis": []
+    },
+    {
+      "page": "extrait",
+      "echecs": [],
+      "indecis": 0,
+      "exemplesIndecis": []
+    },
+    {
+      "page": "merci",
+      "echecs": [],
+      "indecis": 0,
+      "exemplesIndecis": []
+    },
+    {
+      "page": "commande",
+      "echecs": [],
+      "indecis": 0,
+      "exemplesIndecis": []
+    },
+    {
+      "page": "telechargement",
+      "echecs": [],
+      "indecis": 0,
+      "exemplesIndecis": []
+    },
+    {
+      "page": "mentions-legales",
+      "echecs": [],
+      "indecis": 0,
+      "exemplesIndecis": []
+    },
+    {
+      "page": "cgv",
+      "echecs": [],
+      "indecis": 0,
+      "exemplesIndecis": []
+    },
+    {
+      "page": "remboursement",
+      "echecs": [],
+      "indecis": 0,
+      "exemplesIndecis": []
+    },
+    {
+      "page": "confidentialite",
+      "echecs": [],
+      "indecis": 0,
+      "exemplesIndecis": []
+    },
+    {
+      "page": "cookies",
+      "echecs": [],
+      "indecis": 0,
+      "exemplesIndecis": []
+    },
+    {
+      "page": "avertissement",
+      "echecs": [],
+      "indecis": 0,
+      "exemplesIndecis": []
+    }
+  ],
   "stockage": {
     "localStorage": [],
     "sessionStorage": [],

@@ -18,9 +18,14 @@
 
   /* Accents */
   --or:               #E0B265;
-  --or-sombre:        #896D3E;
+  /* Les deux teintes de texte du brief § 5 ne tiennent 4,5:1 que sur --creme :
+     sur --creme-ombre, --sauge-pale, --rose-pale et --ambre-fond, elles tombent
+     entre 4,07 et 4,37. Assombries de 7 %, elles passent partout (≥ 4,60).
+     Valeurs d'origine : --or-sombre #896D3E, --terracotta-texte #B05834.
+     Voir LIVRAISON.md, « écarts par rapport au brief ». */
+  --or-sombre:        #7F653A;
   --terracotta:       #C8643B;
-  --terracotta-texte: #B05834;
+  --terracotta-texte: #A45230;
   --sauge:            #8FA98B;
   --sauge-texte:      #647661;
   --sauge-pale:       #EEF2ED;
@@ -110,7 +115,9 @@ section.serre { padding-block: clamp(36px, 6vw, 64px); }
 .fond-sombre h2, .fond-sombre h3 { color: var(--or); }
 .fond-sombre .filet::after { background-image: radial-gradient(circle, var(--or) 1.3px, transparent 1.4px); }
 .fond-sombre p { color: #E4DCCE; }
-.fond-sombre a { color: var(--or); }
+/* :not(.bouton) — sans cela cette règle l'emportait sur .bouton et posait le
+   libellé du bouton d'achat en or sur terracotta, soit 2,5:1. */
+.fond-sombre a:not(.bouton) { color: var(--or); }
 .fond-sombre :focus-visible { outline-color: var(--or); }
 
 /* -------------------------------------------------------- Typographie -- */
@@ -179,7 +186,7 @@ html.js .filet.tracee::after { transform: scaleX(1); transition: transform 500ms
   cursor: pointer;
   transition: background-color 120ms ease-out, transform 120ms ease-out, box-shadow 120ms ease-out;
 }
-.bouton:hover { background: #A5522F; border-color: #A5522F; color: #FFFFFF; transform: translateY(-1px); }
+.bouton:hover { background: #984C2D; border-color: #984C2D; color: #FFFFFF; transform: translateY(-1px); }
 .bouton:active { transform: translateY(0); }
 
 .bouton.large { width: 100%; max-width: 420px; font-size: 1.1rem; }
@@ -364,33 +371,66 @@ html.js .filet.tracee::after { transform: scaleX(1); transition: transform 500ms
 
 /* ---------------------------------------------- Schéma des enveloppes -- */
 
-.enveloppes-schema { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; align-items: end;
-                     max-width: 460px; margin: 6px auto 0; }
-.enveloppes-schema .col { text-align: center; }
-.enveloppes-schema .barre {
-  position: relative; border-radius: 6px 6px 3px 3px; margin-bottom: 10px;
-  transform-origin: bottom center;
+/* Le schéma fourni est dessiné pour un fond clair : son cadre et ses légendes
+   sont en --encre et --encre-douce, qui tombent à 1,4:1 et 2,7:1 sur le fond
+   sombre de la section. Il est donc posé sur un panneau crème. */
+.schema-plein { margin-top: clamp(28px, 4vw, 44px); }
+.schema-enveloppes { display: block; width: 100%; height: auto; }
+
+/* Les deux lignes de prose du dessin sont rendues ici, en vrai texte : dans le
+   SVG, large de 760 unités, elles tombaient à 9 px sur un téléphone. Elles
+   suivent donc les tailles de corps du brief § 6 au lieu de l'échelle du dessin.
+   Les mots sont ceux de Quentin, à l'identique. */
+.schema-cadre-titre {
+  margin: 0 0 10px;
+  font-family: var(--texte);
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: .02em;
 }
-.enveloppes-schema .barre::after {
-  content: ""; position: absolute; inset: 0 0 auto;
-  height: 42%;
-  background: linear-gradient(to bottom, rgba(255,255,255,0.34), rgba(255,255,255,0.34));
-  clip-path: polygon(0 0, 100% 0, 50% 100%);
-  border-radius: 6px 6px 0 0;
+.schema-legende {
+  margin: 14px 0 0;
+  font-family: var(--texte);
+  font-size: 16px;
+  line-height: 1.55;
+  max-width: 62ch;
 }
-.enveloppes-schema .e1 { background: var(--sauge);      height: 150px; }
-.enveloppes-schema .e2 { background: var(--terracotta); height: 126px; }
-.enveloppes-schema .e3 { background: var(--ocre);       height: 104px; }
-.enveloppes-schema .e4 { background: var(--rose);       height:  84px; }
-.enveloppes-schema .etiquette { font-size: 0.88rem; color: var(--encre); font-weight: 600; }
-/* Le schéma vit dans une section sombre : les étiquettes y prennent la couleur
-   du texte clair, sinon elles tombent à 1,2:1. */
-.fond-sombre .enveloppes-schema .etiquette { color: #E4DCCE; }
-html.js .enveloppes-schema .barre { transform: scaleY(0.04); }
-html.js .revele .enveloppes-schema .barre { transform: scaleY(1); transition: transform 700ms ease-out; }
-html.js .revele .enveloppes-schema .e2 { transition-delay: 60ms; }
-html.js .revele .enveloppes-schema .e3 { transition-delay: 120ms; }
-html.js .revele .enveloppes-schema .e4 { transition-delay: 180ms; }
+@media (min-width: 760px) {
+  .schema-cadre-titre { font-size: 16px; }
+  .schema-legende     { font-size: 17px; }
+}
+
+/* Il ne reste dans le dessin que les noms des enveloppes. Le schéma fait
+   760 unités de large : plus la place est étroite, plus ils rapetissent. Ils
+   sont donc agrandis à mesure qu'elle manque, dans la limite de ce que laisse
+   l'enveloppe « Projets », large de 104 unités seulement.
+   Spécificité volontairement supérieure à celle du <style> interne au SVG. */
+@media (max-width: 1100px) {
+  .schema-enveloppes .env { font-size: 19px; }
+  /* « imprévus » est centré sur x=731 ; au-delà de 13px il sortirait du viewBox
+     par la droite et serait rogné. Ancré par la fin, il reste dans le cadre. */
+  .schema-enveloppes .pt  { font-size: 17px; text-anchor: end; }
+}
+@media (max-width: 760px) {
+  /* Le dessin est posé à même le fond sombre : il peut prendre toute la fenêtre
+     sans découper la section, et chaque pixel gagné agrandit ses libellés. */
+  .schema-plein .schema-enveloppes { margin-inline: calc(var(--gouttiere) * -1 + 6px);
+                                     width: calc(100% + var(--gouttiere) * 2 - 12px); }
+  /* « Projets » n'a que 104 unités d'enveloppe : 25px est le dernier cran qui
+     laisse une marge de sécurité pour les replis de police les plus larges. */
+  .schema-enveloppes .env { font-size: 25px; }
+  .schema-enveloppes .pt  { font-size: 21px; }
+}
+
+/* Remplissage des enveloppes : la « jauge » autorisée au brief § 8 —
+   700 ms, ease-out, une seule fois, 60 ms d'écart, quatre éléments. */
+html.js .schema-enveloppes .env-g { transform: scaleX(0.02); transform-origin: left center;
+                                    transform-box: fill-box; }
+html.js .revele .schema-enveloppes .env-g { transform: none;
+                                            transition: transform 700ms ease-out; }
+html.js .revele .schema-enveloppes .e2 { transition-delay:  60ms; }
+html.js .revele .schema-enveloppes .e3 { transition-delay: 120ms; }
+html.js .revele .schema-enveloppes .e4 { transition-delay: 180ms; }
 
 /* ------------------------------------------------------------ Sommaire */
 
@@ -571,7 +611,7 @@ html.js .revelable.d3.revele { transition-delay: 180ms; }
 @media (prefers-reduced-motion: reduce) {
   html.js .revelable { opacity: 1; transform: none; }
   html.js .filet::after { transform: scaleX(1); }
-  html.js .enveloppes-schema .barre { transform: scaleY(1); }
+  html.js .schema-enveloppes .env-g { transform: none; }
 }
 
 /* -------------------------------------------------------------- Divers */

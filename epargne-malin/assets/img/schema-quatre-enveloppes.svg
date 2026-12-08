@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 230" role="img"
+     aria-label="Quatre enveloppes — quotidien, plaisir, projets, imprévus — qui remplissent exactement le cadre de ton argent libre, sans rien laisser en dehors.">
+  <!-- Fourni par Quentin. Deux corrections de contraste et de police, décrites
+       dans LIVRAISON.md : « Plaisir » est passé de #FBF6EE (3,65:1) à #0D0C0A
+       (4,97:1), et les replis de police du brief § 6 ont été ajoutés derrière
+       Inter, qui n'est pas chargée sur le site. Le cadre a été rentré d'une
+       unité pour que son trait ne soit pas rogné par le bord du viewBox.
+       Cette version complète, prose comprise, sert hors du site ; la page de
+       vente en inline une version recadrée, dont les deux lignes de prose sont
+       rendues en HTML pour rester lisibles sur un téléphone. -->
+  <style>
+    .cad { font: 600 13px Inter, -apple-system, 'Segoe UI', sans-serif; fill: #5A564F }
+    .env { font: 600 14px Inter, -apple-system, 'Segoe UI', sans-serif }
+    .pt  { font: 400 12.5px Inter, -apple-system, 'Segoe UI', sans-serif; fill: #5A564F }
+  </style>
+  <text class="cad" x="2" y="16">ton argent libre</text>
+  <rect x="1" y="26" width="758" height="140" rx="7" fill="none" stroke="#2B2A28" stroke-width="2"/>
+  <g>
+    <rect x="8" y="34" width="348" height="124" rx="5" fill="#8FA98B"/>
+    <path d="M8 34 h348 v40 l-174 28 L8 74 Z" fill="#FFFFFF" opacity=".30"/>
+    <text class="env" x="24" y="146" fill="#2B2A28">Quotidien</text>
+  </g>
+  <g>
+    <rect x="362" y="34" width="232" height="124" rx="5" fill="#C8643B"/>
+    <path d="M362 34 h232 v40 l-116 28 L362 74 Z" fill="#FFFFFF" opacity=".30"/>
+    <text class="env" x="378" y="146" fill="#0D0C0A">Plaisir</text>
+  </g>
+  <g>
+    <rect x="600" y="34" width="104" height="124" rx="5" fill="#E0A84A"/>
+    <path d="M600 34 h104 v30 l-52 22 L600 64 Z" fill="#FFFFFF" opacity=".30"/>
+    <text class="env" x="612" y="146" fill="#2B2A28">Projets</text>
+  </g>
+  <g>
+    <rect x="710" y="34" width="42" height="124" rx="5" fill="#EBC6B5"/>
+    <path d="M710 34 h42 v22 l-21 16 L710 56 Z" fill="#FFFFFF" opacity=".34"/>
+  </g>
+  <text class="pt" x="731" y="182" text-anchor="middle">imprévus</text>
+  <text class="pt" x="2" y="212">Le cadre est plein : rien ne dépasse, rien ne manque. Ce qui reste en dehors disparaît.</text>
+</svg>

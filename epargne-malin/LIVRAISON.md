@@ -36,11 +36,11 @@ Le serveur refuse de démarrer avec une clé Stripe qui ne commence pas par
 se faire par inadvertance.
 
 Le jour où ces trois points sont réglés, il n'y a **rien à refaire** : il reste
-à remplir 22 marqueurs (§ 7) et à relancer `outils/construire.py`.
+à remplir 21 marqueurs (§ 7) et à relancer `outils/construire.py`.
 
 ---
 
-## 2. Cinq points à trancher — ils demandent une décision de Quentin
+## 2. Six points à trancher — ils demandent une décision de Quentin
 
 ### 2.1 `tableur.png` manque, et c'est l'outil phare
 
@@ -56,14 +56,51 @@ C'est la première des trois cartes « outils », donc l'absence se voit.
 **Il faut la capture.** Une copie d'écran du tableau de bord du tableur, pleine
 largeur, suffit.
 
-### 2.2 Le schéma SVG des quatre enveloppes n'a pas été fourni
+### 2.2 Le schéma des quatre enveloppes : reçu, intégré, trois écarts
 
-Le brief § 10.3 l'annonce comme fourni. Il ne l'était pas. Plutôt que de
-générer une image — ce que le brief interdit — le schéma est rendu en **HTML et
-CSS**, avec la palette imposée et un `role="img"` décrivant les quatre
-enveloppes. Le marqueur correspondant reste visible sous le schéma.
+Le SVG est arrivé et remplace le schéma provisoire en HTML/CSS. **Les quatre
+aplats gardent exactement les couleurs de la couverture.** Trois écarts par
+rapport au fichier reçu, chacun pour une raison mesurée :
 
-À remplacer par le vrai SVG dès qu'il existe : `source/index.html`, section 10.3.
+1. **Le libellé « Plaisir »** était en `#FBF6EE` sur `#C8643B`, soit **3,65:1**,
+   sous le seuil de 4,5:1 exigé à cette taille. Passé en `#0D0C0A` : **4,97:1**.
+   *Autre solution si tu préfères garder le texte clair :* poser ce libellé sur
+   `#B05834` au lieu de `#C8643B` donne 4,55:1 — mais cela change une couleur de
+   la couverture, ce que j'ai préféré éviter sans ton accord.
+
+2. **Le trait du cadre et le mot « imprévus »** étaient en `#2B2A28` et `#5A564F`,
+   dessinés pour un fond clair : sur la section sombre du § 10.3 ils tombaient à
+   **1,36:1** et **2,13:1**. Passés en `#E4DCCE`, la couleur de texte des sections
+   sombres : **14,36:1**.
+
+   J'ai d'abord essayé l'inverse — poser le dessin sur un panneau crème à
+   l'intérieur de la section sombre. Le calcul l'a écarté : contre du crème,
+   trois des quatre aplats tombent sous le seuil de 3:1 que WCAG 1.4.11 demande
+   aux éléments graphiques porteurs de sens (sauge **2,38:1**, ocre **1,98:1**,
+   rose **1,47:1**). Ces couleurs appellent le fond sombre. Sur `#0D0C0A` elles
+   valent 7,65 — 4,97 — 9,19 — 12,36:1.
+
+3. **Les deux lignes de prose** — « ton argent libre » et « Le cadre est plein :
+   rien ne dépasse, rien ne manque. Ce qui reste en dehors disparaît. » — sont
+   sorties du dessin et rendues en **vrai texte HTML**, mot pour mot. Dans
+   l'image, elles ne pouvaient pas être lues sur un téléphone : 86 caractères en
+   travers de 390 px donnent **8,7 px**, quoi qu'on fasse. En HTML elles font
+   15 à 17 px et suivent les tailles du brief § 6. Le `viewBox` est recadré sur
+   les enveloppes en conséquence.
+
+Le fichier d'origine, prose comprise, est conservé tel quel dans
+`assets/img/schema-quatre-enveloppes.svg` pour un usage hors du site.
+
+**Ce qui reste limité, et que je ne peux pas corriger seul.** Le dessin fait
+760 × 164 : un bandeau près de cinq fois plus large que haut. Sur un téléphone,
+les noms des enveloppes rendent à **11,4 px** (360 px) et **12,4 px** (390 px) —
+mesuré, pas estimé. C'est le maximum : au-delà, « Projets » déborde de son
+enveloppe, large de 104 unités seulement. Les valeurs au-delà du mobile sont
+confortables : 18,2 px sur tablette, 21,0 px sur grand écran.
+
+Le seul vrai remède serait une **seconde version du schéma, en format portrait**
+— quatre enveloppes empilées plutôt qu'alignées — affichée sous 760 px. Le brief
+m'interdit de produire une image : c'est donc à toi de décider si tu la dessines.
 
 ### 2.3 Contradiction sur la licence des polices
 
@@ -122,6 +159,14 @@ site : elle ne peut pas être instrumentée côté navigateur, il faudra la comp
 
 ---
 
+### 2.6 Deux couleurs du § 5 ont été assombries de 7 %
+
+`--or-sombre` et `--terracotta-texte` ne tiennent 4,5:1 que **contre le crème**.
+Sur les quatre autres fonds clairs du site elles tombent entre 4,07 et 4,37. Le
+brief exigeant l'AA partout, elles sont passées à `#7F653A` et `#A45230`, qui
+tiennent partout. Le tableau des mesures et l'autre solution possible sont au
+§ 5. C'est le seul écart par rapport à la palette.
+
 ## 3. Deux variantes du premier écran
 
 | Variante | Fichier | Parti pris |
@@ -158,26 +203,68 @@ débordements, parcours clavier.
 
 ## 5. Contrastes calculés
 
-Formule de luminance relative WCAG 2.1. **33 couples employés, tous au-dessus de
+Formule de luminance relative WCAG 2.1. **49 couples employés, tous au-dessus de
 leur seuil.** Le tableau complet est la sortie de `outils/contrastes.py` ;
 les points qui comptent :
 
 | Couple | Emploi | Ratio |
 |---|---|---|
-| `#FFFFFF` sur `#B05834` | **bouton d'achat** | **4,89:1** |
+| `#FFFFFF` sur `#A45230` | **bouton d'achat** | **5,49:1** |
 | `#2B2A28` sur `#FBF6EE` | texte courant | 13,33:1 |
 | `#5A564F` sur `#FBF6EE` | avertissement, légendes | 6,78:1 |
 | `#C8643B` sur `#FBF6EE` | titres h2, jamais sous 25,9 px | 3,65:1 |
 | `#E0B265` sur `#0D0C0A` | or des sections sombres | 9,99:1 |
-| `#896D3E` sur `#FBF6EE` | sur-titres et contour de focus | 4,52:1 |
+| `#7F653A` sur `#F4EDE1` | sur-titres, sur le pire fond clair | 4,72:1 |
+
+### Deux couleurs du brief § 5 ont dû être assombries de 7 %
+
+C'est le seul écart par rapport à la palette, et il vient d'une contradiction
+interne au brief : les ratios du § 5 sont calculés **contre le crème seul**. Or
+le site emploie quatre autres fonds clairs — `--creme-ombre`, `--sauge-pale`,
+`--rose-pale`, `--ambre-fond` — et contre ceux-là les deux teintes de texte
+échouent :
+
+| Couleur | sur `--creme` | sur `--creme-ombre` | `--sauge-pale` | `--rose-pale` | `--ambre-fond` |
+|---|---:|---:|---:|---:|---:|
+| `--or-sombre` **#896D3E** (brief) | 4,52 | **4,18** | **4,30** | **4,34** | **4,07** |
+| `--terracotta-texte` **#B05834** (brief) | 4,55 | **4,21** | **4,32** | **4,37** | **4,10** |
+| `--or-sombre` **#7F653A** (retenu) | 5,10 | 4,72 | 4,85 | 4,90 | 4,60 |
+| `--terracotta-texte` **#A45230** (retenu) | 5,10 | 4,71 | 4,85 | 4,90 | 4,60 |
+
+Le brief exige l'AA partout et des contrastes calculés, pas estimés : la règle
+l'emporte sur les deux valeurs. L'écart est invisible à l'œil — 7 % de
+luminosité — et `--terracotta-survol` suit à `#984C2D` pour garder un palier
+perceptible au survol. **Si tu préfères garder tes hexadécimaux exacts**, l'autre
+solution est de n'employer ces deux teintes que sur `--creme` et `--blanc`, et de
+passer les sur-titres et les liens des sections alternées à `--encre` : dis-le et
+je bascule.
+
+### Un second contrôle : le contraste tel que le navigateur le rend
+
+`outils/contrastes.py` vérifie les couples **prévus**. Il ne peut pas voir
+qu'une règle héritée en impose un autre. `outils/audit.js` mesure donc aussi, sur
+les douze pages, la couleur réellement calculée de chaque texte contre son fond
+réellement calculé — bornes des dégradés comprises.
+
+Ce contrôle a trouvé trois défauts qu'aucun calcul théorique n'aurait vus :
+
+- le **bouton d'achat de la dernière section** était en or sur terracotta,
+  **2,5:1** : la règle `.fond-sombre a` l'emportait sur `.bouton`. Corrigé en
+  `.fond-sombre a:not(.bouton)` ;
+- les sur-titres et les liens des sections alternées, ci-dessus ;
+- un essai intermédiaire de ma part qui posait du texte crème sur un panneau
+  crème, soit 1,08:1 — invisible, et attrapé avant livraison.
+
+Sortie actuelle : **aucun texte sous son seuil, sur aucune des douze pages, et
+aucun fond non calculable.**
 
 Couples **écartés** parce qu'ils échouent, et ce qui a été mis à la place :
 
 - `--or` sur crème : **1,82:1** — l'or ne sert jamais de couleur de texte sur
   fond clair. Sur crème il ne fait que des filets, des aplats et des icônes
   décoratives ; en texte, c'est `--or-sombre`.
-- blanc sur `--terracotta` : **3,93:1** — c'est pourquoi le bouton d'achat est
-  en `#B05834` et non en `#C8643B`.
+- blanc sur `--terracotta` : **3,93:1** — c'est pourquoi le fond du bouton
+  d'achat est `#A45230` et non `#C8643B`.
 - `--rose` sur crème : **1,47:1** — aucune variante texte du rose n'existe,
   aucune n'a été inventée.
 
@@ -187,8 +274,9 @@ sorties :
 1. Le titre du bloc garantie était en `--sauge-texte` sur `--sauge-pale` :
    **4,31:1**. `--sauge-texte` vaut 4,53:1 sur crème, pas sur sauge pâle. Passé
    en `--encre`.
-2. Les étiquettes du schéma des enveloppes étaient en `--encre` dans une section
-   **sombre** : illisibles. Passées en `#E4DCCE`, 14,36:1.
+2. Le cadre et le mot « imprévus » du schéma des enveloppes étaient dessinés
+   pour un fond clair, dans une section **sombre** : 1,36:1 et 2,13:1. Passés en
+   `#E4DCCE`, 14,36:1. Détail au § 2.2.
 3. Les titres des pages légales descendaient à **20,8 px** en `--terracotta`,
    sous le seuil de 24 px au-delà duquel cette teinte est admise en texte.
    Passés en `--terracotta-texte`.
@@ -232,7 +320,7 @@ tant que les clés ne sont pas branchées.
 
 ## 7. Marqueurs `[À COMPLÉTER]`
 
-**22 marqueurs distincts, 88 occurrences.** Aucun n'a été deviné.
+**21 marqueurs distincts, 86 occurrences.** Aucun n'a été deviné.
 La liste complète, avec les pages concernées, est la sortie de
 `python3 outils/conformite.py`. En résumé, par bloc d'information :
 
@@ -246,7 +334,7 @@ La liste complète, avec les pages concernées, est la sortie de
 | **Durées** | conservation par traitement, validité du lien de téléchargement, nombre d'usages, délais de réponse | confidentialité, CGV, remboursement, livraison |
 | **Garantie légale de conformité** | son contenu **et** sa durée, rédigés en clair | CGV § 11 — le texte le signale lui-même comme obligatoire |
 | **Dates et version** | date de mise à jour de chaque texte, numéro de version des CGV | les six pages légales |
-| **Produit** | capture du tableur, schéma SVG des enveloppes, logiciels réellement testés, prénom de l'auteur | page de vente |
+| **Produit** | capture du tableur, logiciels réellement testés, prénom de l'auteur | page de vente |
 
 ---
 
