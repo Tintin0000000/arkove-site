@@ -51,6 +51,21 @@
       intensity: 0.85,
       audio: { style: 'club', bpm: 118 }
     },
+    libertin: {
+      label: 'Club libertin (velours)',
+      display: 'serif',
+      scene: 'silk',
+      vars: {
+        '--bg0': '#0d0206', '--bg1': '#2a0612', '--bg2': '#3d0a18',
+        '--acc': '#e0325f', '--acc2': '#d99ca8', '--acc3': '#8c1a3c',
+        '--ink': '#f7e9ec', '--ink-soft': '#b08a93',
+        '--card': 'rgba(34,6,16,0.56)', '--card-line': 'rgba(224,50,95,0.26)'
+      },
+      beams: ['#e0325f', '#c9607f', '#f0b49a'],
+      dust: 'rgba(255,226,214,0.85)',
+      intensity: 0.9,
+      audio: { style: 'sensual', bpm: 100 }
+    },
     mariage: {
       label: 'Mariage (nuit & ivoire)',
       display: 'serif',
@@ -171,6 +186,29 @@
       rsvp: { mode: 'mailto', value: 'contact@arkove.fr', label: 'Confirmer ma présence' },
       deadline: '2027-01-24',
       audio: { style: 'club', bpm: 118 },
+      fx: { beams: true, dust: true, strobe: false, tilt: true }
+    },
+    libertin: {
+      theme: 'libertin',
+      host: 'SUR INVITATION — 18 ANS ET PLUS',
+      title: 'VELOURS',
+      tagline: 'Soirée libertine · couples et célibataires',
+      date: '2027-05-08T22:00',
+      endTime: '05:00',
+      venue: 'Le Boudoir',
+      address: 'adresse communiquée après validation de la demande',
+      city: 'Lille',
+      lineup: [
+        { n: 'Accueil et coupe de bienvenue', t: '22:00' },
+        { n: 'Vestiaire et dress code', t: '22:30' },
+        { n: 'DJ set — deep & slow', t: '23:30' },
+        { n: 'Ouverture des espaces privés', t: '00:00' }
+      ],
+      dress: 'Tenue de soirée, lingerie fine ou nuisette',
+      note: 'Réservé aux personnes majeures. Consentement explicite en toute circonstance, un non met fin à tout. Téléphones et appareils photo au vestiaire. Toute insistance vaut exclusion immédiate.',
+      rsvp: { mode: 'mailto', value: 'reservation@example.com', label: 'Demander une invitation' },
+      deadline: '2027-05-02',
+      audio: { style: 'sensual', bpm: 100 },
       fx: { beams: true, dust: true, strobe: false, tilt: true }
     },
     mariage: {

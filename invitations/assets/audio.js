@@ -9,10 +9,14 @@
 
   var A = global.AudioContext || global.webkitAudioContext;
 
+  // niveau de sortie par style
+  var LEVEL = { club: 0.62, sensual: 0.56, ambient: 0.5 };
+  var STYLES = ['club', 'sensual', 'ambient'];
+
   function Engine(opts) {
     opts = opts || {};
     this.bpm = Math.min(180, Math.max(50, opts.bpm || 126));
-    this.style = opts.style === 'ambient' ? 'ambient' : 'club';
+    this.style = STYLES.indexOf(opts.style) !== -1 ? opts.style : 'club';
     this.onBeat = opts.onBeat || function () {};
     this.ctx = null;
     this.started = false;
@@ -23,6 +27,8 @@
     this.queue = [];
     this.supported = !!A;
   }
+
+  Engine.prototype.level = function () { return LEVEL[this.style] || 0.62; };
 
   Engine.prototype._noise = function () {
     if (this._nb) return this._nb;
@@ -57,7 +63,7 @@
     this.fb = ctx.createGain();
     this.fb.gain.value = 0.28;
     this.wet = ctx.createGain();
-    this.wet.gain.value = this.style === 'ambient' ? 0.5 : 0.26;
+    this.wet.gain.value = this.style === 'ambient' ? 0.5 : (this.style === 'sensual' ? 0.42 : 0.26);
     this.delay.connect(this.fb); this.fb.connect(this.delay);
     this.delay.connect(this.wet); this.wet.connect(this.lp);
 
@@ -210,6 +216,17 @@
       if (s === 0) this._stab(t, chord, sixteenth * 3, 0.085);
       if (s === 7 && bar % 2 === 0) this._stab(t, chord, sixteenth * 2, 0.06);
       if (s === 0 && bar === 0) this._pad(t, [chord[0] / 2, chord[1] / 2, chord[2] / 2], sixteenth * 60, 0.045);
+    } else if (this.style === 'sensual') {
+      // groove lent en demi-temps : le kick respire au lieu de marteler
+      if (s === 0) this._kick(t, 0.78);
+      if (s === 8) this._kick(t, 0.62);
+      if (s === 12) this._clap(t);
+      if (s === 6 || s === 14) this._hat(t, true, 0.045);
+      if (s === 3 || s === 11) this._hat(t, false, 0.04);
+      if (s === 0) this._bass(t, root, sixteenth * 7);
+      if (s === 10) this._bass(t, root * 1.5, sixteenth * 4);
+      if (s === 0) this._pad(t, chord, sixteenth * 17, 0.075);
+      if (s === 8 && bar % 2 === 1) this._stab(t, chord, sixteenth * 5, 0.045);
     } else {
       // ambient : respiration lente, aucune percussion
       if (s === 0) this._pad(t, [chord[0] / 2, chord[1] / 2, chord[2] / 2, chord[0]], sixteenth * 18, 0.07);
@@ -221,7 +238,8 @@
     // évènements publiés pour les visuels
     if (s % 4 === 0) this.queue.push({ t: t, kind: 'beat', step: s, bar: bar });
     if (s === 0) this.queue.push({ t: t, kind: 'bar', step: s, bar: bar });
-    if (this.style === 'club' && (s === 4 || s === 12)) this.queue.push({ t: t, kind: 'clap', step: s, bar: bar });
+    if (s === 12 && this.style !== 'ambient') this.queue.push({ t: t, kind: 'clap', step: s, bar: bar });
+    if (this.style === 'club' && s === 4) this.queue.push({ t: t, kind: 'clap', step: s, bar: bar });
   };
 
   Engine.prototype._tick = function () {
@@ -245,11 +263,11 @@
     this.nextTime = this.ctx.currentTime + 0.08;
 
     var now = this.ctx.currentTime;
-    var target = this.style === 'ambient' ? 0.5 : 0.62;
+    var slow = this.style !== 'club';
     this.master.gain.setValueAtTime(0.0001, now);
-    this.master.gain.linearRampToValueAtTime(target, now + (this.style === 'ambient' ? 4 : 2.4));
+    this.master.gain.linearRampToValueAtTime(this.level(), now + (slow ? 4 : 2.4));
     this.lp.frequency.setValueAtTime(320, now);
-    this.lp.frequency.exponentialRampToValueAtTime(16000, now + (this.style === 'ambient' ? 6 : 3.2));
+    this.lp.frequency.exponentialRampToValueAtTime(16000, now + (slow ? 6 : 3.2));
 
     this.timer = setInterval(function () { self._tick(); }, 25);
     this._tick();
@@ -271,7 +289,7 @@
     if (!this.started) { this.muted = !!m; return; }
     this.muted = !!m;
     var now = this.ctx.currentTime;
-    var target = m ? 0.0001 : (this.style === 'ambient' ? 0.5 : 0.62);
+    var target = m ? 0.0001 : this.level();
     this.master.gain.cancelScheduledValues(now);
     this.master.gain.setValueAtTime(Math.max(0.0001, this.master.gain.value), now);
     this.master.gain.linearRampToValueAtTime(target, now + 0.4);
@@ -282,8 +300,7 @@
     var now = this.ctx.currentTime;
     this.master.gain.cancelScheduledValues(now);
     this.master.gain.setValueAtTime(Math.max(0.0001, this.master.gain.value), now);
-    this.master.gain.linearRampToValueAtTime(
-      on ? 0.0001 : (this.style === 'ambient' ? 0.5 : 0.62), now + 0.25);
+    this.master.gain.linearRampToValueAtTime(on ? 0.0001 : this.level(), now + 0.25);
   };
 
   /* Arrête le moteur et libère le contexte audio : les navigateurs en

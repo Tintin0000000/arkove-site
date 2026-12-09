@@ -76,7 +76,7 @@ html = html.replace('<a href="../index.html">Arkove</a>', 'Arkove');
 if (demo) {
   const labels = {
     nightclub: 'Boîte de nuit', warehouse: 'Warehouse',
-    prive: 'Club privé', mariage: 'Mariage', anniversaire: 'Anniversaire'
+    prive: 'Club privé', libertin: 'Libertin', mariage: 'Mariage', anniversaire: 'Anniversaire'
   };
   html = html.replace('</head>', `  <style>
     .demo-bar{
@@ -146,4 +146,4 @@ if (html.indexOf(JSON.stringify(cfg.title)) === -1) {
 
 fs.writeFileSync(out, html);
 console.log('Écrit : ' + out + '  (' + Math.round(fs.statSync(out).size / 1024) + ' ko, ' +
-  (demo ? 'démo 5 ambiances' : cfg.title) + ')');
+  (demo ? 'démo ' + Object.keys(I.PRESETS).length + ' ambiances' : cfg.title) + ')');

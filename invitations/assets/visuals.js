@@ -257,6 +257,104 @@
     }
   };
 
+  /* ---------- club libertin : plis de satin, bougies, brume chaude ------- */
+  SCENES.silk = {
+    init: function (s) {
+      var i;
+      s.folds = [];
+      for (i = 0; i < 6; i++) {
+        s.folds.push({
+          y: s.h * (0.1 + i * 0.16), amp: rnd(26, 72), freq: rnd(0.0022, 0.0055),
+          sp: rnd(0.1, 0.26), ph: rnd(0, 6.28), th: rnd(70, 180),
+          drift: rnd(-5, 5), col: pick(s.theme.beams), a: rnd(0.09, 0.19)
+        });
+      }
+      s.candles = [];
+      for (i = 0; i < (s.reduced ? 5 : 14); i++) {
+        s.candles.push({
+          x: Math.random() * s.w, y: rnd(s.h * 0.2, s.h * 0.95),
+          r: rnd(30, 100), ph: rnd(0, 6.28), fl: 1, a: rnd(0.11, 0.28)
+        });
+      }
+      s.haze = [];
+      for (i = 0; i < (s.reduced ? 0 : 40); i++) {
+        s.haze.push({
+          x: Math.random() * s.w, y: Math.random() * s.h,
+          r: rnd(0.8, 2.6), v: rnd(5, 17), sw: rnd(8, 26), ph: rnd(0, 6.28), a: rnd(0.08, 0.26)
+        });
+      }
+      s.breath = 0;
+    },
+    draw: function (s, x, dt, m) {
+      var w = s.w, h = s.h, i, xx;
+
+      // respiration lente et chaude, au rythme du morceau
+      s.breath += m * 0.5;
+      var br = 0.5 + 0.5 * Math.sin(s.breath);
+      var bg = x.createRadialGradient(w / 2, h * 0.55, 0, w / 2, h * 0.55, h * 0.85);
+      bg.addColorStop(0, rgba(s.theme.beams[0], (0.07 + br * 0.04 + s.energy * 0.05) * s.k));
+      bg.addColorStop(1, rgba(s.theme.beams[0], 0));
+      x.fillStyle = bg;
+      x.fillRect(0, 0, w, h);
+
+      x.globalCompositeOperation = 'lighter';
+
+      // plis de satin : bandes ondulantes qui se croisent lentement
+      for (i = 0; i < s.folds.length; i++) {
+        var f = s.folds[i];
+        f.y += f.drift * m;
+        if (f.y < -f.th) f.y = h + f.th;
+        if (f.y > h + f.th) f.y = -f.th;
+        var th = f.th * (1 + s.energy * 0.1);
+        var g = x.createLinearGradient(0, f.y - th / 2, 0, f.y + th / 2);
+        var al = f.a * (0.8 + s.energy * 0.35) * s.k;
+        g.addColorStop(0, rgba(f.col, 0));
+        g.addColorStop(0.5, rgba(f.col, al));
+        g.addColorStop(1, rgba(f.col, 0));
+        x.fillStyle = g;
+        x.beginPath();
+        x.moveTo(-60, f.y - th / 2);
+        for (xx = -60; xx <= w + 60; xx += 34) {
+          x.lineTo(xx, f.y - th / 2 + Math.sin(xx * f.freq + s.t * f.sp + f.ph) * f.amp);
+        }
+        for (xx = w + 60; xx >= -60; xx -= 34) {
+          x.lineTo(xx, f.y + th / 2 + Math.sin(xx * f.freq + s.t * f.sp + f.ph + 0.7) * f.amp);
+        }
+        x.closePath();
+        x.fill();
+      }
+
+      // bougies : halos chauds qui vacillent
+      for (i = 0; i < s.candles.length; i++) {
+        var c = s.candles[i];
+        c.fl += ((0.75 + 0.25 * Math.sin(s.t * 2.3 + c.ph)) - c.fl) * Math.min(1, m * 4);
+        if (!s.reduced && Math.random() < 0.006) c.fl = rnd(0.45, 0.7);
+        var cr = c.r * (0.92 + c.fl * 0.12);
+        var cg = x.createRadialGradient(c.x, c.y, 0, c.x, c.y, cr);
+        var ca = c.a * c.fl * (0.85 + s.energy * 0.3) * s.k;
+        cg.addColorStop(0, rgba(s.theme.beams[2], ca));
+        cg.addColorStop(0.4, rgba(s.theme.beams[0], ca * 0.45));
+        cg.addColorStop(1, rgba(s.theme.beams[0], 0));
+        x.fillStyle = cg;
+        x.beginPath(); x.arc(c.x, c.y, cr, 0, 6.2832); x.fill();
+      }
+
+      // brume chaude qui monte
+      x.fillStyle = s.theme.dust;
+      for (i = 0; i < s.haze.length; i++) {
+        var p = s.haze[i];
+        p.y -= p.v * m;
+        if (p.y < -8) { p.y = h + 8; p.x = Math.random() * w; }
+        x.globalAlpha = p.a * (0.6 + s.energy * 0.4) * s.k;
+        x.beginPath();
+        x.arc(p.x + Math.sin(s.t * 0.4 + p.ph) * p.sw, p.y, p.r, 0, 6.2832);
+        x.fill();
+      }
+      x.globalAlpha = 1;
+      x.globalCompositeOperation = 'source-over';
+    }
+  };
+
   /* ---------- mariage : pétales, ciel étoilé, halo de lune --------------- */
   SCENES.petals = {
     init: function (s) {

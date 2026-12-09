@@ -68,9 +68,11 @@ quand l'hébergeur ou le client de messagerie coupe la query string.
 - **Écran d'entrée** « Appuyez pour entrer » — obligatoire : aucun navigateur
   n'autorise le son sans un geste de l'utilisateur. Un second bouton permet
   d'entrer sans musique.
-- **Musique synthétisée** en Web Audio : kick, clap, charleys, basse et stabs
-  sur une grille de 16 pas, ou nappes lentes en mode *ambient*. Aucun fichier
-  audio à héberger, aucun droit musical à gérer, ~0 ko de média.
+- **Musique synthétisée** en Web Audio, trois styles sur une grille de 16 pas :
+  *club* (kick, clap, charleys, basse, stabs), *sensual* (demi-temps, basse
+  tenue, nappes larges, réverbération généreuse) et *ambient* (nappes lentes,
+  aucune percussion). Aucun fichier audio à héberger, aucun droit musical à
+  gérer, ~0 ko de média.
 - **Lumières calées sur la musique** : le moteur audio publie ses évènements de
   temps, les faisceaux pulsent dessus. Sans son, une horloge de repli prend le
   relais, les lumières continuent de battre au tempo.
@@ -92,6 +94,7 @@ Chaque thème a **sa propre animation de fond**, pas seulement ses couleurs :
 | `nightclub` | `beams` | projecteurs balayants, boule à facettes, brume montante |
 | `warehouse` | `lasers` | lasers qui sautent d'angle à chaque mesure, scanline, néon qui grésille |
 | `prive` | `bokeh` | bokeh doré, bulles de champagne, voile de lumière tournant |
+| `libertin` | `silk` | plis de satin qui ondulent, bougies qui vacillent, brume chaude |
 | `mariage` | `petals` | pétales qui tombent, ciel étoilé scintillant, lune et son halo |
 | `anniversaire` | `party` | ballons qui montent, confettis continus, onde de couleur sur la mesure |
 
@@ -99,6 +102,15 @@ Les scènes réagissent à la musique chacune à leur manière : les projecteurs
 s'élargissent sur le kick, les lasers claquent sur la mesure, le bokeh respire,
 les pétales à peine. Mesuré à moins de 3 ms d'écart entre scènes, rendu
 logiciel sans GPU.
+
+Le thème `libertin` vise les clubs libertins et soirées privées pour adultes :
+bordeaux profond, serif, musique lente. Il est tenu **suggestif et jamais
+explicite** — c'est ce que font les établissements sérieux du milieu, et c'est
+la seule version qui passe en lien partagé, en aperçu de messagerie et devant
+un public qui n'a pas demandé à voir. Son préréglage porte la mention 18+ et
+rappelle les règles de la maison (consentement, téléphones au vestiaire) :
+pour ces clubs, ce n'est pas du décor, c'est l'argument de vente. Son flash de
+mesure est coupé par défaut.
 
 Un thème porte aussi sa police d'affichage, son tempo, son style musical et une
 **intensité** (`intensity`) qui dose toute sa scène d'un seul réglage.
