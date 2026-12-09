@@ -83,19 +83,41 @@ quand l'hébergeur ou le client de messagerie coupe la query string.
 - **Partager** : `navigator.share` sur mobile, copie du lien ailleurs.
 - **Confettis** au clic sur le bouton de réponse.
 
-## Thèmes
+## Thèmes et scènes
 
-`nightclub` (néon magenta/cyan) · `warehouse` (techno, vert acide) ·
-`prive` (noir & or, reprend la palette du site Arkove) · `mariage` (nuit &
-ivoire, serif) · `anniversaire` (orange/jaune).
+Chaque thème a **sa propre animation de fond**, pas seulement ses couleurs :
 
-Chaque thème porte ses couleurs, sa police d'affichage, son tempo, son style
-musical et une **intensité lumineuse** (`intensity`) — les thèmes doux reçoivent
-des faisceaux plus discrets.
+| Thème | Scène | Ce qui bouge |
+|---|---|---|
+| `nightclub` | `beams` | projecteurs balayants, boule à facettes, brume montante |
+| `warehouse` | `lasers` | lasers qui sautent d'angle à chaque mesure, scanline, néon qui grésille |
+| `prive` | `bokeh` | bokeh doré, bulles de champagne, voile de lumière tournant |
+| `mariage` | `petals` | pétales qui tombent, ciel étoilé scintillant, lune et son halo |
+| `anniversaire` | `party` | ballons qui montent, confettis continus, onde de couleur sur la mesure |
+
+Les scènes réagissent à la musique chacune à leur manière : les projecteurs
+s'élargissent sur le kick, les lasers claquent sur la mesure, le bokeh respire,
+les pétales à peine. Mesuré à moins de 3 ms d'écart entre scènes, rendu
+logiciel sans GPU.
+
+Un thème porte aussi sa police d'affichage, son tempo, son style musical et une
+**intensité** (`intensity`) qui dose toute sa scène d'un seul réglage.
+
+L'animation se force indépendamment du thème, depuis le builder ou via
+`fx.scene` : des pétales sur une palette néon, des lasers sur fond or,
+`none` pour un fond nu.
 
 ### Ajouter un thème
-Un bloc dans `THEMES` (`assets/config.js`) suffit : couleurs en variables CSS,
-couleurs de faisceaux, intensité, tempo. Il apparaît aussitôt dans le builder.
+Un bloc dans `THEMES` (`assets/config.js`) : couleurs en variables CSS, palette
+de la scène, `scene`, intensité, tempo. Il apparaît aussitôt dans le builder.
+
+### Ajouter une scène
+Un objet dans `SCENES` (`assets/visuals.js`) avec `init(stage)` et
+`draw(stage, ctx, dt, motion)`, plus un `onBar(stage)` facultatif pour réagir
+aux mesures. Le fond, le flash, les confettis et la vignette restent communs,
+la scène ne dessine que sa couche. `motion` vaut 0 quand l'utilisateur demande
+des animations réduites : s'en servir pour tout déplacement fige la scène sans
+la faire disparaître.
 
 ## Accessibilité et confort
 

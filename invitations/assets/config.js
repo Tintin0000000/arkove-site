@@ -9,6 +9,7 @@
     nightclub: {
       label: 'Boîte de nuit (néon)',
       display: 'sans',
+      scene: 'beams',
       vars: {
         '--bg0': '#05040a', '--bg1': '#120626', '--bg2': '#1b0535',
         '--acc': '#ff2e88', '--acc2': '#22e1ff', '--acc3': '#b14cff',
@@ -23,6 +24,7 @@
     warehouse: {
       label: 'Warehouse (techno brut)',
       display: 'sans',
+      scene: 'lasers',
       vars: {
         '--bg0': '#04050a', '--bg1': '#0a1014', '--bg2': '#111a10',
         '--acc': '#c6ff3d', '--acc2': '#7a5bff', '--acc3': '#2effc4',
@@ -37,6 +39,7 @@
     prive: {
       label: 'Club privé (noir & or)',
       display: 'serif',
+      scene: 'bokeh',
       vars: {
         '--bg0': '#0b0a08', '--bg1': '#171310', '--bg2': '#241c12',
         '--acc': '#ce9b4c', '--acc2': '#e8c27a', '--acc3': '#8a6a33',
@@ -45,12 +48,13 @@
       },
       beams: ['#ce9b4c', '#e8c27a', '#6b5a3a'],
       dust: 'rgba(255,238,205,0.8)',
-      intensity: 0.62,
+      intensity: 0.85,
       audio: { style: 'club', bpm: 118 }
     },
     mariage: {
       label: 'Mariage (nuit & ivoire)',
       display: 'serif',
+      scene: 'petals',
       vars: {
         '--bg0': '#0a0b12', '--bg1': '#141726', '--bg2': '#1e2233',
         '--acc': '#e8c27a', '--acc2': '#bcd3e8', '--acc3': '#8fa6c2',
@@ -59,12 +63,13 @@
       },
       beams: ['#e8c27a', '#bcd3e8', '#8fa6c2'],
       dust: 'rgba(255,248,235,0.85)',
-      intensity: 0.5,
+      intensity: 0.82,
       audio: { style: 'ambient', bpm: 72 }
     },
     anniversaire: {
       label: 'Anniversaire (fête)',
       display: 'sans',
+      scene: 'party',
       vars: {
         '--bg0': '#0a0612', '--bg1': '#1a0a1e', '--bg2': '#2a1005',
         '--acc': '#ff6b3d', '--acc2': '#ffd23d', '--acc3': '#ff3d9a',
@@ -73,7 +78,7 @@
       },
       beams: ['#ff6b3d', '#ffd23d', '#ff3d9a'],
       dust: 'rgba(255,240,220,0.85)',
-      intensity: 0.9,
+      intensity: 1,
       audio: { style: 'club', bpm: 120 }
     }
   };
@@ -272,6 +277,7 @@
       if (cfg.audio.style !== th.audio.style) out.as = cfg.audio.style;
       if (cfg.audio.bpm !== th.audio.bpm) out.ab = cfg.audio.bpm;
     }
+    if (cfg.fx && cfg.fx.scene) out.sc = cfg.fx.scene;
     var bits = 0, f = cfg.fx || {};
     Object.keys(FX).forEach(function (n) { if (f[n] !== false) bits |= FX[n]; });
     if (bits !== 15) out.f = bits;
@@ -290,6 +296,7 @@
     var bits = o.f === undefined ? 15 : o.f;
     cfg.fx = {};
     Object.keys(FX).forEach(function (n) { cfg.fx[n] = !!(bits & FX[n]); });
+    if (o.sc) cfg.fx.scene = o.sc;
     return cfg;
   }
 

@@ -89,6 +89,16 @@
       </select>
       <label for="bpm">Tempo — <span id="bpmOut">126</span> BPM</label>
       <input type="range" id="bpm" min="60" max="150" step="1" value="126">
+      <label for="fxScene">Animation de fond</label>
+      <select id="fxScene">
+        <option value="">Celle du thème</option>
+        <option value="beams">Projecteurs &amp; boule à facettes</option>
+        <option value="lasers">Lasers &amp; scanline</option>
+        <option value="bokeh">Bokeh &amp; bulles</option>
+        <option value="petals">Pétales &amp; étoiles</option>
+        <option value="party">Ballons &amp; confettis</option>
+        <option value="none">Aucune (fond seul)</option>
+      </select>
       <div class="chk"><input type="checkbox" id="fxBeams" checked><label for="fxBeams" style="margin:0">Faisceaux de lumière</label></div>
       <div class="chk"><input type="checkbox" id="fxDust" checked><label for="fxDust" style="margin:0">Particules</label></div>
       <div class="chk"><input type="checkbox" id="fxStrobe" checked><label for="fxStrobe" style="margin:0">Flash à chaque mesure</label></div>

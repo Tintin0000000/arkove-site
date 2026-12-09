@@ -214,10 +214,12 @@
   function load(newCfg) {
     var wasPlaying = !!(audio && audio.started && !audio.muted);
     build(I.merge(I.DEFAULTS, newCfg));
-    stage.theme = theme;
-    stage.k = theme.intensity === undefined ? 1 : theme.intensity;
-    stage.fx = { beams: fxOn && cfg.fx.beams, dust: fxOn && cfg.fx.dust, strobe: fxOn && cfg.fx.strobe };
-    stage.seed();
+    stage.setTheme(theme, {
+      beams: fxOn && cfg.fx.beams !== false,
+      dust: fxOn && cfg.fx.dust !== false,
+      strobe: fxOn && cfg.fx.strobe !== false,
+      scene: cfg.fx.scene
+    });
     if (wasPlaying) startAudio();
     else { if (audio) { audio.stop(); audio = null; } startFallbackClock(); }
     // petite reprise de l'animation d'entrée

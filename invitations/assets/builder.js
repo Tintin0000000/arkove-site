@@ -57,6 +57,7 @@
     $('audioStyle').value = (c.audio && c.audio.style) || 'club';
     $('bpm').value = (c.audio && c.audio.bpm) || 126;
     $('bpmOut').textContent = $('bpm').value;
+    $('fxScene').value = c.fx.scene || '';
     $('fxBeams').checked = c.fx.beams !== false;
     $('fxDust').checked = c.fx.dust !== false;
     $('fxStrobe').checked = c.fx.strobe !== false;
@@ -96,7 +97,8 @@
       audio: { style: $('audioStyle').value, bpm: parseInt($('bpm').value, 10) },
       fx: {
         beams: $('fxBeams').checked, dust: $('fxDust').checked,
-        strobe: $('fxStrobe').checked, tilt: $('fxTilt').checked
+        strobe: $('fxStrobe').checked, tilt: $('fxTilt').checked,
+        scene: $('fxScene').value || undefined
       }
     };
   }
