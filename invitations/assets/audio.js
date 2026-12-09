@@ -286,6 +286,18 @@
       on ? 0.0001 : (this.style === 'ambient' ? 0.5 : 0.62), now + 0.25);
   };
 
+  /* Arrête le moteur et libère le contexte audio : les navigateurs en
+     limitent le nombre (~6), donc un changement d'ambiance doit fermer
+     l'ancien avant d'en ouvrir un autre. */
+  Engine.prototype.stop = function () {
+    if (this.timer) { clearInterval(this.timer); this.timer = null; }
+    this.queue = [];
+    this.started = false;
+    if (this.ctx && this.ctx.close) { try { this.ctx.close(); } catch (e) {} }
+    this.ctx = null;
+    this._nb = null;
+  };
+
   Engine.prototype.time = function () { return this.started ? this.ctx.currentTime : 0; };
 
   global.InviteAudio = { Engine: Engine, supported: !!A };

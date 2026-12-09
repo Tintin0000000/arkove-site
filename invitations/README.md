@@ -49,6 +49,20 @@ dans un mailing ou un envoi SMS. Chaque invité voit son nom sur la carte.
 recharge dans le builder. Les cartes des clients se reprennent et se modifient
 des mois après.
 
+## Carte autonome en un fichier
+
+```bash
+node build-standalone.js                    # nightclub -> invitation-nocturne.html
+node build-standalone.js mariage
+node build-standalone.js ma-carte.json sortie.html
+node build-standalone.js --demo demo.html   # + sélecteur d'ambiance
+```
+
+Produit **un seul fichier HTML** qui contient tout : CSS, JS et config figée.
+Il s'ouvre hors ligne, par double-clic, s'envoie en pièce jointe et se dépose
+sur n'importe quel hébergement. Aucun paramètre d'URL nécessaire — pratique
+quand l'hébergeur ou le client de messagerie coupe la query string.
+
 ## Ce que fait la carte
 
 - **Écran d'entrée** « Appuyez pour entrer » — obligatoire : aucun navigateur
@@ -94,6 +108,12 @@ couleurs de faisceaux, intensité, tempo. Il apparaît aussitôt dans le builder
 - L'onglet en arrière-plan coupe le son et arrête la boucle de rendu.
 - Le contenu de la carte est du vrai texte (lisible au lecteur d'écran), les
   animations sont `aria-hidden`.
+
+## Changer la carte sans recharger la page
+
+`window.InviteCard.load(config)` rejoue toute la carte à chaud — texte, thème,
+lumières, tempo, musique — sans rechargement. C'est ce qui fait marcher le
+sélecteur d'ambiance de la démo.
 
 ## Limites connues
 
