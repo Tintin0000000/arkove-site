@@ -1,0 +1,105 @@
+# Cartes d'invitation immersives
+
+Générateur de cartes d'invitation animées : une page `index.html` qui **lit sa
+configuration dans l'URL**, et un `builder.html` pour fabriquer les cartes sans
+toucher au code.
+
+Pas de build, pas de dépendance, pas de serveur : du HTML/CSS/JS statique,
+déployable tel quel à côté du site Arkove.
+
+```
+invitations/
+├─ index.html          la carte (lecteur)
+├─ builder.html        le générateur (formulaire + aperçu + liens)
+├─ assets/
+│  ├─ config.js        thèmes, préréglages, encodage URL  ← source de vérité
+│  ├─ audio.js         moteur musical Web Audio (aucun fichier son)
+│  ├─ visuals.js       scène canvas : faisceaux, poussière, flash, confettis
+│  ├─ invite.js        assemblage de la carte, compte à rebours, .ics, partage
+│  ├─ invite.css       design de la carte
+│  └─ builder.css/js   l'outil
+└─ events/*.json       les préréglages, exportés pour réimport
+```
+
+## Fabriquer une carte
+
+Ouvrir `builder.html`, remplir, copier le lien. C'est tout — le lien **contient
+toute la carte** (titre, date, lieu, programme, thème, réglages), encodée en
+base64url dans le paramètre `?c=`. Rien à héberger par événement, rien à
+redéployer : un lien = une carte.
+
+Trois paramètres d'URL :
+
+| Paramètre | Rôle |
+|---|---|
+| `?c=<token>` | la carte complète, encodée (produite par le builder) |
+| `?p=<preset>` | un préréglage livré : `nightclub`, `warehouse`, `prive`, `mariage`, `anniversaire` |
+| `&g=<nom>` | personnalise la carte au nom de l'invité |
+| `&preview=1` | saute l'écran d'entrée et le son (utilisé par l'aperçu du builder) |
+
+Exemple : `invitations/?p=nightclub&g=Marie%20D.`
+
+### Invitations nominatives
+Dans le builder, section **Invités** : coller la liste des noms (un par ligne),
+cliquer « Générer un lien par invité ». On récupère un CSV `nom,lien` à verser
+dans un mailing ou un envoi SMS. Chaque invité voit son nom sur la carte.
+
+### Garder une carte pour plus tard
+« Exporter .json » enregistre la config lisible ; « Importer .json » la
+recharge dans le builder. Les cartes des clients se reprennent et se modifient
+des mois après.
+
+## Ce que fait la carte
+
+- **Écran d'entrée** « Appuyez pour entrer » — obligatoire : aucun navigateur
+  n'autorise le son sans un geste de l'utilisateur. Un second bouton permet
+  d'entrer sans musique.
+- **Musique synthétisée** en Web Audio : kick, clap, charleys, basse et stabs
+  sur une grille de 16 pas, ou nappes lentes en mode *ambient*. Aucun fichier
+  audio à héberger, aucun droit musical à gérer, ~0 ko de média.
+- **Lumières calées sur la musique** : le moteur audio publie ses évènements de
+  temps, les faisceaux pulsent dessus. Sans son, une horloge de repli prend le
+  relais, les lumières continuent de battre au tempo.
+- **Carte 3D** qui suit la souris, ou le gyroscope sur mobile (permission
+  demandée au moment du tap d'entrée, comme l'exige iOS).
+- **Compte à rebours**, qui bascule sur « Ça se passe maintenant » pendant
+  l'événement puis « Cet évènement est passé ».
+- **Ajouter au calendrier** : génère un `.ics` côté navigateur, horaires
+  convertis en UTC depuis le fuseau du visiteur.
+- **Partager** : `navigator.share` sur mobile, copie du lien ailleurs.
+- **Confettis** au clic sur le bouton de réponse.
+
+## Thèmes
+
+`nightclub` (néon magenta/cyan) · `warehouse` (techno, vert acide) ·
+`prive` (noir & or, reprend la palette du site Arkove) · `mariage` (nuit &
+ivoire, serif) · `anniversaire` (orange/jaune).
+
+Chaque thème porte ses couleurs, sa police d'affichage, son tempo, son style
+musical et une **intensité lumineuse** (`intensity`) — les thèmes doux reçoivent
+des faisceaux plus discrets.
+
+### Ajouter un thème
+Un bloc dans `THEMES` (`assets/config.js`) suffit : couleurs en variables CSS,
+couleurs de faisceaux, intensité, tempo. Il apparaît aussitôt dans le builder.
+
+## Accessibilité et confort
+
+- `prefers-reduced-motion` est respecté : faisceaux figés, particules et
+  confettis désactivés, flash coupé.
+- Le flash de mesure est plafonné à 12 % d'opacité, une fois par mesure, et
+  reste désactivable depuis le builder **et** depuis la carte (bouton lumière).
+  À couper pour un public sensible aux lumières clignotantes.
+- Le son ne démarre jamais tout seul, et se coupe d'un bouton.
+- L'onglet en arrière-plan coupe le son et arrête la boucle de rendu.
+- Le contenu de la carte est du vrai texte (lisible au lecteur d'écran), les
+  animations sont `aria-hidden`.
+
+## Limites connues
+
+- `backdrop-filter` (le verre dépoli de la carte) n'est pas rendu par Firefox
+  si l'utilisateur ne l'a pas activé : la carte reste lisible, simplement moins
+  vitrée.
+- Le lien fait 500 à 700 caractères. Court pour un QR code ou un SMS, mais
+  à raccourcir (bit.ly et consorts) si on le fait tenir dans un visuel imprimé.
+- Les pages portent `noindex` : une invitation n'a rien à faire dans Google.

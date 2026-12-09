@@ -1,0 +1,45 @@
+{
+  "v": 1,
+  "theme": "prive",
+  "host": "ARKOVE",
+  "title": "CARTE NOIRE",
+  "tagline": "Soirée privée sur invitation",
+  "date": "2027-01-30T20:00",
+  "endTime": "02:00",
+  "venue": "Hôtel Lemaire — Salon Doré",
+  "address": "3 place du Théâtre",
+  "city": "Lille",
+  "lineup": [
+    {
+      "n": "Cocktail & mise en bouche",
+      "t": "20:00"
+    },
+    {
+      "n": "Dîner assis",
+      "t": "21:30"
+    },
+    {
+      "n": "DJ set jusqu’au bout",
+      "t": "23:30"
+    }
+  ],
+  "dress": "Tenue de soirée",
+  "note": "Invitation nominative, non cessible.",
+  "guest": "",
+  "rsvp": {
+    "mode": "mailto",
+    "value": "contact@arkove.fr",
+    "label": "Confirmer ma présence"
+  },
+  "deadline": "2027-01-24",
+  "audio": {
+    "style": "club",
+    "bpm": 118
+  },
+  "fx": {
+    "beams": true,
+    "dust": true,
+    "strobe": false,
+    "tilt": true
+  }
+}

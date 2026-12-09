@@ -1,0 +1,45 @@
+{
+  "v": 1,
+  "theme": "nightclub",
+  "host": "ARKOVE PRÉSENTE",
+  "title": "NOCTURNE",
+  "tagline": "Opening night · 400 places",
+  "date": "2027-02-13T23:00",
+  "endTime": "06:00",
+  "venue": "Le Sous-Sol",
+  "address": "14 rue de la Monnaie",
+  "city": "Lille",
+  "lineup": [
+    {
+      "n": "VESPER",
+      "t": "23:00"
+    },
+    {
+      "n": "ALMA KANE",
+      "t": "01:00"
+    },
+    {
+      "n": "B2B — HØRS / NEYL",
+      "t": "03:00"
+    }
+  ],
+  "dress": "Total black — paillettes tolérées",
+  "note": "Entrée sur présentation de cette carte. +18 ans.",
+  "guest": "",
+  "rsvp": {
+    "mode": "link",
+    "value": "https://example.com/billetterie",
+    "label": "Réserver ma place"
+  },
+  "deadline": "2027-02-10",
+  "audio": {
+    "style": "club",
+    "bpm": 126
+  },
+  "fx": {
+    "beams": true,
+    "dust": true,
+    "strobe": true,
+    "tilt": true
+  }
+}

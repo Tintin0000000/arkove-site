@@ -1,0 +1,45 @@
+{
+  "v": 1,
+  "theme": "anniversaire",
+  "host": "C’EST MON ANNIVERSAIRE",
+  "title": "30 ANS",
+  "tagline": "Et je compte bien le fêter fort",
+  "date": "2027-04-10T21:00",
+  "endTime": "03:00",
+  "venue": "Chez Léa — rooftop",
+  "address": "22 rue des Arts",
+  "city": "Lille",
+  "lineup": [
+    {
+      "n": "Apéro sur le toit",
+      "t": "21:00"
+    },
+    {
+      "n": "Playlist ouverte à tous",
+      "t": "23:00"
+    },
+    {
+      "n": "Gâteau (obligatoire)",
+      "t": "00:30"
+    }
+  ],
+  "dress": "Une touche de jaune",
+  "note": "Pas de cadeau, juste toi (et une bouteille).",
+  "guest": "",
+  "rsvp": {
+    "mode": "mailto",
+    "value": "lea@example.com",
+    "label": "Je réponds"
+  },
+  "deadline": "2027-04-05",
+  "audio": {
+    "style": "club",
+    "bpm": 120
+  },
+  "fx": {
+    "beams": true,
+    "dust": true,
+    "strobe": true,
+    "tilt": true
+  }
+}

@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Invitation</title>
+  <meta name="description" content="Carte d'invitation immersive — Arkove.">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#05040a">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Vous êtes invité">
+  <meta property="og:description" content="Ouvrez votre carte d'invitation.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2305040a'/%3E%3Ctext x='16' y='23' font-family='Helvetica,Arial' font-size='17' font-weight='bold' fill='%23ff2e88' text-anchor='middle'%3EA%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="assets/invite.css">
+  <script src="assets/config.js"></script>
+  <script>
+    /* thème appliqué avant le premier rendu : pas de flash de couleurs */
+    (function () {
+      try {
+        window.__cfg = window.Invite.readConfig();
+        window.Invite.applyTheme(window.__cfg.theme);
+      } catch (e) { /* invite.js réessaiera */ }
+    })();
+  </script>
+</head>
+<body>
+  <canvas id="stage" aria-hidden="true"></canvas>
+
+  <!-- écran d'entrée : indispensable pour démarrer le son (politique navigateurs) -->
+  <div class="gate" id="gate">
+    <div class="gate-in">
+      <p class="kicker" id="gHost"></p>
+      <h1 class="ttl" id="gTitle"></h1>
+      <p class="lead" id="gLead">Vous avez reçu une invitation.</p>
+      <button class="enter" id="enter" type="button">
+        <span>Appuyez pour entrer</span>
+      </button>
+      <button class="silent" id="silent" type="button">Entrer sans le son</button>
+      <p class="gate-note" id="gateNote">
+        Cette carte contient de la musique et des jeux de lumière animés.
+      </p>
+    </div>
+  </div>
+
+  <main class="scene" id="scene">
+    <article class="pass" id="pass">
+      <div class="pass-top">
+        <p class="kicker" id="host"></p>
+        <h1 class="ttl" id="title"></h1>
+        <p class="tag" id="tagline"></p>
+      </div>
+
+      <div class="perf"><span></span></div>
+
+      <div class="pass-body">
+        <div class="meta" id="meta"></div>
+
+        <section class="lineup" id="lineupWrap" hidden>
+          <p class="kicker sm" id="lineupLabel">Au programme</p>
+          <ul id="lineup"></ul>
+        </section>
+
+        <div class="count" id="count" hidden>
+          <p class="kicker sm">Avant le début</p>
+          <div class="grid" aria-hidden="true">
+            <div class="cell"><b id="cd">00</b><i>jours</i></div>
+            <div class="cell"><b id="ch">00</b><i>heures</i></div>
+            <div class="cell"><b id="cm">00</b><i>min</i></div>
+            <div class="cell"><b id="cs">00</b><i>sec</i></div>
+          </div>
+          <p class="count-msg" id="countMsg" hidden></p>
+          <p class="sr-only" id="countText" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);"></p>
+        </div>
+
+        <p class="note" id="note" hidden></p>
+      </div>
+
+      <div class="perf"><span></span></div>
+
+      <div class="pass-foot">
+        <div class="guest" id="guestRow"></div>
+        <div class="acts">
+          <a class="cta" id="rsvp" hidden></a>
+          <div class="pair">
+            <button class="cta ghost" id="ics" type="button">Calendrier</button>
+            <button class="cta ghost" id="share" type="button">Partager</button>
+          </div>
+        </div>
+        <p class="sig">Carte animée par <a href="../index.html">Arkove</a></p>
+      </div>
+    </article>
+  </main>
+
+  <div class="hud">
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <button id="fxBtn" type="button" title="Lumières" aria-label="Activer ou couper les lumières animées">
+      <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+        <path d="M10 2.5v2M4.6 4.6l1.4 1.4M2.5 10h2M15.4 4.6L14 6M17.5 10h-2M10 13a3 3 0 100-6 3 3 0 000 6zM7.5 17.5h5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+      </svg>
+    </button>
+    <button id="sound" type="button" title="Son" aria-label="Couper ou remettre le son">
+      <svg class="on-ico" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+        <path d="M4 8v4h2.5L10 15V5L6.5 8H4zM13 7.5a3.5 3.5 0 010 5M15.2 5a6.5 6.5 0 010 10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <svg class="off-ico" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+        <path d="M4 8v4h2.5L10 15V5L6.5 8H4zM13.5 8l4 4M17.5 8l-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </button>
+  </div>
+
+  <script src="assets/audio.js"></script>
+  <script src="assets/visuals.js"></script>
+  <script src="assets/invite.js"></script>
+</body>
+</html>

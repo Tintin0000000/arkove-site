@@ -1,0 +1,49 @@
+{
+  "v": 1,
+  "theme": "mariage",
+  "host": "NOUS NOUS MARIONS",
+  "title": "CLARA & SAMI",
+  "tagline": "Et on aimerait vous y voir",
+  "date": "2027-06-19T16:00",
+  "endTime": "04:00",
+  "venue": "Domaine des Hauts Vents",
+  "address": "1 chemin des Vignes",
+  "city": "Wambrechies",
+  "lineup": [
+    {
+      "n": "Cérémonie",
+      "t": "16:00"
+    },
+    {
+      "n": "Cocktail dans le parc",
+      "t": "18:00"
+    },
+    {
+      "n": "Dîner",
+      "t": "20:00"
+    },
+    {
+      "n": "Ouverture du bal",
+      "t": "23:00"
+    }
+  ],
+  "dress": "Élégant, couleurs claires bienvenues",
+  "note": "Hébergements et liste sur demande.",
+  "guest": "",
+  "rsvp": {
+    "mode": "mailto",
+    "value": "clara.sami@example.com",
+    "label": "Répondre à l’invitation"
+  },
+  "deadline": "2027-04-30",
+  "audio": {
+    "style": "ambient",
+    "bpm": 72
+  },
+  "fx": {
+    "beams": true,
+    "dust": true,
+    "strobe": false,
+    "tilt": true
+  }
+}

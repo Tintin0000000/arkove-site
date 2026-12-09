@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Arkove — Générateur de cartes d'invitation</title>
+  <meta name="robots" content="noindex">
+  <link rel="stylesheet" href="assets/builder.css">
+  <script src="assets/config.js"></script>
+</head>
+<body>
+<div class="app">
+  <form class="panel" id="form" autocomplete="off">
+    <h1>Générateur de cartes d'invitation</h1>
+    <p class="sub">Remplissez, l'aperçu se met à jour. Le lien final contient toute la carte : rien à héberger en plus, rien à recoder.</p>
+
+    <fieldset>
+      <legend>Modèle</legend>
+      <label for="preset">Partir d'un préréglage</label>
+      <select id="preset">
+        <option value="">— choisir —</option>
+      </select>
+      <label for="theme">Ambiance</label>
+      <select id="theme" name="theme"></select>
+    </fieldset>
+
+    <fieldset>
+      <legend>En-tête</legend>
+      <label for="host">Sur-titre (qui invite)</label>
+      <input type="text" id="host" name="host" placeholder="ARKOVE PRÉSENTE">
+      <label for="title">Titre de l'évènement</label>
+      <input type="text" id="title" name="title" placeholder="NOCTURNE">
+      <label for="tagline">Accroche</label>
+      <input type="text" id="tagline" name="tagline" placeholder="Opening night">
+    </fieldset>
+
+    <fieldset>
+      <legend>Quand &amp; où</legend>
+      <div class="two">
+        <div><label for="date">Début</label><input type="datetime-local" id="date" name="date"></div>
+        <div><label for="endTime">Fin</label><input type="time" id="endTime" name="endTime"></div>
+      </div>
+      <label for="venue">Lieu</label>
+      <input type="text" id="venue" name="venue" placeholder="Le Sous-Sol">
+      <div class="two">
+        <div><label for="address">Adresse</label><input type="text" id="address" name="address"></div>
+        <div><label for="city">Ville</label><input type="text" id="city" name="city"></div>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>Programme</legend>
+      <div id="lineup"></div>
+      <button type="button" class="mini" id="addLine">+ ajouter une ligne</button>
+      <p class="hint">Heure puis intitulé — DJ, cérémonie, dîner, ce que vous voulez.</p>
+    </fieldset>
+
+    <fieldset>
+      <legend>Détails</legend>
+      <label for="dress">Dress code</label>
+      <input type="text" id="dress" name="dress" placeholder="Total black">
+      <label for="note">Mention en bas de carte</label>
+      <textarea id="note" name="note" placeholder="Entrée sur présentation de cette carte."></textarea>
+    </fieldset>
+
+    <fieldset>
+      <legend>Réponse</legend>
+      <label for="rsvpMode">Type de bouton</label>
+      <select id="rsvpMode">
+        <option value="none">Aucun bouton</option>
+        <option value="mailto">Email (mailto)</option>
+        <option value="link">Lien externe (billetterie, formulaire…)</option>
+      </select>
+      <label for="rsvpValue">Adresse email ou URL</label>
+      <input type="text" id="rsvpValue" placeholder="contact@arkove.fr">
+      <div class="two">
+        <div><label for="rsvpLabel">Texte du bouton</label><input type="text" id="rsvpLabel" placeholder="Je viens"></div>
+        <div><label for="deadline">Répondre avant le</label><input type="date" id="deadline" name="deadline"></div>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>Son &amp; effets</legend>
+      <label for="audioStyle">Musique (synthétisée, aucun fichier)</label>
+      <select id="audioStyle">
+        <option value="club">Club — kick, clap, basse, stabs</option>
+        <option value="ambient">Ambient — nappes lentes</option>
+        <option value="none">Aucune</option>
+      </select>
+      <label for="bpm">Tempo — <span id="bpmOut">126</span> BPM</label>
+      <input type="range" id="bpm" min="60" max="150" step="1" value="126">
+      <div class="chk"><input type="checkbox" id="fxBeams" checked><label for="fxBeams" style="margin:0">Faisceaux de lumière</label></div>
+      <div class="chk"><input type="checkbox" id="fxDust" checked><label for="fxDust" style="margin:0">Particules</label></div>
+      <div class="chk"><input type="checkbox" id="fxStrobe" checked><label for="fxStrobe" style="margin:0">Flash à chaque mesure</label></div>
+      <div class="chk"><input type="checkbox" id="fxTilt" checked><label for="fxTilt" style="margin:0">Carte 3D (souris / gyroscope)</label></div>
+      <p class="hint">Le flash reste volontairement discret. Coupez-le pour un public sensible aux lumières clignotantes ; les préférences système « animations réduites » sont respectées automatiquement.</p>
+    </fieldset>
+
+    <fieldset>
+      <legend>Invités</legend>
+      <label for="guest">Nom sur la carte (optionnel)</label>
+      <input type="text" id="guest" placeholder="Marie D.">
+      <label for="guests">Liste d'invités — un nom par ligne</label>
+      <textarea id="guests" placeholder="Marie D.&#10;Paul & Inès&#10;Famille Bertin"></textarea>
+      <button type="button" class="mini" id="genLinks" style="margin-top:.5rem">Générer un lien par invité</button>
+      <label for="linksOut" id="linksLabel" hidden>Liens nominatifs (CSV)</label>
+      <textarea class="links" id="linksOut" readonly hidden></textarea>
+    </fieldset>
+
+    <fieldset>
+      <legend>Fichier</legend>
+      <div class="stack two-up">
+        <button type="button" class="btn ghost" id="exportJson">Exporter .json</button>
+        <button type="button" class="btn ghost" id="importBtn">Importer .json</button>
+      </div>
+      <input type="file" id="importJson" accept=".json,application/json" hidden>
+      <p class="hint">Gardez le .json d'un client : il se réimporte ici pour refaire ou modifier la carte plus tard.</p>
+    </fieldset>
+
+    <p class="hint"><a href="../index.html">← Retour au site Arkove</a></p>
+  </form>
+
+  <div class="view">
+    <div class="bar">
+      <input type="text" id="url" readonly aria-label="Lien de la carte">
+      <button type="button" class="mini" id="copy">Copier</button>
+      <a class="mini" id="open" href="#" target="_blank" rel="noopener">Ouvrir</a>
+    </div>
+    <div class="frame">
+      <iframe id="preview" title="Aperçu de la carte"></iframe>
+      <button type="button" class="mini reload" id="reload">Rejouer l'animation</button>
+    </div>
+  </div>
+</div>
+<div class="toastb" id="toast" role="status" aria-live="polite"></div>
+<script src="assets/builder.js"></script>
+</body>
+</html>

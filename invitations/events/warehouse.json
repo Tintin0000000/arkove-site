@@ -1,0 +1,45 @@
+{
+  "v": 1,
+  "theme": "warehouse",
+  "host": "COLLECTIF BÉTON",
+  "title": "HANGAR 9",
+  "tagline": "Techno · lieu secret",
+  "date": "2027-03-20T22:30",
+  "endTime": "08:00",
+  "venue": "Adresse communiquée 24 h avant",
+  "address": "",
+  "city": "Roubaix",
+  "lineup": [
+    {
+      "n": "KRYSTAL NOISE",
+      "t": "22:30"
+    },
+    {
+      "n": "DØME",
+      "t": "00:30"
+    },
+    {
+      "n": "LIVE — ACIER",
+      "t": "03:00"
+    }
+  ],
+  "dress": "Viens comme tu danses",
+  "note": "Aucune photo à l’intérieur. Vestiaire 2 €.",
+  "guest": "",
+  "rsvp": {
+    "mode": "mailto",
+    "value": "guestlist@example.com",
+    "label": "M’inscrire à la guest list"
+  },
+  "deadline": "",
+  "audio": {
+    "style": "club",
+    "bpm": 134
+  },
+  "fx": {
+    "beams": true,
+    "dust": true,
+    "strobe": true,
+    "tilt": true
+  }
+}
