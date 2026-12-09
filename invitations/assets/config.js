@@ -306,6 +306,12 @@
     var cfg = null;
     if (q.get('c')) cfg = decode(q.get('c'));
     if (!cfg && q.get('p') && PRESETS[q.get('p')]) cfg = clone(PRESETS[q.get('p')]);
+    // repli sur l'ancre (#nightclub) : certains hébergeurs ne transmettent
+    // pas la query string à la page, l'ancre passe toujours.
+    if (!cfg) {
+      var h = (global.location.hash || '').replace(/^#/, '');
+      if (h && PRESETS[h]) cfg = clone(PRESETS[h]);
+    }
     if (!cfg) cfg = clone(PRESETS.nightclub);
     cfg = merge(DEFAULTS, cfg);
     if (!THEMES[cfg.theme]) cfg.theme = 'nightclub';
