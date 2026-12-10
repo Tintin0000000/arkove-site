@@ -110,7 +110,11 @@
     venue: '',
     address: '',
     city: '',
-    lineup: [],          // [{ n: 'DJ VESPER', t: '23:30' }]
+    lineup: [],          // [{ t: '23:30', n: 'DJ VESPER', e: '🎧', d: 'description' }]
+                         // e et d ne servent qu'au format long (soiree.html)
+    quiz: [],            // [{ q: 'La boisson officielle ?', o: ['Bière', 'Vin'] }]
+    guests: [],          // ['Léa', 'Téo'] — mur des confirmés
+    playlist: [],        // [{ t: 'Dancing Queen — ABBA', by: 'Téo' }]
     dress: '',
     note: '',
     guest: '',
@@ -245,9 +249,34 @@
       address: '22 rue des Arts',
       city: 'Lille',
       lineup: [
-        { n: 'Apéro sur le toit', t: '21:00' },
-        { n: 'Playlist ouverte à tous', t: '23:00' },
-        { n: 'Gâteau (obligatoire)', t: '00:30' }
+        { t: '21:00', n: 'Apéro sur le toit', e: '🥂',
+          d: 'On commence tranquille, avec vue. Arrive quand tu veux.' },
+        { t: '23:00', n: 'Playlist ouverte à tous', e: '🎧',
+          d: 'Chacun passe son morceau. Ajoute le tien plus bas.' },
+        { t: '00:30', n: 'Gâteau (obligatoire)', e: '🎂',
+          d: 'Trente bougies, une seule tentative. Préparez les téléphones.' },
+        { t: '02:00', n: 'Et après… en bas', e: '🌙',
+          d: 'Pour les plus motivé·e·s, on finit la nuit au club d’en face.' }
+      ],
+      quiz: [
+        { q: '🍸 La boisson officielle de la soirée ?',
+          o: ['Spritz', 'Bière', 'Vin orange', 'Ce que j’aurai sous la main'] },
+        { q: '🕛 Tu arrives vraiment à quelle heure ?',
+          o: ['21h pile', 'Vers 22h30', 'Après minuit', 'Je ne promets rien'] },
+        { q: '🎤 Karaoké à 3h du matin ?',
+          o: ['Évidemment', 'Seulement si on insiste', 'Pitié non'] },
+        { q: '🥐 Qui ramène les croissants au réveil ?',
+          o: ['Moi', 'Sûrement pas moi', 'On verra bien'] }
+      ],
+      guests: ['Téo', 'Camille', 'Sarah', 'Yanis', 'Jules', 'Inès',
+        'Malik', 'Chloé', 'Noa', 'Adrien', 'Rim', 'Lucas'],
+      playlist: [
+        { t: 'Dancing Queen — ABBA', by: 'Téo' },
+        { t: 'Alexandrie Alexandra — Claude François', by: 'Camille' },
+        { t: 'Ain’t No Mountain High Enough — Marvin Gaye', by: 'Sarah' },
+        { t: 'La Tournée du patron — Renaud', by: 'Yanis' },
+        { t: 'Hung Up — Madonna', by: 'Inès' },
+        { t: 'Where Is My Mind — Pixies', by: 'Malik' }
       ],
       dress: 'Une touche de jaune',
       note: 'Pas de cadeau, juste toi (et une bouteille).',
@@ -305,7 +334,12 @@
     }
     if (cfg.theme) out.t = cfg.theme;
     if (cfg.lineup && cfg.lineup.length) {
-      out.l = cfg.lineup.map(function (i) { return [i.t || '', i.n || '']; });
+      // [t, n, e, d] — les cases vides de la fin sont retirées
+      out.l = cfg.lineup.map(function (i) {
+        var a = [i.t || '', i.n || '', i.e || '', i.d || ''];
+        while (a.length && !a[a.length - 1]) a.pop();
+        return a;
+      });
     }
     if (cfg.rsvp && cfg.rsvp.mode && cfg.rsvp.mode !== 'none' && cfg.rsvp.value) {
       out.r = [cfg.rsvp.mode === 'mailto' ? 'm' : 'l', cfg.rsvp.value, cfg.rsvp.label || ''];
@@ -319,7 +353,26 @@
     var bits = 0, f = cfg.fx || {};
     Object.keys(FX).forEach(function (n) { if (f[n] !== false) bits |= FX[n]; });
     if (bits !== 15) out.f = bits;
+    packList(cfg, out);
     return out;
+  }
+
+  function packList(cfg, out) {
+    if (cfg.quiz && cfg.quiz.length) {
+      out.qz = cfg.quiz.map(function (q) { return [q.q || ''].concat(q.o || []); });
+    }
+    if (cfg.guests && cfg.guests.length) out.gs = cfg.guests.slice();
+    if (cfg.playlist && cfg.playlist.length) {
+      out.pl = cfg.playlist.map(function (t) {
+        return t.by ? [t.t || '', t.by] : [t.t || ''];
+      });
+    }
+  }
+
+  function unpackList(o, cfg) {
+    if (o.qz) cfg.quiz = o.qz.map(function (a) { return { q: a[0], o: a.slice(1) }; });
+    if (o.gs) cfg.guests = o.gs.slice();
+    if (o.pl) cfg.playlist = o.pl.map(function (a) { return { t: a[0], by: a[1] || '' }; });
   }
 
   function unpack(o) {
@@ -327,7 +380,10 @@
     if (o.theme !== undefined || o.title !== undefined) return o;   // format lisible
     var cfg = { v: 1 }, k;
     for (k in KEYS) { if (o[KEYS[k]] !== undefined) cfg[k] = o[KEYS[k]]; }
-    if (o.l) cfg.lineup = o.l.map(function (i) { return { t: i[0], n: i[1] }; });
+    if (o.l) cfg.lineup = o.l.map(function (i) {
+      return { t: i[0] || '', n: i[1] || '', e: i[2] || '', d: i[3] || '' };
+    });
+    unpackList(o, cfg);
     if (o.r) cfg.rsvp = { mode: o.r[0] === 'm' ? 'mailto' : 'link', value: o.r[1], label: o.r[2] || '' };
     var th = THEMES[cfg.theme] || THEMES.nightclub;
     cfg.audio = { style: o.as || th.audio.style, bpm: o.ab || th.audio.bpm };

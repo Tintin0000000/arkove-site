@@ -105,7 +105,9 @@
 
   /* --------------------------------------------------------------- aperçu */
   function cardUrl(c, preview, guest) {
-    var base = location.href.replace(/builder\.html.*$/, 'index.html');
+    // le même encodage sert aux deux formats : seule la page change
+    var page = ($('fmt') && $('fmt').value) || 'index.html';
+    var base = location.href.replace(/builder\.html.*$/, page);
     var u = base + '?c=' + I.encode(c);
     if (guest) u += '&g=' + encodeURIComponent(guest);
     if (preview) u += '&preview=1';
@@ -155,6 +157,7 @@
   });
   $('bpm').addEventListener('input', function () { $('bpm').dataset.touched = '1'; });
 
+  $('fmt').addEventListener('change', function () { sync(true); });
   $('reload').addEventListener('click', function () { sync(true); });
 
   /* --------------------------------------------------------------- actions */

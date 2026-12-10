@@ -9,6 +9,7 @@
      node build-standalone.js mariage                  -> un préréglage
      node build-standalone.js ma-carte.json sortie.html
      node build-standalone.js --demo demo.html         -> + sélecteur d'ambiance
+     node build-standalone.js --site anniversaire s.html  -> format site long
 */
 'use strict';
 const fs = require('fs');
@@ -25,7 +26,12 @@ const I = global.Invite;
 
 const args = process.argv.slice(2);
 const demo = args.includes('--demo');
-const rest = args.filter(a => a !== '--demo');
+const site = args.includes('--site');          // format « site de soirée »
+const rest = args.filter(a => a !== '--demo' && a !== '--site');
+if (site && demo) {
+  console.error('--site et --demo ne vont pas ensemble : le format long n’a pas de sélecteur d’ambiance.');
+  process.exit(1);
+}
 // en mode --demo, un argument seul est la sortie, pas la source
 const source = demo ? (rest.length > 1 ? rest[0] : 'nightclub') : (rest[0] || 'nightclub');
 const outArg = demo ? (rest.length > 1 ? rest[1] : rest[0]) : rest[1];
@@ -43,28 +49,46 @@ if (I.PRESETS[source]) {
 if (!I.THEMES[cfg.theme]) cfg.theme = 'nightclub';
 if (demo && cfg.theme === 'nightclub' && !cfg.guest) cfg.guest = 'Marie D.';
 
-const out = outArg || (demo ? 'demo-invitations.html' : 'invitation-' +
+const out = outArg || (demo ? 'demo-invitations.html' : (site ? 'soiree-' : 'invitation-') +
   (cfg.title || 'carte').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '')
     .replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') + '.html');
 
-let html = A('index.html');
+const PAGE = site ? 'soiree.html' : 'index.html';
+const CSS = site ? ['assets/invite.css', 'assets/soiree.css'] : ['assets/invite.css'];
+const JS = site ? ['config.js', 'audio.js', 'soiree.js']
+  : ['config.js', 'audio.js', 'visuals.js', 'invite.js'];
+
+let html = A(PAGE);
 
 // 1. CSS en ligne
-html = html.replace('<link rel="stylesheet" href="assets/invite.css">',
-  '<style>\n' + A('assets/invite.css') + '\n  </style>');
+for (const c of CSS) {
+  const tag = html.match(new RegExp('<link rel="stylesheet" href="' + c + '"\\s*/?>'));
+  if (!tag) { console.error('Feuille de style introuvable dans ' + PAGE + ' : ' + c); process.exit(1); }
+  html = html.replace(tag[0], '<style>\n' + A(c) + '\n  </style>');
+}
 
 // 2. config figée dans la page : plus besoin de query string
-const BOOTSTRAP = /\/\* thème appliqué[\s\S]*?\}\)\(\);/;
-if (!BOOTSTRAP.test(html)) {
-  console.error('Le bloc d\'amorçage de index.html est introuvable : la config ne serait pas injectée.');
-  process.exit(1);
+if (site) {
+  // soiree.js lit window.__cfg s'il existe ; on l'écrit juste avant lui
+  const anchor = '<script src="assets/soiree.js"></script>';
+  if (html.indexOf(anchor) === -1) {
+    console.error('Le script soiree.js est introuvable dans soiree.html.'); process.exit(1);
+  }
+  html = html.replace(anchor,
+    '<script>window.__cfg = ' + JSON.stringify(cfg) + ';</script>\n' + anchor);
+} else {
+  const BOOTSTRAP = /\/\* thème appliqué[\s\S]*?\}\)\(\);/;
+  if (!BOOTSTRAP.test(html)) {
+    console.error('Le bloc d\'amorçage de index.html est introuvable : la config ne serait pas injectée.');
+    process.exit(1);
+  }
+  html = html.replace(BOOTSTRAP,
+    'window.__cfg = ' + JSON.stringify(cfg) + ';\n' +
+    '    window.Invite.applyTheme(window.__cfg.theme);');
 }
-html = html.replace(BOOTSTRAP,
-  'window.__cfg = ' + JSON.stringify(cfg) + ';\n' +
-  '    window.Invite.applyTheme(window.__cfg.theme);');
 
 // 3. scripts en ligne, dans l'ordre de chargement
-for (const f of ['config.js', 'audio.js', 'visuals.js', 'invite.js']) {
+for (const f of JS) {
   html = html.replace('<script src="assets/' + f + '"></script>',
     '<script>\n' + A('assets/' + f) + '\n  </script>');
 }
@@ -132,12 +156,12 @@ if (demo) {
 </body>`);
 }
 
-for (const f of ['config.js', 'audio.js', 'visuals.js', 'invite.js']) {
+for (const f of JS) {
   if (html.indexOf('assets/' + f) !== -1) {
     console.error('Script non inliné : assets/' + f); process.exit(1);
   }
 }
-if (html.indexOf('assets/invite.css') !== -1) {
+if (CSS.some(c => html.indexOf(c) !== -1)) {
   console.error('Feuille de style non inlinée.'); process.exit(1);
 }
 if (html.indexOf(JSON.stringify(cfg.title)) === -1) {

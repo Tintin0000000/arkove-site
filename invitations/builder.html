@@ -134,12 +134,16 @@
 
   <div class="view">
     <div class="bar">
-      <input type="text" id="url" readonly aria-label="Lien de la carte">
+      <select id="fmt" class="mini" aria-label="Format de l'invitation">
+        <option value="index.html">Carte</option>
+        <option value="soiree.html">Site</option>
+      </select>
+      <input type="text" id="url" readonly aria-label="Lien de l'invitation">
       <button type="button" class="mini" id="copy">Copier</button>
       <a class="mini" id="open" href="#" target="_blank" rel="noopener">Ouvrir</a>
     </div>
     <div class="frame">
-      <iframe id="preview" title="Aperçu de la carte"></iframe>
+      <iframe id="preview" title="Aperçu de l'invitation"></iframe>
       <button type="button" class="mini reload" id="reload">Rejouer l'animation</button>
     </div>
   </div>

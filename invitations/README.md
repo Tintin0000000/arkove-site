@@ -21,6 +21,52 @@ invitations/
 └─ events/*.json       les préréglages, exportés pour réimport
 ```
 
+## Deux formats pour une même soirée
+
+La configuration est unique ; seule la page change.
+
+| Format | Page | Pour quoi |
+| --- | --- | --- |
+| **Carte** | `index.html` | Le pass plein écran. Court, se lit en dix secondes, se partage en story. |
+| **Site** | `soiree.html` | La page longue : chargement, titre géant, infos, compte à rebours, programme, réponse, sondage, mur des invités, playlist, final. |
+
+Dans le générateur (`builder.html`), le menu **Format** bascule le lien et
+l'aperçu de l'un à l'autre. Le même `?c=` fonctionne sur les deux pages :
+un client qui a déjà son lien de carte peut passer au site en changeant le
+nom du fichier.
+
+Le format site ajoute quatre champs optionnels à la configuration, ignorés
+par la carte :
+
+- `lineup[].e` et `lineup[].d` — un emoji et une description par étape du
+  programme ;
+- `quiz` — `[{ q: 'La question', o: ['Choix 1', 'Choix 2'] }]` ;
+- `guests` — les prénoms du mur des confirmés ;
+- `playlist` — `[{ t: 'Titre — Artiste', by: 'Prénom' }]`.
+
+Quand une liste est vide, sa section disparaît : une invitation sans
+sondage n'affiche pas de bloc sondage vide.
+
+### Ce que le format site ne fait pas
+
+Le mur des invités et la playlist sont alimentés par la configuration, pas
+par une base de données. Quand un invité répond, son prénom et sa chanson
+s'ajoutent **sur son écran à lui**, et sa réponse part à l'hôte par le
+canal choisi (mail, WhatsApp, lien). Les autres invités ne les voient pas
+tant que l'hôte n'a pas mis la configuration à jour. Rendre le mur
+réellement partagé demande un stockage côté serveur : c'est le seul point
+du produit qui ne tient pas dans un lien.
+
+La boule à facettes est dessinée sur un canvas : facettes projetées sur
+une sphère, argentées, la couleur du thème n'apparaissant que dans les
+éclats. Mesurée à 60 images par seconde en rendu logiciel.
+
+Le lien d'un site complet est plus long que celui d'une carte (environ
+2 000 caractères pour le préréglage anniversaire, contre 600). Les
+navigateurs l'acceptent, mais certaines messageries tronquent les liens
+très longs dans leurs aperçus : pour un site chargé, préférer
+`soiree.html?p=<préréglage>` ou le fichier autonome.
+
 ## Fabriquer une carte
 
 Ouvrir `builder.html`, remplir, copier le lien. C'est tout — le lien **contient
@@ -56,6 +102,7 @@ node build-standalone.js                    # nightclub -> invitation-nocturne.h
 node build-standalone.js mariage
 node build-standalone.js ma-carte.json sortie.html
 node build-standalone.js --demo demo.html   # + sélecteur d'ambiance
+node build-standalone.js --site anniversaire soiree.html   # format site long
 ```
 
 Produit **un seul fichier HTML** qui contient tout : CSS, JS et config figée.
