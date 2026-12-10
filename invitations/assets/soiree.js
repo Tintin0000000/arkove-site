@@ -396,19 +396,49 @@
 
   /* ------------------------------------------------------------ musique */
   var engine = null;
+  var mixStyle = (cfg.audio && cfg.audio.style) || 'club';
+  var mixBpm = (cfg.audio && cfg.audio.bpm) || 120;
+
+  function playMusic() {
+    if (engine) { engine.stop(); engine = null; }
+    try {
+      engine = new window.InviteAudio.Engine({ style: mixStyle, bpm: mixBpm });
+      engine.start();
+      $('snd').setAttribute('aria-pressed', 'true');
+    } catch (err) { toast('Le son n’a pas pu démarrer.'); }
+  }
+
   $('snd').addEventListener('click', function () {
-    var on = this.getAttribute('aria-pressed') === 'true';
-    if (on) {
+    if (this.getAttribute('aria-pressed') === 'true') {
       if (engine) { engine.stop(); engine = null; }
       this.setAttribute('aria-pressed', 'false');
       return;
     }
-    try {
-      engine = new window.InviteAudio.Engine(cfg.audio || { style: 'club', bpm: 120 });
-      engine.start();
-      this.setAttribute('aria-pressed', 'true');
-    } catch (err) { toast('Le son n’a pas pu démarrer.'); }
+    playMusic();
   });
+
+  /* Menu d'écoute : réservé à la démonstration (?mix=1 ou fichier construit
+     avec --mix). Une invitation envoyée à un invité n'en a pas. */
+  var MIX = { club: 'Club', acid: 'Acid — warehouse', disco: 'Disco',
+    lounge: 'Lounge — rhodes', sensual: 'Lent & sensuel', ambient: 'Ambient' };
+  var BPM = { club: 126, acid: 134, disco: 115, lounge: 118, sensual: 100, ambient: 72 };
+  if (window.__mix || /[?&]mix=1/.test(location.search)) {
+    var sel = document.createElement('select');
+    sel.className = 'hud-sel';
+    sel.setAttribute('aria-label', 'Choisir la musique');
+    Object.keys(MIX).forEach(function (k) {
+      var o = document.createElement('option');
+      o.value = k; o.textContent = MIX[k];
+      if (k === mixStyle) o.selected = true;
+      sel.appendChild(o);
+    });
+    sel.addEventListener('change', function () {
+      mixStyle = sel.value; mixBpm = BPM[mixStyle];
+      playMusic();                       // on relance pour entendre tout de suite
+      toast(MIX[mixStyle] + ' — ' + mixBpm + ' BPM');
+    });
+    $('hud').insertBefore(sel, $('snd'));
+  }
 
   /* ----------------------------------------------------------- apparition */
   function observe() {

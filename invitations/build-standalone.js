@@ -27,7 +27,8 @@ const I = global.Invite;
 const args = process.argv.slice(2);
 const demo = args.includes('--demo');
 const site = args.includes('--site');          // format « site de soirée »
-const rest = args.filter(a => a !== '--demo' && a !== '--site');
+const mix = args.includes('--mix');            // + menu d'écoute des musiques
+const rest = args.filter(a => a !== '--demo' && a !== '--site' && a !== '--mix');
 if (site && demo) {
   console.error('--site et --demo ne vont pas ensemble : le format long n’a pas de sélecteur d’ambiance.');
   process.exit(1);
@@ -75,7 +76,8 @@ if (site) {
     console.error('Le script soiree.js est introuvable dans soiree.html.'); process.exit(1);
   }
   html = html.replace(anchor,
-    '<script>window.__cfg = ' + JSON.stringify(cfg) + ';</script>\n' + anchor);
+    '<script>window.__cfg = ' + JSON.stringify(cfg) + ';' +
+    (mix ? ' window.__mix = true;' : '') + '</script>\n' + anchor);
 } else {
   const BOOTSTRAP = /\/\* thème appliqué[\s\S]*?\}\)\(\);/;
   if (!BOOTSTRAP.test(html)) {

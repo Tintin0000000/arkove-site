@@ -1,7 +1,9 @@
 /* Arkove — Cartes d'invitation immersives
    audio.js : moteur musical synthétisé (Web Audio API).
    Aucun fichier audio : tout est généré à la volée, donc 0 ko de média à héberger.
-   Deux styles : 'club' (kick/clap/hats/basse/stabs) et 'ambient' (nappes + cloche).
+   Six styles, un par ambiance : club, acid, disco, lounge, sensual, ambient.
+   Chacun a sa grille d'accords et son instrumentation ; le cycle fait huit
+   mesures, avec une relance à la dernière, pour que la boucle ne s'entende pas.
    Le moteur publie ses évènements rythmiques -> les lumières sont réellement calées
    sur le son (et non sur une animation CSS qui dérive). */
 (function (global) {
@@ -9,9 +11,10 @@
 
   var A = global.AudioContext || global.webkitAudioContext;
 
-  // niveau de sortie par style
-  var LEVEL = { club: 0.62, sensual: 0.56, ambient: 0.5 };
-  var STYLES = ['club', 'sensual', 'ambient'];
+  // niveau de sortie et quantité d'écho, par style
+  var LEVEL = { club: 0.62, acid: 0.6, disco: 0.6, lounge: 0.62, sensual: 0.56, ambient: 0.58 };
+  var WET = { club: 0.26, acid: 0.3, disco: 0.22, lounge: 0.38, sensual: 0.42, ambient: 0.5 };
+  var STYLES = ['club', 'acid', 'disco', 'lounge', 'sensual', 'ambient'];
 
   function Engine(opts) {
     opts = opts || {};
@@ -63,7 +66,7 @@
     this.fb = ctx.createGain();
     this.fb.gain.value = 0.28;
     this.wet = ctx.createGain();
-    this.wet.gain.value = this.style === 'ambient' ? 0.5 : (this.style === 'sensual' ? 0.42 : 0.26);
+    this.wet.gain.value = WET[this.style] != null ? WET[this.style] : 0.26;
     this.delay.connect(this.fb); this.fb.connect(this.delay);
     this.delay.connect(this.wet); this.wet.connect(this.lp);
 
@@ -186,21 +189,118 @@
     o.start(t); o.stop(t + 1.7);
   };
 
+  /* tom : sert aux relances de fin de cycle */
+  Engine.prototype._tom = function (t, freq, level) {
+    var ctx = this.ctx, o = ctx.createOscillator(), g = ctx.createGain();
+    o.type = 'sine';
+    o.frequency.setValueAtTime(freq, t);
+    o.frequency.exponentialRampToValueAtTime(freq * 0.55, t + 0.18);
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(level || 0.3, t + 0.005);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + 0.22);
+    o.connect(g); g.connect(this.master);
+    o.start(t); o.stop(t + 0.25);
+  };
+
+  /* pincé : la voix qui porte une mélodie, courte et claire */
+  Engine.prototype._pluck = function (t, freq, dur, level) {
+    var ctx = this.ctx, o = ctx.createOscillator(), o2 = ctx.createOscillator(),
+      f = ctx.createBiquadFilter(), g = ctx.createGain();
+    o.type = 'triangle'; o.frequency.value = freq;
+    o2.type = 'sine'; o2.frequency.value = freq * 2; o2.detune.value = 6;
+    f.type = 'lowpass'; f.Q.value = 2;
+    f.frequency.setValueAtTime(5200, t);
+    f.frequency.exponentialRampToValueAtTime(900, t + dur);
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(level || 0.08, t + 0.006);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    o.connect(f); o2.connect(f); f.connect(g);
+    g.connect(this.master); g.connect(this.delay);
+    o.start(t); o2.start(t); o.stop(t + dur + 0.02); o2.stop(t + dur + 0.02);
+  };
+
+  /* rhodes : deux sinus en FM, le piano électrique des nuits calmes */
+  Engine.prototype._rhodes = function (t, freqs, dur, level) {
+    var ctx = this.ctx, self = this;
+    var g = ctx.createGain();
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(level || 0.07, t + 0.03);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    freqs.forEach(function (fr) {
+      var o = ctx.createOscillator(), m = ctx.createOscillator(), mg = ctx.createGain();
+      o.type = 'sine'; o.frequency.value = fr;
+      m.type = 'sine'; m.frequency.value = fr * 2.01;
+      mg.gain.setValueAtTime(fr * 1.6, t);
+      mg.gain.exponentialRampToValueAtTime(fr * 0.08, t + dur * 0.5);
+      m.connect(mg); mg.connect(o.frequency);
+      o.connect(g);
+      m.start(t); o.start(t); m.stop(t + dur + 0.05); o.stop(t + dur + 0.05);
+    });
+    g.connect(self.master); g.connect(self.delay);
+  };
+
+  /* acid : une seule ligne de saw très résonnante, accents et glissés */
+  Engine.prototype._acid = function (t, freq, dur, accent) {
+    var ctx = this.ctx, o = ctx.createOscillator(),
+      f = ctx.createBiquadFilter(), g = ctx.createGain();
+    o.type = 'sawtooth';
+    o.frequency.setValueAtTime(freq, t);
+    f.type = 'lowpass'; f.Q.value = accent ? 16 : 11;
+    f.frequency.setValueAtTime(accent ? 2400 : 1100, t);
+    f.frequency.exponentialRampToValueAtTime(240, t + dur * 1.4);
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(accent ? 0.2 : 0.13, t + 0.008);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    o.connect(f); f.connect(g); g.connect(this.master);
+    if (accent) g.connect(this.delay);
+    o.start(t); o.stop(t + dur + 0.02);
+  };
+
   /* -------------------------------------------------------------- séquence */
-  // La mineur : i - VI - III - VII  (Am - F - C - G)
-  var ROOTS = [55.00, 43.65, 65.41, 49.00];
-  var CHORDS = [
-    [220.00, 261.63, 329.63],   // Am
-    [174.61, 220.00, 261.63],   // F
-    [261.63, 329.63, 392.00],   // C
-    [196.00, 246.94, 293.66]    // G
-  ];
+  /* Une suite d'accords par style : quatre styles qui tournent tous sur la
+     même grille finissent par se ressembler, quel que soit le rythme. */
+  var PROGS = {
+    // Am - F - C - G : mineur, droit, fait pour le club
+    club: { roots: [55.00, 43.65, 65.41, 49.00], chords: [
+      [220.00, 261.63, 329.63], [174.61, 220.00, 261.63],
+      [261.63, 329.63, 392.00], [196.00, 246.94, 293.66]] },
+    // deux fondamentales et un bourdon : l'acid tient par la ligne, pas par l'harmonie
+    acid: { roots: [55.00, 55.00, 65.41, 49.00], chords: [
+      [110.00, 164.81], [110.00, 164.81], [130.81, 196.00], [98.00, 146.83]] },
+    // Am7 - D7 - Gmaj7 - Cmaj7 : la ronde de quintes du disco
+    disco: { roots: [55.00, 73.42, 49.00, 65.41], chords: [
+      [220.00, 261.63, 329.63, 392.00], [293.66, 369.99, 440.00, 523.25],
+      [246.94, 293.66, 369.99, 392.00], [261.63, 329.63, 392.00, 493.88]] },
+    // Cmaj7 - Am7 - Dm7 - G7 : le II-V de salon
+    lounge: { roots: [65.41, 55.00, 73.42, 49.00], chords: [
+      [261.63, 329.63, 392.00, 493.88], [220.00, 261.63, 329.63, 392.00],
+      [293.66, 349.23, 440.00, 523.25], [246.94, 293.66, 349.23, 392.00]] },
+    // Am - Fmaj7 - Dm7 - E7 : la septième de dominante pour la tension
+    sensual: { roots: [55.00, 43.65, 73.42, 82.41], chords: [
+      [220.00, 261.63, 329.63], [174.61, 220.00, 261.63, 329.63],
+      [146.83, 174.61, 220.00, 261.63], [164.81, 207.65, 246.94, 293.66]] },
+    // Fmaj7 - Cmaj7 - Gmaj7 - Am7 : majeur ouvert, sans tension
+    ambient: { roots: [43.65, 65.41, 49.00, 55.00], chords: [
+      [174.61, 220.00, 261.63, 329.63], [261.63, 329.63, 392.00, 493.88],
+      [196.00, 246.94, 293.66, 369.99], [220.00, 261.63, 329.63, 392.00]] }
+  };
+
+  // ligne acide : demi-tons au-dessus de la fondamentale, et les pas accentués
+  var ACID_PAT = [0, 0, 12, 0, 7, 0, 0, 10, 0, 12, 0, 0, 7, 0, 3, 0];
+  var ACID_ACC = { 0: 1, 4: 1, 9: 1, 14: 1 };
+  // basse disco : les sauts d'octave qui font le genre
+  var DISCO_BASS = { 0: 1, 3: 1, 6: 2, 8: 1, 11: 2, 14: 1 };
 
   Engine.prototype._schedule = function (step, t) {
-    var bar = Math.floor(step / 16) % 4;
+    // cycle de huit mesures : la boucle de quatre s'entend au bout de 30 s
+    var cyc = Math.floor(step / 16) % 8;
+    var bar = cyc % 4;
     var s = step % 16;
-    var root = ROOTS[bar], chord = CHORDS[bar];
+    var prog = PROGS[this.style] || PROGS.club;
+    var root = prog.roots[bar], chord = prog.chords[bar];
     var sixteenth = 60 / this.bpm / 4;
+    var fill = cyc === 7;                 // dernière mesure : relance aux toms
+    var half = cyc >= 4;                  // seconde moitié : on ajoute une voix
 
     if (this.style === 'club') {
       if (s % 4 === 0) this._kick(t, s === 0 ? 1 : 0.9);
@@ -216,6 +316,41 @@
       if (s === 0) this._stab(t, chord, sixteenth * 3, 0.085);
       if (s === 7 && bar % 2 === 0) this._stab(t, chord, sixteenth * 2, 0.06);
       if (s === 0 && bar === 0) this._pad(t, [chord[0] / 2, chord[1] / 2, chord[2] / 2], sixteenth * 60, 0.045);
+      if (half && (s === 2 || s === 6 || s === 10 || s === 13)) {
+        this._pluck(t, chord[(s / 3 | 0) % chord.length] * 2, sixteenth * 1.8, 0.05);
+      }
+    } else if (this.style === 'acid') {
+      if (!(fill && s >= 12)) { if (s % 4 === 0) this._kick(t, 1); }
+      if (s === 12 && !fill) this._clap(t);
+      if (s % 2 === 1) this._hat(t, false, s === 7 ? 0.1 : 0.065);
+      if (s === 6 || s === 14) this._hat(t, true, 0.085);
+      if (s % 2 === 0 || ACID_ACC[s]) {
+        this._acid(t, root * 4 * Math.pow(2, ACID_PAT[s] / 12), sixteenth * 0.95, !!ACID_ACC[s]);
+      }
+      if (s === 0 && bar % 2 === 0) this._pad(t, chord, sixteenth * 31, 0.04);
+    } else if (this.style === 'disco') {
+      if (!(fill && s === 12) && s % 4 === 0) this._kick(t, s === 0 ? 0.92 : 0.84);
+      if (s === 4 || s === 12) this._clap(t);
+      if (s % 4 === 2) this._hat(t, true, 0.095);       // le contretemps ouvert
+      else if (s % 2 === 0) this._hat(t, false, 0.05);
+      if (DISCO_BASS[s]) this._bass(t, root * DISCO_BASS[s], sixteenth * 1.5);
+      if (s === 0) this._pad(t, chord, sixteenth * 15, 0.055);
+      if (s === 6 || s === 10) this._stab(t, chord, sixteenth * 2, 0.065);
+      if (half && s % 2 === 0) {
+        this._pluck(t, chord[(s / 2) % chord.length] * 2, sixteenth * 1.4, 0.05);
+      }
+    } else if (this.style === 'lounge') {
+      if (s === 0 || s === 8) this._kick(t, 0.62);
+      if (s === 12) this._clap(t);
+      if (s % 2 === 1) this._hat(t, false, 0.035);
+      if (s === 10) this._hat(t, true, 0.05);
+      if (s === 0) this._bass(t, root, sixteenth * 5);
+      if (s === 10) this._bass(t, root * 1.5, sixteenth * 3);
+      if (s === 2) this._rhodes(t, chord, sixteenth * 6, 0.07);
+      if (s === 11) this._rhodes(t, chord, sixteenth * 3, 0.042);
+      if (half && (s === 6 || s === 14)) {
+        this._pluck(t, chord[chord.length - 1] * 2, sixteenth * 3, 0.045);
+      }
     } else if (this.style === 'sensual') {
       // groove lent en demi-temps : le kick respire au lieu de marteler
       if (s === 0) this._kick(t, 0.78);
@@ -227,6 +362,7 @@
       if (s === 10) this._bass(t, root * 1.5, sixteenth * 4);
       if (s === 0) this._pad(t, chord, sixteenth * 17, 0.075);
       if (s === 8 && bar % 2 === 1) this._stab(t, chord, sixteenth * 5, 0.045);
+      if (half && s === 13) this._pluck(t, chord[chord.length - 1] * 2, sixteenth * 4, 0.04);
     } else {
       // ambient : respiration lente, aucune percussion
       if (s === 0) this._pad(t, [chord[0] / 2, chord[1] / 2, chord[2] / 2, chord[0]], sixteenth * 18, 0.07);
@@ -235,11 +371,18 @@
       if (s === 6 && bar % 2 === 1) this._bell(t, chord[0] * 2, 0.025);
     }
 
+    // relance de fin de cycle, pour les styles rythmiques
+    if (fill && s >= 12 && this.style !== 'ambient' && this.style !== 'lounge') {
+      this._tom(t, [180, 150, 125, 105][s - 12], 0.26);
+    }
+
     // évènements publiés pour les visuels
     if (s % 4 === 0) this.queue.push({ t: t, kind: 'beat', step: s, bar: bar });
     if (s === 0) this.queue.push({ t: t, kind: 'bar', step: s, bar: bar });
     if (s === 12 && this.style !== 'ambient') this.queue.push({ t: t, kind: 'clap', step: s, bar: bar });
-    if (this.style === 'club' && s === 4) this.queue.push({ t: t, kind: 'clap', step: s, bar: bar });
+    if (s === 4 && (this.style === 'club' || this.style === 'disco')) {
+      this.queue.push({ t: t, kind: 'clap', step: s, bar: bar });
+    }
   };
 
   Engine.prototype._tick = function () {

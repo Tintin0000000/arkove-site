@@ -34,7 +34,7 @@
       beams: ['#c6ff3d', '#2effc4', '#7a5bff'],
       dust: 'rgba(230,255,210,0.8)',
       intensity: 1,
-      audio: { style: 'club', bpm: 134 }
+      audio: { style: 'acid', bpm: 134 }
     },
     prive: {
       label: 'Club privé (noir & or)',
@@ -49,7 +49,7 @@
       beams: ['#ce9b4c', '#e8c27a', '#6b5a3a'],
       dust: 'rgba(255,238,205,0.8)',
       intensity: 0.85,
-      audio: { style: 'club', bpm: 118 }
+      audio: { style: 'lounge', bpm: 118 }
     },
     libertin: {
       label: 'Club libertin (velours)',
@@ -94,7 +94,7 @@
       beams: ['#ff6b3d', '#ffd23d', '#ff3d9a'],
       dust: 'rgba(255,240,220,0.85)',
       intensity: 1,
-      audio: { style: 'club', bpm: 120 }
+      audio: { style: 'disco', bpm: 115 }
     }
   };
 
@@ -167,7 +167,7 @@
       note: 'Aucune photo à l’intérieur. Vestiaire 2 €.',
       rsvp: { mode: 'mailto', value: 'guestlist@example.com', label: 'M’inscrire à la guest list' },
       deadline: '',
-      audio: { style: 'club', bpm: 134 },
+      audio: { style: 'acid', bpm: 134 },
       fx: { beams: true, dust: true, strobe: true, tilt: true }
     },
     prive: {
@@ -189,7 +189,7 @@
       note: 'Invitation nominative, non cessible.',
       rsvp: { mode: 'mailto', value: 'contact@arkove.fr', label: 'Confirmer ma présence' },
       deadline: '2027-01-24',
-      audio: { style: 'club', bpm: 118 },
+      audio: { style: 'lounge', bpm: 118 },
       fx: { beams: true, dust: true, strobe: false, tilt: true }
     },
     libertin: {
@@ -282,7 +282,7 @@
       note: 'Pas de cadeau, juste toi (et une bouteille).',
       rsvp: { mode: 'mailto', value: 'lea@example.com', label: 'Je réponds' },
       deadline: '2027-04-05',
-      audio: { style: 'club', bpm: 120 },
+      audio: { style: 'disco', bpm: 115 },
       fx: { beams: true, dust: true, strobe: true, tilt: true }
     }
   };

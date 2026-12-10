@@ -103,6 +103,7 @@ node build-standalone.js mariage
 node build-standalone.js ma-carte.json sortie.html
 node build-standalone.js --demo demo.html   # + sélecteur d'ambiance
 node build-standalone.js --site anniversaire soiree.html   # format site long
+node build-standalone.js --site --mix prive ecoute.html    # + menu d'écoute
 ```
 
 Produit **un seul fichier HTML** qui contient tout : CSS, JS et config figée.
@@ -115,11 +116,27 @@ quand l'hébergeur ou le client de messagerie coupe la query string.
 - **Écran d'entrée** « Appuyez pour entrer » — obligatoire : aucun navigateur
   n'autorise le son sans un geste de l'utilisateur. Un second bouton permet
   d'entrer sans musique.
-- **Musique synthétisée** en Web Audio, trois styles sur une grille de 16 pas :
-  *club* (kick, clap, charleys, basse, stabs), *sensual* (demi-temps, basse
-  tenue, nappes larges, réverbération généreuse) et *ambient* (nappes lentes,
-  aucune percussion). Aucun fichier audio à héberger, aucun droit musical à
+- **Musique synthétisée** en Web Audio, six styles sur une grille de 16 pas,
+  un par ambiance. Aucun fichier audio à héberger, aucun droit musical à
   gérer, ~0 ko de média.
+
+| Style | Ambiance | Ce qu'on entend |
+| --- | --- | --- |
+| `club` | Boîte de nuit | Kick sur les quatre temps, clap, charleys, basse en contretemps, stabs |
+| `acid` | Warehouse | Ligne de saw très résonnante, accents et glissés, kick dur |
+| `disco` | Anniversaire | Basse à sauts d'octave, charley ouvert sur le contretemps, cordes |
+| `lounge` | Club privé | Rhodes en FM, batterie feutrée, basse rare |
+| `sensual` | Club libertin | Demi-temps, basse tenue, nappes larges, écho généreux |
+| `ambient` | Mariage | Nappes lentes et cloches, aucune percussion |
+
+  Chaque style a sa **propre grille d'accords** : quatre styles sur la même
+  suite finissaient par se ressembler quel que soit le rythme. Le cycle fait
+  huit mesures et non quatre, avec une relance aux toms à la dernière, parce
+  qu'une boucle de quatre mesures s'entend au bout de trente secondes.
+
+  Pour comparer les six sur une même invitation : `soiree.html?p=…&mix=1`
+  ajoute un menu d'écoute. Il n'apparaît jamais sur une invitation envoyée à
+  un invité.
 - **Lumières calées sur la musique** : le moteur audio publie ses évènements de
   temps, les faisceaux pulsent dessus. Sans son, une horloge de repli prend le
   relais, les lumières continuent de battre au tempo.

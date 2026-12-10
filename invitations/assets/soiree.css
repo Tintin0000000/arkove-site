@@ -332,7 +332,15 @@ body.soiree::before {
 .sec-end .sig { margin-top: 2.4rem; }
 
 /* HUD + toast */
-.hud { position: fixed; right: 0.9rem; bottom: 0.9rem; z-index: 40; }
+.hud {
+  position: fixed; right: 0.9rem; bottom: 0.9rem; z-index: 40;
+  display: flex; align-items: center; gap: 0.5rem;
+}
+.hud-sel {
+  border: 1px solid var(--card-line); background: var(--card); color: var(--ink);
+  border-radius: 999px; padding: 0.5rem 0.8rem; font: inherit; font-size: 0.78rem;
+  font-weight: 700; cursor: pointer; backdrop-filter: blur(14px); max-width: 11rem;
+}
 .hud-b {
   width: 2.8rem; height: 2.8rem; border-radius: 50%;
   border: 1px solid var(--card-line); background: var(--card);
