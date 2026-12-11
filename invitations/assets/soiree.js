@@ -62,18 +62,23 @@
   }
 
   /* ------------------------------------------------- boule à facettes */
+  function hexRgb(h) {
+    var m = /^#?([a-f\d]{2})([a-f\d]{2})([a-f\d]{2})$/i.exec(h);
+    return m ? [parseInt(m[1], 16), parseInt(m[2], 16), parseInt(m[3], 16)] : [255, 255, 255];
+  }
+  var rgb = (theme.beams || ['#ff3d9a', '#ffd23d', '#22e1ff']).map(hexRgb);
+
+  /* La boule n'a sa place que sur les ambiances qui dansent : au-dessus d'un
+     mariage ou d'un club privé, elle est déplacée. */
+  var BALL_SCENES = { beams: 1, lasers: 1, party: 1 };
+  function ballWanted() { return !!BALL_SCENES[theme.scene]; }
+
   function discoBall() {
     var cv = $('ball'), ctx = cv.getContext('2d');
     cv.width = 520; cv.height = 520;
+    cv.hidden = !ballWanted();
     var R = 200, cx = 260, cy = 260;
     var ROWS = 22, COLS = 38;
-    var cols = (theme.beams || ['#ff3d9a', '#ffd23d', '#22e1ff']);
-
-    function hexRgb(h) {
-      var m = /^#?([a-f\d]{2})([a-f\d]{2})([a-f\d]{2})$/i.exec(h);
-      return m ? [parseInt(m[1], 16), parseInt(m[2], 16), parseInt(m[3], 16)] : [255, 255, 255];
-    }
-    var rgb = cols.map(hexRgb);
 
     var rot = 0, last = 0;
     function frame(ts) {
@@ -81,6 +86,7 @@
       last = ts;
       if (!reduced) rot += dt * 0.5;
       ctx.clearRect(0, 0, 520, 520);
+      if (!ballWanted()) { requestAnimationFrame(frame); return; }
 
       // le corps, pour que les interstices ne laissent pas voir le fond
       ctx.fillStyle = 'rgba(12,10,20,0.92)';
@@ -126,9 +132,6 @@
   }
 
   /* ----------------------------------------------------------- remplissage */
-  var when = start ? I.longDate(start) : '';
-  var hour = start ? I.shortTime(start) : '';
-
   function hm(s) {
     var m = /^(\d{1,2}):(\d{2})$/.exec(String(s || ''));
     if (!m) return s || '';
@@ -136,6 +139,8 @@
   }
 
   function build() {
+    var when = start ? I.longDate(start) : '';
+    var hour = start ? I.shortTime(start) : '';
     document.title = (cfg.title || 'Invitation') + ' — invitation';
 
     $('hHost').textContent = cfg.host || '';
@@ -157,8 +162,8 @@
     $('iWhere').textContent = cfg.venue || cfg.city || 'Lieu communiqué bientôt';
     $('iWhere2').textContent = [cfg.address, cfg.city].filter(Boolean).join(', ');
     var q = [cfg.venue, cfg.address, cfg.city].filter(Boolean).join(', ');
+    $('iMap').closest('.bx-act').hidden = !q;
     if (q) $('iMap').href = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(q);
-    else $('iMap').closest('.bx-act').hidden = true;
     $('iDress').textContent = cfg.dress || 'Comme tu veux';
     $('iNote').textContent = cfg.note || '';
     var gn = (cfg.guests || []).length;
@@ -166,6 +171,7 @@
     $('iWho2').textContent = cfg.guest ? 'Et toi, ' + cfg.guest + ' 👀' : 'La liste se remplit plus bas.';
 
     // programme
+    $('prog').hidden = true; $('quiz').hidden = true;
     var steps = (cfg.lineup || []).filter(function (s) { return s.n; });
     if (steps.length) {
       $('prog').hidden = false;
@@ -247,30 +253,40 @@
   }
 
   /* --------------------------------------------------------- sondage */
+  /* État du sondage au niveau du module : les écouteurs sont branchés une
+     seule fois et doivent voir l'état courant, même après un changement
+     d'ambiance qui reconstruit la page. */
+  var qzList = [], qzAt = 0, qzAns = {}, qzBound = false;
+
+  function qzPaint() {
+    var q = qzList[qzAt]; if (!q) return;
+    $('qzQ').textContent = q.q;
+    $('qzO').innerHTML = (q.o || []).map(function (o, i) {
+      return '<button type="button" data-i="' + i + '"' +
+        (qzAns[qzAt] === i ? ' class="on"' : '') + '>' + esc(o) + '</button>';
+    }).join('');
+    $('qzC').textContent = (qzAt + 1) + ' / ' + qzList.length;
+    $('qzPrev').disabled = qzAt === 0;
+    $('qzNext').textContent = qzAt === qzList.length - 1 ? 'Terminer' : 'Après →';
+  }
+
   function quiz() {
-    var qs = cfg.quiz, at = 0, answers = {};
-    function paint() {
-      var q = qs[at];
-      $('qzQ').textContent = q.q;
-      $('qzO').innerHTML = (q.o || []).map(function (o, i) {
-        return '<button type="button" data-i="' + i + '"' +
-          (answers[at] === i ? ' class="on"' : '') + '>' + esc(o) + '</button>';
-      }).join('');
-      $('qzC').textContent = (at + 1) + ' / ' + qs.length;
-      $('qzPrev').disabled = at === 0;
-      $('qzNext').textContent = at === qs.length - 1 ? 'Terminer' : 'Après →';
+    qzList = cfg.quiz || []; qzAt = 0; qzAns = {};
+    if (!qzBound) {
+      qzBound = true;
+      $('qzO').addEventListener('click', function (e) {
+        var b = e.target.closest('button[data-i]'); if (!b) return;
+        qzAns[qzAt] = +b.dataset.i; qzPaint();
+      });
+      $('qzPrev').addEventListener('click', function () { if (qzAt > 0) { qzAt--; qzPaint(); } });
+      $('qzNext').addEventListener('click', function () {
+        if (qzAt < qzList.length - 1) { qzAt++; qzPaint(); return; }
+        var n = Object.keys(qzAns).length;
+        toast(n ? 'Merci, c’est noté (' + n + '/' + qzList.length + ').'
+          : 'Rien de coché, ce n’est pas grave.');
+      });
     }
-    $('qzO').addEventListener('click', function (e) {
-      var b = e.target.closest('button[data-i]'); if (!b) return;
-      answers[at] = +b.dataset.i; paint();
-    });
-    $('qzPrev').addEventListener('click', function () { if (at > 0) { at--; paint(); } });
-    $('qzNext').addEventListener('click', function () {
-      if (at < qs.length - 1) { at++; paint(); return; }
-      var n = Object.keys(answers).length;
-      toast(n ? 'Merci, c’est noté (' + n + '/' + qs.length + ').' : 'Rien de coché, ce n’est pas grave.');
-    });
-    paint();
+    qzPaint();
   }
 
   /* ----------------------------------------------------------- agenda */
@@ -458,6 +474,40 @@
   $('scrollHint').addEventListener('click', function () {
     $('infos').scrollIntoView({ behavior: reduced ? 'auto' : 'smooth' });
   });
+
+  /* --------------------------------------------- changement d'ambiance */
+  /* Recharge une autre configuration sans recharger la page : sert à la
+     démonstration à six ambiances, et au générateur. */
+  function load(next) {
+    cfg = I.merge(I.DEFAULTS, next);
+    theme = I.applyTheme(cfg.theme);
+    start = I.parseDate(cfg.date);
+    rgb = (theme.beams || ['#ff3d9a', '#ffd23d', '#22e1ff']).map(hexRgb);
+    $('ball').hidden = !ballWanted();
+    guests = (cfg.guests || []).slice();
+    tracks = (cfg.playlist || []).slice();
+    mixStyle = (cfg.audio && cfg.audio.style) || 'club';
+    mixBpm = (cfg.audio && cfg.audio.bpm) || 120;
+    prev = {};
+
+    $('cd').hidden = false; $('cdLive').hidden = true;
+    $('form').reset(); $('fGo').disabled = false; $('fDone').hidden = true;
+    answer = 'oui';
+    [].forEach.call($('fAnswer').querySelectorAll('button'), function (x, i) {
+      x.classList.toggle('on', i === 0);
+      x.setAttribute('aria-checked', i === 0 ? 'true' : 'false');
+    });
+
+    build();
+    tickCountdown();
+    observe();                       // les sections reconstruites réapparaissent
+    if (engine) playMusic();         // la musique suit l'ambiance
+    var sel = document.querySelector('.hud-sel');
+    if (sel) sel.value = mixStyle;
+    window.scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' });
+  }
+
+  window.Soiree = { load: load, config: function () { return cfg; }, toast: toast };
 
   /* ------------------------------------------------------------ départ */
   build();

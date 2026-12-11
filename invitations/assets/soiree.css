@@ -135,7 +135,8 @@ body.soiree::before {
 @keyframes run { from { transform: translateX(0); } to { transform: translateX(-50%); } }
 
 .scroll-hint {
-  align-self: center; margin: 1.6rem 0 1.4rem;
+  /* à gauche, et non centré : le HUD occupe le coin bas droit */
+  align-self: flex-start; margin: 1.6rem 0 1.4rem;
   display: inline-flex; align-items: center; gap: 0.5rem;
   background: none; border: 0; cursor: pointer; color: var(--ink);
   font: inherit; font-size: 0.72rem; font-weight: 700;
@@ -339,8 +340,10 @@ body.soiree::before {
 .hud-sel {
   border: 1px solid var(--card-line); background: var(--card); color: var(--ink);
   border-radius: 999px; padding: 0.5rem 0.8rem; font: inherit; font-size: 0.78rem;
-  font-weight: 700; cursor: pointer; backdrop-filter: blur(14px); max-width: 11rem;
+  font-weight: 700; cursor: pointer; backdrop-filter: blur(14px); max-width: 9rem;
 }
+/* sans boule, le titre remonte : le haut du héros n'a plus rien à porter */
+.hero:has(#ball[hidden]) .hero-in { padding-bottom: 3rem; }
 .hud-b {
   width: 2.8rem; height: 2.8rem; border-radius: 50%;
   border: 1px solid var(--card-line); background: var(--card);

@@ -57,7 +57,11 @@ tant que l'hôte n'a pas mis la configuration à jour. Rendre le mur
 réellement partagé demande un stockage côté serveur : c'est le seul point
 du produit qui ne tient pas dans un lien.
 
-La boule à facettes est dessinée sur un canvas : facettes projetées sur
+La boule à facettes n'apparaît que sur les ambiances qui dansent (boîte de
+nuit, warehouse, anniversaire) : au-dessus d'un mariage ou d'un club privé,
+elle est déplacée, et le héros se contente de son dégradé.
+
+La boule est dessinée sur un canvas : facettes projetées sur
 une sphère, argentées, la couleur du thème n'apparaissant que dans les
 éclats. Mesurée à 60 images par seconde en rendu logiciel.
 
@@ -104,6 +108,7 @@ node build-standalone.js ma-carte.json sortie.html
 node build-standalone.js --demo demo.html   # + sélecteur d'ambiance
 node build-standalone.js --site anniversaire soiree.html   # format site long
 node build-standalone.js --site --mix prive ecoute.html    # + menu d'écoute
+node build-standalone.js --site --demo --mix demo.html    # 6 ambiances + écoute
 ```
 
 Produit **un seul fichier HTML** qui contient tout : CSS, JS et config figée.
@@ -133,6 +138,21 @@ quand l'hébergeur ou le client de messagerie coupe la query string.
   suite finissaient par se ressembler quel que soit le rythme. Le cycle fait
   huit mesures et non quatre, avec une relance aux toms à la dernière, parce
   qu'une boucle de quatre mesures s'entend au bout de trente secondes.
+
+  Quatre réglages de production, qui comptent plus que les notes :
+
+  - **swing** — les doubles-croches impaires arrivent en retard (de 5 ms en
+    club à 24 ms en lounge). Une grille qui tombe pile sonne mécanique ;
+  - **ducking** — basse, nappes, accords et mélodie passent par un bus qui
+    baisse à chaque kick puis remonte, de −6 dB en club à −2 dB en lounge,
+    nul en ambient. C'est le pompage des productions dance : sans lui le bas
+    du spectre est encombré et le kick n'a pas de place ;
+  - **filtre qui respire** — le passe-bas général s'ouvre et se referme sur
+    le cycle de huit mesures, au lieu de rester au même timbre. Le balayage
+    d'entrée garde la priorité pendant les premières secondes ;
+  - **motif mélodique** — une figure de quelques notes par style, plutôt
+    qu'un arpège sur les notes de l'accord : un arpège se remarque, un motif
+    se retient.
 
   Pour comparer les six sur une même invitation : `soiree.html?p=…&mix=1`
   ajoute un menu d'écoute. Il n'apparaît jamais sur une invitation envoyée à

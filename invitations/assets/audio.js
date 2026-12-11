@@ -15,6 +15,23 @@
   var LEVEL = { club: 0.62, acid: 0.6, disco: 0.6, lounge: 0.62, sensual: 0.56, ambient: 0.58 };
   var WET = { club: 0.26, acid: 0.3, disco: 0.22, lounge: 0.38, sensual: 0.42, ambient: 0.5 };
   var STYLES = ['club', 'acid', 'disco', 'lounge', 'sensual', 'ambient'];
+  // swing : retard des doubles-croches impaires, en fraction de double-croche.
+  // Sans lui, une grille de 16 pas tombe toujours pile et sonne mécanique.
+  var SWING = { club: 0.04, acid: 0, disco: 0.15, lounge: 0.19, sensual: 0.13, ambient: 0 };
+  // profondeur du ducking sous le kick (0 = aucun) et du filtre qui respire
+  var DUCK = { club: 0.5, acid: 0.46, disco: 0.56, lounge: 0.78, sensual: 0.62, ambient: 1 };
+  var SWEEP = { club: 1.7, acid: 2, disco: 1.4, lounge: 0.9, sensual: 1, ambient: 0.6 };
+  /* Motif mélodique sur 16 pas : chaque entrée est [degré dans l'accord,
+     octave]. C'est ce qui donne quelque chose à suivre ; des arpèges sur les
+     notes de l'accord se remarquent, un motif se retient. */
+  var MOTIFS = {
+    club:    { 0: [0, 2], 6: [2, 2], 10: [1, 2], 11: [2, 2], 14: [0, 3] },
+    acid:    {},
+    disco:   { 2: [2, 2], 3: [3, 2], 6: [2, 2], 8: [1, 2], 11: [3, 2], 12: [2, 2], 14: [0, 3] },
+    lounge:  { 4: [3, 2], 7: [2, 2], 12: [1, 2], 15: [3, 2] },
+    sensual: { 6: [2, 2], 13: [1, 2] },
+    ambient: { 0: [2, 2], 8: [3, 2] }
+  };
 
   function Engine(opts) {
     opts = opts || {};
@@ -25,7 +42,10 @@
     this.started = false;
     this.muted = false;
     this.step = 0;
+    this.swing = SWING[this.style] || 0;
     this.nextTime = 0;
+    this._introUntil = 0;        // le balayage d'entrée a la priorité sur la respiration
+    this._lpTarget = 16000;
     this.timer = null;
     this.queue = [];
     this.supported = !!A;
@@ -70,6 +90,14 @@
     this.delay.connect(this.fb); this.fb.connect(this.delay);
     this.delay.connect(this.wet); this.wet.connect(this.lp);
 
+    /* Bus « duck » : tout ce qui est tenu (basse, nappes, accords, mélodie)
+       y passe et baisse à chaque kick, puis remonte. C'est le pompage des
+       productions dance : sans lui, le bas du spectre est encombré et le
+       kick n'a pas de place. */
+    this.duck = ctx.createGain();
+    this.duck.gain.value = 1;
+    this.duck.connect(this.master);
+
     this.master.connect(this.lp);
     this.lp.connect(this.comp);
     this.comp.connect(ctx.destination);
@@ -86,6 +114,14 @@
     g.gain.exponentialRampToValueAtTime(0.0001, t + 0.3);
     o.connect(g); g.connect(this.master);
     o.start(t); o.stop(t + 0.34);
+
+    var d = DUCK[this.style];
+    if (this.duck && d != null && d < 1) {
+      var back = (60 / this.bpm) * 0.8;
+      this.duck.gain.cancelScheduledValues(t);
+      this.duck.gain.setValueAtTime(d, t);
+      this.duck.gain.linearRampToValueAtTime(1, t + back);
+    }
 
     var n = ctx.createBufferSource(), ng = ctx.createGain(), hp = ctx.createBiquadFilter();
     n.buffer = this._noise(); hp.type = 'highpass'; hp.frequency.value = 1400;
@@ -136,7 +172,7 @@
     g.gain.setValueAtTime(0.0001, t);
     g.gain.exponentialRampToValueAtTime(0.22, t + 0.012);
     g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
-    o.connect(f); o2.connect(f); f.connect(g); g.connect(this.master);
+    o.connect(f); o2.connect(f); f.connect(g); g.connect(this.duck);
     o.start(t); o2.start(t); o.stop(t + dur + 0.02); o2.stop(t + dur + 0.02);
   };
 
@@ -158,7 +194,7 @@
       o.connect(f);
       o.start(t); o.stop(t + dur + 0.03);
     });
-    f.connect(g); g.connect(self.master); g.connect(self.delay);
+    f.connect(g); g.connect(self.duck); g.connect(self.delay);
   };
 
   Engine.prototype._pad = function (t, freqs, dur, level) {
@@ -176,7 +212,7 @@
       o.connect(f);
       o.start(t); o.stop(t + dur + 0.05);
     });
-    f.connect(g); g.connect(self.master); g.connect(self.delay);
+    f.connect(g); g.connect(self.duck); g.connect(self.delay);
   };
 
   Engine.prototype._bell = function (t, freq, level) {
@@ -185,7 +221,7 @@
     g.gain.setValueAtTime(0.0001, t);
     g.gain.exponentialRampToValueAtTime(level || 0.09, t + 0.01);
     g.gain.exponentialRampToValueAtTime(0.0001, t + 1.6);
-    o.connect(g); g.connect(this.master); g.connect(this.delay);
+    o.connect(g); g.connect(this.duck); g.connect(this.delay);
     o.start(t); o.stop(t + 1.7);
   };
 
@@ -215,7 +251,7 @@
     g.gain.exponentialRampToValueAtTime(level || 0.08, t + 0.006);
     g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
     o.connect(f); o2.connect(f); f.connect(g);
-    g.connect(this.master); g.connect(this.delay);
+    g.connect(this.duck); g.connect(this.delay);
     o.start(t); o2.start(t); o.stop(t + dur + 0.02); o2.stop(t + dur + 0.02);
   };
 
@@ -236,7 +272,7 @@
       o.connect(g);
       m.start(t); o.start(t); m.stop(t + dur + 0.05); o.stop(t + dur + 0.05);
     });
-    g.connect(self.master); g.connect(self.delay);
+    g.connect(self.duck); g.connect(self.delay);
   };
 
   /* acid : une seule ligne de saw très résonnante, accents et glissés */
@@ -251,7 +287,7 @@
     g.gain.setValueAtTime(0.0001, t);
     g.gain.exponentialRampToValueAtTime(accent ? 0.2 : 0.13, t + 0.008);
     g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
-    o.connect(f); f.connect(g); g.connect(this.master);
+    o.connect(f); f.connect(g); g.connect(this.duck);
     if (accent) g.connect(this.delay);
     o.start(t); o.stop(t + dur + 0.02);
   };
@@ -376,6 +412,25 @@
       this._tom(t, [180, 150, 125, 105][s - 12], 0.26);
     }
 
+    // le motif : la voix qu'on retient, un cran au-dessus de l'accord
+    var m = MOTIFS[this.style] && MOTIFS[this.style][s];
+    if (m && (half || this.style === 'disco' || this.style === 'ambient')) {
+      var note = chord[m[0] % chord.length] * Math.pow(2, m[1] - 2);
+      this._pluck(t, note, sixteenth * 2.2, this.style === 'ambient' ? 0.035 : 0.055);
+    }
+
+    /* Respiration du filtre général sur le cycle de huit mesures : la boucle
+       s'ouvre puis se referme, au lieu de rester au même timbre. */
+    if (s === 0 && this.lp && t >= this._introUntil) {
+      var open = 0.5 - 0.5 * Math.cos((cyc / 8) * 2 * Math.PI);
+      var hz = Math.min(16000, 1500 * Math.pow(2, (SWEEP[this.style] || 1.5) * (0.4 + open)));
+      // on repart de la cible précédente, pas de .value : la valeur lue
+      // pendant une automation en cours n'est pas celle qu'aura le filtre à t
+      this.lp.frequency.setValueAtTime(this._lpTarget || 16000, t);
+      this.lp.frequency.linearRampToValueAtTime(hz, t + sixteenth * 16);
+      this._lpTarget = hz;
+    }
+
     // évènements publiés pour les visuels
     if (s % 4 === 0) this.queue.push({ t: t, kind: 'beat', step: s, bar: bar });
     if (s === 0) this.queue.push({ t: t, kind: 'bar', step: s, bar: bar });
@@ -389,7 +444,9 @@
     var sixteenth = 60 / this.bpm / 4;
     var ahead = this.ctx.currentTime + 0.14;
     while (this.nextTime < ahead) {
-      this._schedule(this.step, this.nextTime);
+      // les pas impairs arrivent un peu en retard : c'est le swing
+      var off = (this.step % 2) ? sixteenth * this.swing : 0;
+      this._schedule(this.step, this.nextTime + off);
       this.step++;
       this.nextTime += sixteenth;
     }
@@ -411,6 +468,8 @@
     this.master.gain.linearRampToValueAtTime(this.level(), now + (slow ? 4 : 2.4));
     this.lp.frequency.setValueAtTime(320, now);
     this.lp.frequency.exponentialRampToValueAtTime(16000, now + (slow ? 6 : 3.2));
+    this._introUntil = now + (slow ? 6 : 3.2);
+    this._lpTarget = 16000;
 
     this.timer = setInterval(function () { self._tick(); }, 25);
     this._tick();

@@ -29,10 +29,7 @@ const demo = args.includes('--demo');
 const site = args.includes('--site');          // format « site de soirée »
 const mix = args.includes('--mix');            // + menu d'écoute des musiques
 const rest = args.filter(a => a !== '--demo' && a !== '--site' && a !== '--mix');
-if (site && demo) {
-  console.error('--site et --demo ne vont pas ensemble : le format long n’a pas de sélecteur d’ambiance.');
-  process.exit(1);
-}
+
 // en mode --demo, un argument seul est la sortie, pas la source
 const source = demo ? (rest.length > 1 ? rest[0] : 'nightclub') : (rest[0] || 'nightclub');
 const outArg = demo ? (rest.length > 1 ? rest[1] : rest[0]) : rest[1];
@@ -98,12 +95,57 @@ for (const f of JS) {
 // 4. le pied de carte ne peut pas pointer vers un site relatif
 html = html.replace('<a href="../index.html">Arkove</a>', 'Arkove');
 
-// 5. mode démo : sélecteur d'ambiance + cadre d'aperçu sans téléchargement
-if (demo) {
-  const labels = {
-    nightclub: 'Boîte de nuit', warehouse: 'Warehouse',
-    prive: 'Club privé', libertin: 'Libertin', mariage: 'Mariage', anniversaire: 'Anniversaire'
-  };
+// 5. mode démo : sélecteur d'ambiance
+const LABELS = {
+  nightclub: 'Boîte de nuit', warehouse: 'Warehouse',
+  prive: 'Club privé', libertin: 'Libertin', mariage: 'Mariage', anniversaire: 'Anniversaire'
+};
+const BAR_CSS = `  <style>
+    .demo-bar{
+      position:fixed; z-index:70; left:50%; top:0.9rem; transform:translateX(-50%);
+      display:flex; gap:0.3rem; padding:0.3rem;
+      background:rgba(8,6,14,0.72); -webkit-backdrop-filter:blur(10px); backdrop-filter:blur(10px);
+      border:1px solid rgba(255,255,255,0.14); border-radius:999px;
+      max-width:calc(100vw - 1.5rem); overflow-x:auto; scrollbar-width:none;
+    }
+    .demo-bar::-webkit-scrollbar{display:none}
+    .demo-bar button{
+      flex:0 0 auto; padding:0.45rem 0.85rem; border:0; border-radius:999px;
+      background:transparent; color:#b9b2c7; cursor:pointer; white-space:nowrap;
+      font:600 0.74rem/1 -apple-system,"Helvetica Neue",Arial,sans-serif; letter-spacing:0.04em;
+      transition:color .2s, background .2s;
+    }
+    .demo-bar button:hover{color:#fff}
+    .demo-bar button[aria-current="true"]{background:var(--acc); color:#0b0610}
+  </style>`;
+
+if (site && demo) {
+  html = html.replace('</head>', BAR_CSS + '\n</head>');
+  html = html.replace('<body class="soiree">',
+    '<body class="soiree">\n  <nav class="demo-bar" id="demoBar" aria-label="Choisir une ambiance"></nav>');
+  html = html.replace('</body>', `  <script>
+  (function () {
+    var I = window.Invite, LABELS = ${JSON.stringify(LABELS)};
+    var bar = document.getElementById('demoBar'), current = window.__cfg.theme;
+    Object.keys(I.PRESETS).forEach(function (k) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.textContent = LABELS[k] || k;
+      if (k === current) b.setAttribute('aria-current', 'true');
+      b.addEventListener('click', function () {
+        if (k === current) return;
+        current = k;
+        [].forEach.call(bar.children, function (c) { c.removeAttribute('aria-current'); });
+        b.setAttribute('aria-current', 'true');
+        window.Soiree.load(I.clone(I.PRESETS[k]));
+      });
+      bar.appendChild(b);
+    });
+  })();
+  </script>
+</body>`);
+} else if (demo) {
+  const labels = LABELS;
   html = html.replace('</head>', `  <style>
     .demo-bar{
       position:fixed; z-index:70; left:50%; top:0.9rem; transform:translateX(-50%);
