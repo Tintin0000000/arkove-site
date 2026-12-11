@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="robots" content="noindex, nofollow" />
+<title>Invitations immersives — Arkove</title>
+<style>
+  :root {
+    --bg: #07050c; --panel: rgba(255,255,255,0.045); --line: rgba(255,255,255,0.12);
+    --ink: #f6f2fb; --soft: #a99fbd; --acc: #ff2e88; --acc2: #22e1ff;
+    --sans: -apple-system, "Helvetica Neue", "Segoe UI", Roboto, Arial, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--ink);
+    font-family: var(--sans); line-height: 1.6;
+  }
+  body::before {
+    content: ""; position: fixed; inset: -20vh -10vw; z-index: 0; pointer-events: none;
+    background:
+      radial-gradient(40vw 40vw at 15% 5%, rgba(177,76,255,0.30), transparent 70%),
+      radial-gradient(36vw 36vw at 85% 40%, rgba(255,46,136,0.22), transparent 70%),
+      radial-gradient(40vw 40vw at 45% 95%, rgba(34,225,255,0.16), transparent 70%);
+  }
+  main { position: relative; z-index: 1; max-width: 54rem; margin: 0 auto; padding: 4rem 1.3rem 5rem; }
+  .eyebrow {
+    margin: 0 0 0.8rem; font-size: 0.7rem; font-weight: 800;
+    letter-spacing: 0.26em; text-transform: uppercase; color: var(--soft);
+  }
+  h1 {
+    margin: 0; font-size: clamp(2.2rem, 8vw, 4rem); font-weight: 900;
+    letter-spacing: -0.04em; line-height: 0.95; text-transform: uppercase;
+  }
+  .lede { margin: 1.2rem 0 0; max-width: 38rem; color: var(--soft); font-size: 1.02rem; }
+  h2 {
+    margin: 3.4rem 0 0.3rem; font-size: 0.72rem; font-weight: 800;
+    letter-spacing: 0.24em; text-transform: uppercase; color: var(--soft);
+  }
+  .note { margin: 0 0 1.2rem; font-size: 0.88rem; color: var(--soft); }
+  .grid { display: grid; gap: 0.7rem; grid-template-columns: 1fr; }
+  @media (min-width: 42rem) { .grid { grid-template-columns: 1fr 1fr; } }
+  .card {
+    background: var(--panel); border: 1px solid var(--line); border-radius: 18px;
+    padding: 1.1rem 1.2rem;
+  }
+  .card h3 { margin: 0; font-size: 1.15rem; font-weight: 800; letter-spacing: -0.02em; }
+  .card p { margin: 0.3rem 0 0.9rem; font-size: 0.86rem; color: var(--soft); }
+  .dots { display: flex; gap: 0.3rem; margin-bottom: 0.7rem; }
+  .dots i { width: 0.85rem; height: 0.85rem; border-radius: 50%; display: block; }
+  .go { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+  a.btn {
+    display: inline-block; text-decoration: none; border-radius: 999px;
+    padding: 0.45rem 0.95rem; font-size: 0.82rem; font-weight: 700;
+    border: 1px solid var(--line); color: var(--ink);
+    background: rgba(255,255,255,0.06); transition: background .18s, transform .18s;
+  }
+  a.btn:hover { background: rgba(255,255,255,0.14); transform: translateY(-1px); }
+  a.btn.main { background: var(--acc); border-color: transparent; color: #0a0510; }
+  a.btn.main:hover { background: #ff57a0; }
+  .tools { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.6rem; }
+  footer {
+    margin-top: 3.5rem; padding-top: 1.4rem; border-top: 1px solid var(--line);
+    font-size: 0.82rem; color: var(--soft);
+  }
+  footer a { color: var(--acc2); }
+</style>
+</head>
+<body>
+<main>
+  <p class="eyebrow">Arkove</p>
+  <h1>Invitations<br>immersives</h1>
+  <p class="lede">
+    Six ambiances, deux formats. Tout est dans le lien : rien à héberger par
+    soirée, aucun fichier audio, la musique est synthétisée dans le navigateur.
+    Le son ne démarre jamais tout seul — touchez l'écran pour l'allumer.
+  </p>
+
+  <h2>Les six ambiances</h2>
+  <p class="note">
+    <strong>Carte</strong> : le pass plein écran, lu en dix secondes.
+    <strong>Site</strong> : la page longue, avec programme, réponse, sondage,
+    mur des invités et playlist.
+  </p>
+  <div class="grid" id="grid"></div>
+
+  <h2>Outils</h2>
+  <div class="tools">
+    <a class="btn" href="builder.html">Générateur — créer une invitation</a>
+    <a class="btn" href="soiree.html?p=anniversaire&amp;mix=1">Comparer les six musiques</a>
+  </div>
+
+  <footer>
+    Pages de démonstration, non référencées.
+    <a href="https://arkove.fr">arkove.fr</a>
+  </footer>
+</main>
+
+<script src="assets/config.js"></script>
+<script>
+  (function () {
+    var I = window.Invite;
+    var DESC = {
+      nightclub: 'Néon, faisceaux de projecteurs, kick sur les quatre temps.',
+      warehouse: 'Béton et lasers, ligne acide, tempo rapide.',
+      prive: 'Bokeh doré, rhodes, batterie feutrée. Places comptées.',
+      libertin: 'Velours et bougies, demi-temps. Suggestif, jamais explicite.',
+      mariage: 'Pétales et nappes lentes, aucune percussion.',
+      anniversaire: 'Boule à facettes, basse disco, confettis.'
+    };
+    document.getElementById('grid').innerHTML = Object.keys(I.PRESETS).map(function (k) {
+      var t = I.THEMES[k], c = I.PRESETS[k];
+      var dots = (t.beams || []).map(function (col) {
+        return '<i style="background:' + col + '"></i>';
+      }).join('');
+      return '<article class="card">' +
+        '<div class="dots">' + dots + '</div>' +
+        '<h3>' + t.label + '</h3>' +
+        '<p>' + (DESC[k] || '') + ' — « ' + c.title + ' »</p>' +
+        '<div class="go">' +
+          '<a class="btn main" href="index.html?p=' + k + '">La carte</a>' +
+          '<a class="btn" href="soiree.html?p=' + k + '">Le site</a>' +
+        '</div></article>';
+    }).join('');
+  })();
+</script>
+</body>
+</html>

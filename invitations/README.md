@@ -21,6 +21,14 @@ invitations/
 └─ events/*.json       les préréglages, exportés pour réimport
 ```
 
+## La page vitrine
+
+`demo.html` liste les six ambiances dans les deux formats, plus le
+générateur. C'est le lien unique à envoyer : un collaborateur ou un
+prospect ouvre une page et trouve tout, au lieu de recevoir douze liens.
+Elle se construit toute seule à partir des préréglages — ajouter une
+ambiance l'ajoute à la vitrine, sans rien y écrire.
+
 ## Deux formats pour une même soirée
 
 La configuration est unique ; seule la page change.
