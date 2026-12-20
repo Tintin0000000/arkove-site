@@ -1,0 +1,44 @@
+name: Publier sur GitHub Pages
+
+# Publie la racine du dépôt : le site vitrine Arkove et, dans memento/,
+# l'application d'apprentissage. Se déclenche à chaque push sur main.
+# La première exécution active GitHub Pages toute seule, sans passer par
+# les réglages du dépôt.
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  publier:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploiement.outputs.page_url }}
+    steps:
+      - name: Récupérer le dépôt
+        uses: actions/checkout@v4
+
+      - name: Configurer Pages, et l'activer si besoin
+        uses: actions/configure-pages@v5
+        with:
+          enablement: true
+
+      - name: Préparer l'archive du site
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: .
+
+      - name: Déployer
+        id: deploiement
+        uses: actions/deploy-pages@v4
