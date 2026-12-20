@@ -19,13 +19,20 @@ Aucune donnée ne sort de l'appareil.
 
 ## Mise en ligne, GitHub Pages
 
-L'application vit dans le dossier `memento/` du dépôt. Elle sera servie à
-`https://<utilisateur>.github.io/arkove-site/memento/`.
+L'application vit dans le dossier `memento/` du dépôt. Elle est servie à
+`https://tintin0000000.github.io/arkove-site/memento/`.
 
-1. Fusionne la branche de travail dans `main`.
-2. Dépôt GitHub, onglet Settings, rubrique Pages.
-3. Source : Deploy from a branch. Branch : `main`, dossier `/ (root)`. Save.
-4. Attends une à deux minutes, puis ouvre l'adresse ci-dessus dans Safari.
+La publication est automatique : la source de Pages est réglée sur **GitHub
+Actions**, et le workflow `.github/workflows/pages.yml` déploie la racine du
+dépôt à chaque push sur `main`. Il n'y a donc rien à faire d'autre que :
+
+1. Fusionner la branche de travail dans `main`.
+2. Pousser.
+3. Attendre une minute, le temps que l'exécution se termine.
+
+Ne supprime pas ce workflow. Avec la source réglée sur GitHub Actions, c'est
+lui et lui seul qui publie le site : sans lui, l'adresse renvoie un 404, même
+si Pages est activé.
 
 Rien d'autre n'est nécessaire : pas de build, pas de dépendance, pas de Node.
 
