@@ -19,7 +19,7 @@
       beams: ['#ff2e88', '#22e1ff', '#b14cff'],
       dust: 'rgba(255,255,255,0.85)',
       intensity: 1,
-      audio: { style: 'club', bpm: 126 }
+      audio: { style: 'house', bpm: 124 }
     },
     warehouse: {
       label: 'Warehouse (techno brut)',
@@ -120,7 +120,7 @@
     guest: '',
     rsvp: { mode: 'none', value: '', label: 'Je viens' },
     deadline: '',
-    audio: { style: 'club', bpm: 126 },
+    audio: { style: 'house', bpm: 124 },
     fx: { beams: true, dust: true, strobe: true, tilt: true }
   };
 
@@ -145,7 +145,7 @@
       note: 'Entrée sur présentation de cette carte. +18 ans.',
       rsvp: { mode: 'link', value: 'https://example.com/billetterie', label: 'Réserver ma place' },
       deadline: '2027-02-10',
-      audio: { style: 'club', bpm: 126 },
+      audio: { style: 'house', bpm: 124 },
       fx: { beams: true, dust: true, strobe: true, tilt: true }
     },
     warehouse: {

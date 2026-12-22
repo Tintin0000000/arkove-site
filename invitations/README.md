@@ -129,13 +129,14 @@ quand l'hébergeur ou le client de messagerie coupe la query string.
 - **Écran d'entrée** « Appuyez pour entrer » — obligatoire : aucun navigateur
   n'autorise le son sans un geste de l'utilisateur. Un second bouton permet
   d'entrer sans musique.
-- **Musique synthétisée** en Web Audio, six styles sur une grille de 16 pas,
+- **Musique synthétisée** en Web Audio, sept styles sur une grille de 16 pas,
   un par ambiance. Aucun fichier audio à héberger, aucun droit musical à
   gérer, ~0 ko de média.
 
 | Style | Ambiance | Ce qu'on entend |
 | --- | --- | --- |
-| `club` | Boîte de nuit | Kick sur les quatre temps, clap, charleys, basse en contretemps, stabs |
+| `house` | Boîte de nuit | Kick sur les quatre temps, charleston ouverte sur chaque contretemps, piano syncopé, basse entre les kicks |
+| `club` | (au choix) | Kick sur les quatre temps, clap, charleys, basse en contretemps, stabs |
 | `acid` | Warehouse | Ligne de saw très résonnante, accents et glissés, kick dur |
 | `disco` | Anniversaire | Basse à sauts d'octave, charley ouvert sur le contretemps, cordes |
 | `lounge` | Club privé | Rhodes en FM, batterie feutrée, basse rare |
@@ -162,7 +163,7 @@ quand l'hébergeur ou le client de messagerie coupe la query string.
     qu'un arpège sur les notes de l'accord : un arpège se remarque, un motif
     se retient.
 
-  Pour comparer les six sur une même invitation : `soiree.html?p=…&mix=1`
+  Pour comparer les sept sur une même invitation : `soiree.html?p=…&mix=1`
   ajoute un menu d'écoute. Il n'apparaît jamais sur une invitation envoyée à
   un invité.
 - **Lumières calées sur la musique** : le moteur audio publie ses évènements de

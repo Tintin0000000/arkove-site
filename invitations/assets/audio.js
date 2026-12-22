@@ -1,7 +1,7 @@
 /* Arkove — Cartes d'invitation immersives
    audio.js : moteur musical synthétisé (Web Audio API).
    Aucun fichier audio : tout est généré à la volée, donc 0 ko de média à héberger.
-   Six styles, un par ambiance : club, acid, disco, lounge, sensual, ambient.
+   Sept styles, un par ambiance : house, club, acid, disco, lounge, sensual, ambient.
    Chacun a sa grille d'accords et son instrumentation ; le cycle fait huit
    mesures, avec une relance à la dernière, pour que la boucle ne s'entende pas.
    Le moteur publie ses évènements rythmiques -> les lumières sont réellement calées
@@ -12,19 +12,20 @@
   var A = global.AudioContext || global.webkitAudioContext;
 
   // niveau de sortie et quantité d'écho, par style
-  var LEVEL = { club: 0.62, acid: 0.6, disco: 0.6, lounge: 0.62, sensual: 0.56, ambient: 0.58 };
-  var WET = { club: 0.26, acid: 0.3, disco: 0.22, lounge: 0.38, sensual: 0.42, ambient: 0.5 };
-  var STYLES = ['club', 'acid', 'disco', 'lounge', 'sensual', 'ambient'];
+  var LEVEL = { house: 0.6, club: 0.62, acid: 0.6, disco: 0.6, lounge: 0.62, sensual: 0.56, ambient: 0.58 };
+  var WET = { house: 0.24, club: 0.26, acid: 0.3, disco: 0.22, lounge: 0.38, sensual: 0.42, ambient: 0.5 };
+  var STYLES = ['house', 'club', 'acid', 'disco', 'lounge', 'sensual', 'ambient'];
   // swing : retard des doubles-croches impaires, en fraction de double-croche.
   // Sans lui, une grille de 16 pas tombe toujours pile et sonne mécanique.
-  var SWING = { club: 0.04, acid: 0, disco: 0.15, lounge: 0.19, sensual: 0.13, ambient: 0 };
+  var SWING = { house: 0.09, club: 0.04, acid: 0, disco: 0.15, lounge: 0.19, sensual: 0.13, ambient: 0 };
   // profondeur du ducking sous le kick (0 = aucun) et du filtre qui respire
-  var DUCK = { club: 0.5, acid: 0.46, disco: 0.56, lounge: 0.78, sensual: 0.62, ambient: 1 };
-  var SWEEP = { club: 1.7, acid: 2, disco: 1.4, lounge: 0.9, sensual: 1, ambient: 0.6 };
+  var DUCK = { house: 0.44, club: 0.5, acid: 0.46, disco: 0.56, lounge: 0.78, sensual: 0.62, ambient: 1 };
+  var SWEEP = { house: 1.9, club: 1.7, acid: 2, disco: 1.4, lounge: 0.9, sensual: 1, ambient: 0.6 };
   /* Motif mélodique sur 16 pas : chaque entrée est [degré dans l'accord,
      octave]. C'est ce qui donne quelque chose à suivre ; des arpèges sur les
      notes de l'accord se remarquent, un motif se retient. */
   var MOTIFS = {
+    house:   { 7: [3, 2], 11: [2, 2], 15: [0, 3] },
     club:    { 0: [0, 2], 6: [2, 2], 10: [1, 2], 11: [2, 2], 14: [0, 3] },
     acid:    {},
     disco:   { 2: [2, 2], 3: [3, 2], 6: [2, 2], 8: [1, 2], 11: [3, 2], 12: [2, 2], 14: [0, 3] },
@@ -94,9 +95,10 @@
        y passe et baisse à chaque kick, puis remonte. C'est le pompage des
        productions dance : sans lui, le bas du spectre est encombré et le
        kick n'a pas de place. */
-    this.duck = ctx.createGain();
-    this.duck.gain.value = 1;
-    this.duck.connect(this.master);
+    // nom distinct de la methode duck() : un champ d'instance l'eclipserait
+    this.sidechain = ctx.createGain();
+    this.sidechain.gain.value = 1;
+    this.sidechain.connect(this.master);
 
     this.master.connect(this.lp);
     this.lp.connect(this.comp);
@@ -116,11 +118,11 @@
     o.start(t); o.stop(t + 0.34);
 
     var d = DUCK[this.style];
-    if (this.duck && d != null && d < 1) {
+    if (this.sidechain && d != null && d < 1) {
       var back = (60 / this.bpm) * 0.8;
-      this.duck.gain.cancelScheduledValues(t);
-      this.duck.gain.setValueAtTime(d, t);
-      this.duck.gain.linearRampToValueAtTime(1, t + back);
+      this.sidechain.gain.cancelScheduledValues(t);
+      this.sidechain.gain.setValueAtTime(d, t);
+      this.sidechain.gain.linearRampToValueAtTime(1, t + back);
     }
 
     var n = ctx.createBufferSource(), ng = ctx.createGain(), hp = ctx.createBiquadFilter();
@@ -172,7 +174,7 @@
     g.gain.setValueAtTime(0.0001, t);
     g.gain.exponentialRampToValueAtTime(0.22, t + 0.012);
     g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
-    o.connect(f); o2.connect(f); f.connect(g); g.connect(this.duck);
+    o.connect(f); o2.connect(f); f.connect(g); g.connect(this.sidechain);
     o.start(t); o2.start(t); o.stop(t + dur + 0.02); o2.stop(t + dur + 0.02);
   };
 
@@ -194,7 +196,7 @@
       o.connect(f);
       o.start(t); o.stop(t + dur + 0.03);
     });
-    f.connect(g); g.connect(self.duck); g.connect(self.delay);
+    f.connect(g); g.connect(self.sidechain); g.connect(self.delay);
   };
 
   Engine.prototype._pad = function (t, freqs, dur, level) {
@@ -212,7 +214,7 @@
       o.connect(f);
       o.start(t); o.stop(t + dur + 0.05);
     });
-    f.connect(g); g.connect(self.duck); g.connect(self.delay);
+    f.connect(g); g.connect(self.sidechain); g.connect(self.delay);
   };
 
   Engine.prototype._bell = function (t, freq, level) {
@@ -221,7 +223,7 @@
     g.gain.setValueAtTime(0.0001, t);
     g.gain.exponentialRampToValueAtTime(level || 0.09, t + 0.01);
     g.gain.exponentialRampToValueAtTime(0.0001, t + 1.6);
-    o.connect(g); g.connect(this.duck); g.connect(this.delay);
+    o.connect(g); g.connect(this.sidechain); g.connect(this.delay);
     o.start(t); o.stop(t + 1.7);
   };
 
@@ -251,7 +253,7 @@
     g.gain.exponentialRampToValueAtTime(level || 0.08, t + 0.006);
     g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
     o.connect(f); o2.connect(f); f.connect(g);
-    g.connect(this.duck); g.connect(this.delay);
+    g.connect(this.sidechain); g.connect(this.delay);
     o.start(t); o2.start(t); o.stop(t + dur + 0.02); o2.stop(t + dur + 0.02);
   };
 
@@ -272,7 +274,31 @@
       o.connect(g);
       m.start(t); o.start(t); m.stop(t + dur + 0.05); o.stop(t + dur + 0.05);
     });
-    g.connect(self.duck); g.connect(self.delay);
+    g.connect(self.sidechain); g.connect(self.delay);
+  };
+
+  /* piano house : l'accord brillant et percussif qui fait le genre. Deux
+     oscillateurs par note, un triangle pour le corps et une dent de scie en
+     retrait pour l'attaque, dans un filtre qui se referme vite. */
+  Engine.prototype._piano = function (t, freqs, dur, level) {
+    var ctx = this.ctx, self = this;
+    var f = ctx.createBiquadFilter(), g = ctx.createGain();
+    f.type = 'lowpass'; f.Q.value = 1.4;
+    f.frequency.setValueAtTime(5400, t);
+    f.frequency.exponentialRampToValueAtTime(820, t + dur * 0.8);
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(level || 0.09, t + 0.006);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    freqs.forEach(function (fr, i) {
+      var o = ctx.createOscillator(), o2 = ctx.createOscillator(), og = ctx.createGain();
+      o.type = 'triangle'; o.frequency.value = fr; o.detune.value = (i - 1) * 4;
+      o2.type = 'sawtooth'; o2.frequency.value = fr; o2.detune.value = (i - 1) * 4 + 7;
+      og.gain.value = 0.3;                      // la scie reste sous le triangle
+      o.connect(f); o2.connect(og); og.connect(f);
+      o.start(t); o2.start(t);
+      o.stop(t + dur + 0.03); o2.stop(t + dur + 0.03);
+    });
+    f.connect(g); g.connect(self.sidechain); g.connect(self.delay);
   };
 
   /* acid : une seule ligne de saw très résonnante, accents et glissés */
@@ -287,7 +313,7 @@
     g.gain.setValueAtTime(0.0001, t);
     g.gain.exponentialRampToValueAtTime(accent ? 0.2 : 0.13, t + 0.008);
     g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
-    o.connect(f); f.connect(g); g.connect(this.duck);
+    o.connect(f); f.connect(g); g.connect(this.sidechain);
     if (accent) g.connect(this.delay);
     o.start(t); o.stop(t + dur + 0.02);
   };
@@ -296,6 +322,10 @@
   /* Une suite d'accords par style : quatre styles qui tournent tous sur la
      même grille finissent par se ressembler, quel que soit le rythme. */
   var PROGS = {
+    // Dm9 - Bbmaj7 - Fmaj7 - Am7 : la boucle chaude et un peu jazz de la house
+    house: { roots: [73.42, 58.27, 43.65, 55.00], chords: [
+      [293.66, 349.23, 440.00, 659.25], [233.08, 293.66, 349.23, 440.00],
+      [174.61, 220.00, 261.63, 329.63], [220.00, 261.63, 329.63, 392.00]] },
     // Am - F - C - G : mineur, droit, fait pour le club
     club: { roots: [55.00, 43.65, 65.41, 49.00], chords: [
       [220.00, 261.63, 329.63], [174.61, 220.00, 261.63],
@@ -324,6 +354,10 @@
   // ligne acide : demi-tons au-dessus de la fondamentale, et les pas accentués
   var ACID_PAT = [0, 0, 12, 0, 7, 0, 0, 10, 0, 12, 0, 0, 7, 0, 3, 0];
   var ACID_ACC = { 0: 1, 4: 1, 9: 1, 14: 1 };
+  /* house : la basse tombe entre les kicks, le piano ne tombe jamais sur le
+     temps. C'est ce decalage, pas le tempo, qui fait reconnaitre le genre. */
+  var HOUSE_BASS = { 2: 1, 6: 1, 9: 1, 10: 1, 14: 1, 15: 1.5 };
+  var HOUSE_PIANO = { 3: 2, 6: 1.6, 10: 2, 13: 1.6 };
   // basse disco : les sauts d'octave qui font le genre
   var DISCO_BASS = { 0: 1, 3: 1, 6: 2, 8: 1, 11: 2, 14: 1 };
 
@@ -338,7 +372,23 @@
     var fill = cyc === 7;                 // dernière mesure : relance aux toms
     var half = cyc >= 4;                  // seconde moitié : on ajoute une voix
 
-    if (this.style === 'club') {
+    if (this.style === 'house') {
+      // kick droit, et le chapeau ouvert sur chaque contretemps : la signature
+      if (!(fill && s === 14) && s % 4 === 0) this._kick(t, s === 0 ? 1 : 0.92);
+      if (s === 4 || s === 12) this._clap(t);
+      if (s % 4 === 2) this._hat(t, true, 0.105);
+      if (s % 2 === 1) this._hat(t, false, (s === 7 || s === 15) ? 0.07 : 0.045);
+      if (HOUSE_BASS[s]) this._bass(t, root * HOUSE_BASS[s], sixteenth * 1.5);
+      if (HOUSE_PIANO[s]) this._piano(t, chord, sixteenth * HOUSE_PIANO[s], 0.095);
+      // un accord sur le temps une mesure sur deux, pour ne pas flotter
+      if (s === 0 && bar % 2 === 1) this._piano(t, chord, sixteenth * 2.4, 0.07);
+      if (s === 0 && bar % 2 === 0) {
+        this._pad(t, [chord[0] / 2, chord[1] / 2, chord[2] / 2], sixteenth * 31, 0.05);
+      }
+      if (half && (s === 6 || s === 14)) {
+        this._pluck(t, chord[chord.length - 1] * 2, sixteenth * 2, 0.045);
+      }
+    } else if (this.style === 'club') {
       if (s % 4 === 0) this._kick(t, s === 0 ? 1 : 0.9);
       if (s === 14 && bar % 2 === 1) this._kick(t, 0.45);
       if (s === 4 || s === 12) this._clap(t);
@@ -435,7 +485,7 @@
     if (s % 4 === 0) this.queue.push({ t: t, kind: 'beat', step: s, bar: bar });
     if (s === 0) this.queue.push({ t: t, kind: 'bar', step: s, bar: bar });
     if (s === 12 && this.style !== 'ambient') this.queue.push({ t: t, kind: 'clap', step: s, bar: bar });
-    if (s === 4 && (this.style === 'club' || this.style === 'disco')) {
+    if (s === 4 && (this.style === 'house' || this.style === 'club' || this.style === 'disco')) {
       this.queue.push({ t: t, kind: 'clap', step: s, bar: bar });
     }
   };

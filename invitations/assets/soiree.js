@@ -435,9 +435,11 @@
 
   /* Menu d'écoute : réservé à la démonstration (?mix=1 ou fichier construit
      avec --mix). Une invitation envoyée à un invité n'en a pas. */
-  var MIX = { club: 'Club', acid: 'Acid — warehouse', disco: 'Disco',
-    lounge: 'Lounge — rhodes', sensual: 'Lent & sensuel', ambient: 'Ambient' };
-  var BPM = { club: 126, acid: 134, disco: 115, lounge: 118, sensual: 100, ambient: 72 };
+  var MIX = { house: 'House — piano', club: 'Club', acid: 'Acid — warehouse',
+    disco: 'Disco', lounge: 'Lounge — rhodes', sensual: 'Lent & sensuel',
+    ambient: 'Ambient' };
+  var BPM = { house: 124, club: 126, acid: 134, disco: 115, lounge: 118,
+    sensual: 100, ambient: 72 };
   if (window.__mix || /[?&]mix=1/.test(location.search)) {
     var sel = document.createElement('select');
     sel.className = 'hud-sel';
