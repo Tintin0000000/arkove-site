@@ -14,7 +14,7 @@ Aucune donnée ne sort de l'appareil.
 6. Écris 1 à 4 questions `client`, formulées comme un client les poserait.
 7. Laisse `fiche` vide : tu l'écriras dans l'application, avec tes mots.
 8. Ajoute des cartes dans `data/cartes.js` (`ch` = ton `id`), et l'`id` à un thème dans `data/planning.js`.
-9. Ouvre `sw.js` et incrémente `memento-v3` en `memento-v4`, sinon le téléphone garde l'ancienne version.
+9. Ouvre `sw.js` et incrémente `memento-v4` en `memento-v5`, sinon le téléphone garde l'ancienne version.
 10. Enregistre, `git commit`, `git push`. Recharge l'app deux fois : la première met à jour le cache.
 
 ## Mise en ligne, GitHub Pages

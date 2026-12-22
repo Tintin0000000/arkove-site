@@ -7,7 +7,7 @@
    sur le téléphone. Sinon l'ancienne version reste servie.
    ================================================================== */
 
-var CACHE = 'memento-v3';
+var CACHE = 'memento-v4';
 
 var FICHIERS = [
   './',
