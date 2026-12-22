@@ -20,6 +20,9 @@
   var SWING = { house: 0.09, club: 0.04, acid: 0, disco: 0.15, lounge: 0.19, sensual: 0.13, ambient: 0 };
   // profondeur du ducking sous le kick (0 = aucun) et du filtre qui respire
   var DUCK = { house: 0.44, club: 0.5, acid: 0.46, disco: 0.56, lounge: 0.78, sensual: 0.62, ambient: 1 };
+  // duree du balayage d'entree par style : [montee du volume, ouverture du filtre]
+  var INTRO = { house: [2.8, 4], club: [2.4, 3.2], acid: [2.4, 3.2], disco: [2.4, 3.2],
+    _: [4, 6] };
   var SWEEP = { house: 1.9, club: 1.7, acid: 2, disco: 1.4, lounge: 0.9, sensual: 1, ambient: 0.6 };
   /* Motif mélodique sur 16 pas : chaque entrée est [degré dans l'accord,
      octave]. C'est ce qui donne quelque chose à suivre ; des arpèges sur les
@@ -512,13 +515,17 @@
     this.step = 0;
     this.nextTime = this.ctx.currentTime + 0.08;
 
+    /* Balayage d'entree : le filtre s'ouvre en montant le volume. Sa duree
+       depend du style — un morceau lent peut prendre son temps, une piste de
+       danse doit demarrer vite, sauf la house dont le sweep fait partie du
+       genre sans pour autant faire attendre six secondes. */
     var now = this.ctx.currentTime;
-    var slow = this.style !== 'club';
+    var up = INTRO[this.style] || INTRO._;
     this.master.gain.setValueAtTime(0.0001, now);
-    this.master.gain.linearRampToValueAtTime(this.level(), now + (slow ? 4 : 2.4));
+    this.master.gain.linearRampToValueAtTime(this.level(), now + up[0]);
     this.lp.frequency.setValueAtTime(320, now);
-    this.lp.frequency.exponentialRampToValueAtTime(16000, now + (slow ? 6 : 3.2));
-    this._introUntil = now + (slow ? 6 : 3.2);
+    this.lp.frequency.exponentialRampToValueAtTime(16000, now + up[1]);
+    this._introUntil = now + up[1];
     this._lpTarget = 16000;
 
     this.timer = setInterval(function () { self._tick(); }, 25);
