@@ -155,11 +155,7 @@ hr.regle {
   padding: 24px var(--marge) 0;
   max-width: 760px;
   margin: 0 auto;
-  -webkit-animation: entre 180ms ease-out;
-  animation: entre 180ms ease-out;
 }
-@-webkit-keyframes entre { from { opacity: 0; } to { opacity: 1; } }
-@keyframes entre { from { opacity: 0; } to { opacity: 1; } }
 
 /* ---------------------------- Navigation ------------------------ */
 .nav {
@@ -747,6 +743,48 @@ input[type="date"] { min-height: 48px; }
   .grille-chiffres > div { -webkit-flex: 1 1 25%; flex: 1 1 25%; }
 }
 
+/* --------------------------- Animations ------------------------- */
+@keyframes monte { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+@keyframes trace { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes souffle { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
+
+.anime > * { animation: monte 420ms cubic-bezier(0.2, 0.7, 0.2, 1) backwards; }
+.anime > *:nth-child(2) { animation-delay: 50ms; }
+.anime > *:nth-child(3) { animation-delay: 100ms; }
+.anime > *:nth-child(4) { animation-delay: 150ms; }
+.anime > *:nth-child(5) { animation-delay: 200ms; }
+.anime > *:nth-child(6) { animation-delay: 250ms; }
+.anime > *:nth-child(7) { animation-delay: 300ms; }
+.anime > *:nth-child(n+8) { animation-delay: 350ms; }
+
+.anime .groupe-titre .trait, .anime .etapes button.actif:after {
+  transform-origin: left center;
+  animation: trace 600ms 200ms cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+}
+
+.nav a { position: relative; }
+.nav a.actif { border-top-color: transparent; }
+.nav a.actif:before {
+  content: ""; position: absolute; left: 0; right: 0; top: -2px; height: 2px; background: var(--or);
+}
+.nav a.neuf:before { animation: trace 320ms ease-out; }
+
+.btn, .notes button, .etapes button, a.ligne-chap, .coche {
+  transition: transform 120ms ease-out, opacity 120ms ease-out, background-color 140ms ease-out,
+    border-color 140ms ease-out, color 140ms ease-out;
+}
+.btn:not([disabled]):active, .notes button:active, .etapes button:not([disabled]):active { transform: scale(0.97); }
+a.ligne-chap:active, .coche:active { opacity: 0.6; }
+
+.chrono-jauge { height: 2px; background: var(--line); margin: 0 0 14px; }
+.chrono-jauge i { display: block; height: 2px; background: var(--or); transition: width 1s linear; }
+.chrono-geant.presse, .chrono-geant.fini { animation: souffle 1s ease-in-out infinite; }
+.chrono-geant.fini { animation-iteration-count: 3; }
+#audio-duree:before {
+  content: ""; display: inline-block; width: 8px; height: 8px; margin-right: 8px; border-radius: 50%;
+  background: var(--alerte); animation: souffle 1.2s ease-in-out infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
-  * { -webkit-animation: none !important; animation: none !important; -webkit-transition: none !important; transition: none !important; }
+  *, *:before, *:after { -webkit-animation: none !important; animation: none !important; -webkit-transition: none !important; transition: none !important; }
 }

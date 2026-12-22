@@ -13,7 +13,7 @@ window.BJ_PLANNING = {
   /* Réglages de départ, modifiables dans l'application. */
   dateEntretien: '2027-01-15',
   jours: [1, 2, 3, 4, 5],     /* 1 = lundi ... 6 = samedi, 0 = dimanche */
-  minutes: 30,
+  minutes: 60,
 
   consolidation: 5,           /* derniers jours sans rien de neuf */
   reserve: 10,                /* minutes par séance : cartes, carnet, un oral */

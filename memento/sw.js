@@ -7,7 +7,7 @@
    sur le téléphone. Sinon l'ancienne version reste servie.
    ================================================================== */
 
-var CACHE = 'memento-v2';
+var CACHE = 'memento-v3';
 
 var FICHIERS = [
   './',
@@ -20,6 +20,7 @@ var FICHIERS = [
   './js/protocole.js',
   './js/planning.js',
   './js/app.js',
+  './js/animations.js',
   './data/chapters.js',
   './data/cartes.js',
   './data/entretien.js',

@@ -733,8 +733,9 @@
     if (o.phase === 'chrono') {
       html += '<p class="sur">' + BJ.h(etiquetteQuestion(o.q)) + '</p>';
       html += '<p class="fc-question">' + BJ.h(o.q.q) + '</p>';
-      html += '<div class="chrono-geant mono' + (o.reste <= 0 ? ' fini' : '') + '" id="chrono">' +
+      html += '<div class="chrono-geant mono' + (o.reste <= 0 ? ' fini' : o.reste <= 10 ? ' presse' : '') + '" id="chrono">' +
         (o.reste > 0 ? BJ.dureeFr(o.reste) : '0:00') + '</div>';
+      html += '<div class="chrono-jauge"><i id="chrono-jauge" style="width:' + (o.reste / 60 * 100) + '%"></i></div>';
       html += '<p class="center petit dim-3">' + (o.reste > 0 ? 'À voix haute. Ne lis rien.' : 'Soixante secondes écoulées.') + '</p>';
       html += BJ.Audio.bloc();
       html += '<button class="btn btn-plein mt24" data-a="finirOral">J\'ai fini, je me note</button>';
@@ -802,6 +803,9 @@
       BJ.Oral.reste--;
       var el = document.getElementById('chrono');
       if (!el) { arreterChrono(); return; }
+      var jauge = document.getElementById('chrono-jauge');
+      if (jauge) { jauge.style.width = Math.max(0, BJ.Oral.reste / 60 * 100) + '%'; }
+      if (BJ.Oral.reste <= 10) { el.className = 'chrono-geant mono presse'; }
       if (BJ.Oral.reste <= 0) {
         BJ.Oral.reste = 0;
         el.innerHTML = '0:00';
