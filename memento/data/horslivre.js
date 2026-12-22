@@ -12,6 +12,8 @@
 
 window.BJ_HORSLIVRE = [
   {
+    id: 'assurance-vie',
+    notions: ['Fiscalité des rachats selon l\'ancienneté', 'Abattement annuel', 'Clause bénéficiaire', 'Primes versées avant et après 70 ans', 'Fonds en euros, unités de compte, arbitrages'],
     titre: 'Assurance vie',
     pourquoi: 'Premier produit patrimonial en France. Posé dans pratiquement tous les entretiens, souvent en première question technique.',
     etat: 'terrain',
@@ -19,6 +21,8 @@ window.BJ_HORSLIVRE = [
     sources: 'Ton terrain chez GAN. Documentation produit et conditions générales des contrats que tu vends. Fiches de l\'autorité de contrôle.'
   },
   {
+    id: 'per',
+    notions: ['Déductibilité à l\'entrée et plafond', 'Fiscalité de sortie en capital et en rente', 'Cas de déblocage anticipé', 'Transferts', 'PER individuel et PER d\'entreprise'],
     titre: 'Plan d\'épargne retraite',
     pourquoi: 'Tu en vends déjà. Un jury te demandera l\'arbitrage PER contre assurance vie, et attend un raisonnement sur la tranche marginale.',
     etat: 'terrain',
@@ -26,6 +30,8 @@ window.BJ_HORSLIVRE = [
     sources: 'Ton terrain chez GAN. Les simulations que tu fais déjà pour les clients, à reprendre avec les chiffres.'
   },
   {
+    id: 'immobilier',
+    notions: ['Détention directe et indirecte', 'SCI à l\'impôt sur le revenu ou sur les sociétés', 'Régimes locatifs', 'SCPI', 'Démembrement immobilier', 'Effet de levier du crédit'],
     titre: 'Immobilier patrimonial',
     pourquoi: 'C\'est souvent le premier actif du client. Un conseiller qui ne sait pas parler SCI, nue-propriété ou SCPI ne tient pas un rendez-vous.',
     etat: 'a_faire',
@@ -33,6 +39,8 @@ window.BJ_HORSLIVRE = [
     sources: 'À choisir et à noter ici. Un manuel de gestion de patrimoine, et un échange avec un notaire ou un conseiller en gestion de patrimoine.'
   },
   {
+    id: 'ifi',
+    notions: ['Seuil d\'assujettissement', 'Assiette immobilière et passif déductible', 'Abattement sur la résidence principale', 'Plafonnement', 'Leviers de réduction'],
     titre: 'Impôt sur la fortune immobilière',
     pourquoi: 'Clientèle de banque privée. Dès qu\'un client a plusieurs biens, la question arrive, et elle sert de test.',
     etat: 'a_faire',

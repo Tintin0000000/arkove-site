@@ -9,10 +9,10 @@
 
   var ONGLETS = [
     { cle: 'accueil', lien: '#/', nom: 'Aujourd\'hui', glyphe: 'I' },
-    { cle: 'chapitres', lien: '#/chapitres', nom: 'Chapitres', glyphe: 'II' },
-    { cle: 'carnet', lien: '#/carnet', nom: 'Carnet', glyphe: 'III' },
-    { cle: 'entretien', lien: '#/entretien', nom: 'Entretien', glyphe: 'IV' },
-    { cle: 'reglages', lien: '#/reglages', nom: 'Réglages', glyphe: 'V' }
+    { cle: 'planning', lien: '#/planning', nom: 'Planning', glyphe: 'II' },
+    { cle: 'chapitres', lien: '#/chapitres', nom: 'Chapitres', glyphe: 'III' },
+    { cle: 'carnet', lien: '#/carnet', nom: 'Carnet', glyphe: 'IV' },
+    { cle: 'entretien', lien: '#/entretien', nom: 'Entretien', glyphe: 'V' }
   ];
 
   function analyser() {
@@ -41,6 +41,10 @@
 
     if (r.nom === 'accueil' || r.nom === '') {
       html = BJ.Vues.aujourdhui(); actif = 'accueil';
+    } else if (r.nom === 'planning') {
+      html = BJ.Vues.planning(); actif = 'planning';
+    } else if (r.nom === 'revoir') {
+      html = BJ.Vues.revoir(r.arg); actif = 'planning';
     } else if (r.nom === 'chapitres') {
       html = BJ.Vues.chapitres(); actif = 'chapitres';
     } else if (r.nom === 'chapitre') {

@@ -328,7 +328,7 @@ html.clair .btn-plein { color: #fbf9f3; }
 .btn-auto { width: auto; display: inline-block; }
 
 /* ---------------------------- Champs ---------------------------- */
-textarea, input[type="text"], input[type="file"], select {
+textarea, input[type="text"], input[type="date"], input[type="file"], select {
   width: 100%;
   font-family: var(--sans);
   font-size: 16px;
@@ -725,6 +725,17 @@ a.ligne-chap:first-child { border-top: 1px solid var(--line); }
   line-height: 1.9;
 }
 .journal b { color: var(--ink-2); font-weight: 400; }
+
+/* ---------------------------- Planning -------------------------- */
+input[type="date"] { min-height: 48px; }
+.lien-reglages {
+  display: inline-block; min-height: 44px; line-height: 44px; padding: 0 0 0 12px;
+  font-size: 11px; text-transform: uppercase; letter-spacing: 0.1em;
+  color: var(--ink-3); text-decoration: none; white-space: nowrap;
+}
+.plan-jour { padding: 12px 0 4px; }
+.action a.ligne-chap:first-child, .plan-jour a.ligne-chap:first-of-type { border-top: 0; }
+.ligne-chap .bas .et-dehors { color: var(--alerte); }
 
 /* ---------------------------- Écran large ----------------------- */
 @media (min-width: 700px) {

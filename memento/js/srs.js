@@ -242,7 +242,8 @@
     };
     s.carnetDus = BJ.Carnet.dus().length;
     s.cartesDues = BJ.Srs.cartesDues().length;
-    s.aRevoir = s.carnetDus + s.cartesDues;
+    s.reprisesDues = BJ.Plan.revisionsDues().length;
+    s.aRevoir = s.carnetDus + s.cartesDues + s.reprisesDues;
 
     var k;
     for (k in BJ.etat.cartes) {
@@ -305,7 +306,25 @@
       };
     }
 
-    var c = BJ.Stats.chapitreSuivant();
+    var plan = BJ.Plan.calculer(), i, b, x;
+    for (i = 0; i < plan.aujourdhui.blocs.length; i++) {
+      b = plan.aujourdhui.blocs[i];
+      if (b.fait) { continue; }
+      x = BJ.Plan.info(b.id);
+      var reprise = b.type === 'revision';
+      return {
+        sur: reprise ? 'Reprise programmée' : 'Au planning aujourd\'hui',
+        titre: x.titre,
+        texte: reprise
+          ? 'Restitue sans relire. C\'est là qu\'on voit ce qui est resté.'
+          : (x.horsLivre ? 'Sujet hors livre. Environ ' + b.min + ' minutes.' : 'Protocole en 5 étapes. Environ ' + b.min + ' minutes aujourd\'hui.'),
+        bouton: 'Commencer',
+        lien: reprise ? '#/revoir/' + b.id : x.lien
+      };
+    }
+    var finiDuJour = plan.aujourdhui.blocs.length > 0 || plan.aujourdhui.consolidation;
+
+    var c = finiDuJour ? null : BJ.Stats.chapitreSuivant();
     if (c) {
       var e = BJ.etat.chapitres[c.id];
       var enCours = e && e.etapeMax > 1;
@@ -320,7 +339,7 @@
       };
     }
 
-    if (s.cartesNeuves > 0) {
+    if (s.cartesNeuves > 0 && !finiDuJour) {
       return {
         sur: 'Flashcards',
         titre: s.cartesNeuves + ' ' + BJ.pluriel(s.cartesNeuves, 'carte neuve', 'cartes neuves'),
@@ -333,7 +352,7 @@
     return {
       sur: 'Mode entretien',
       titre: 'Une question, soixante secondes',
-      texte: 'Rien à réviser aujourd\'hui. C\'est exactement le moment de t\'entendre répondre à voix haute.',
+      texte: 'Rien d\'autre d\'exigible aujourd\'hui. C\'est exactement le moment de t\'entendre répondre à voix haute.',
       bouton: 'Tirer une question',
       lien: '#/entretien'
     };

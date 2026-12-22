@@ -44,7 +44,7 @@
     html += '<p class="petit dim-3 mb0">' +
       (s.aRevoir === 0
         ? 'Rien d\'exigible. Les cartes neuves, elles, attendent toujours.'
-        : s.carnetDus + ' du carnet d\'erreurs, ' + s.cartesDues + ' en révision programmée.') +
+        : s.carnetDus + ' du carnet d\'erreurs, ' + s.cartesDues + ' en cartes, ' + s.reprisesDues + ' en reprise de sujet.') +
       '</p>';
     html += '</div>';
 
@@ -55,6 +55,10 @@
     html += '<p>' + BJ.h(a.texte) + '</p>';
     html += '<a class="btn btn-plein" href="' + a.lien + '">' + BJ.h(a.bouton) + '</a>';
     html += '</div>';
+
+    var jours = BJ.diffJours(BJ.aujourdhui(), BJ.Plan.reglages().dateEntretien);
+    html += '<a class="btn btn-petit" href="#/planning">' +
+      (jours > 0 ? 'Planning, entretien dans ' + jours + ' ' + BJ.pluriel(jours, 'jour') : 'Planning, date d\'entretien à mettre à jour') + '</a>';
 
     /* Les compteurs, sans pourcentage */
     html += '<div class="grille-chiffres mt24">';
@@ -223,12 +227,14 @@
       o = l[i];
       html += '<div class="hl">';
       html += '<h3>' + BJ.h(o.titre) + '</h3>';
-      html += '<p class="etat ' + (o.etat === 'terrain' ? 'terrain' : '') + '">' +
-        BJ.h(o.etat === 'terrain' ? 'Tu le pratiques, tu ne l\'as pas formalisé'
+      var travaille = (BJ.etat.horslivre || {})[o.id];
+      html += '<p class="etat ' + (o.etat === 'terrain' || travaille ? 'terrain' : '') + '">' +
+        BJ.h(travaille ? 'Restitué le ' + BJ.dateFr(travaille.fait) : o.etat === 'terrain' ? 'Tu le pratiques, tu ne l\'as pas formalisé'
           : (o.etat === 'en_cours' ? 'En cours' : 'Rien pour l\'instant')) + '</p>';
       html += '<p>' + BJ.h(o.pourquoi) + '</p>';
       html += '<p class="sur">Ce qu\'un jury attend</p><p>' + BJ.h(o.attendu) + '</p>';
       html += '<p class="sources"><span class="sur">Où chercher</span><br>' + BJ.h(o.sources) + '</p>';
+      html += '<a class="btn btn-petit btn-auto" href="#/revoir/' + o.id + '">Restituer ce sujet</a>';
       html += '</div>';
     }
 

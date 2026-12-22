@@ -437,6 +437,7 @@
         'Méfie-toi : tu te sous-notes rarement sur ce que tu viens de lire.</p>';
     }
 
+    html += '<p class="petit dim">Nouvelle restitution programmée le ' + BJ.h(BJ.dateFr(BJ.Plan.prochaineRevision(id))) + '.</p>';
     html += '<a class="btn btn-plein mt16" href="#/">Revenir au tableau de bord</a>';
     html += '<a class="btn" href="#/chapitres">Choisir le chapitre suivant</a>';
     return html;
@@ -553,7 +554,7 @@
       }
     } else {
       html += '<p class="txt dim">Pas de carte pour cette notion. Ouvre ta fiche et compare, honnêtement.</p>';
-      if (item.ch) {
+      if (item.ch && BJ.chapitre(item.ch)) {
         html += '<a class="btn btn-petit mt16" href="#/fiche/' + item.ch + '">Voir ma fiche</a>';
       }
     }
@@ -980,6 +981,7 @@
 
   /* Appelé par le routeur avant chaque rendu. */
   BJ.nettoyer = function (route) {
+    if (route !== 'revoir') { BJ.Revoir = null; }
     /* Une séance terminée ne se rouvre pas : on en refait une. */
     if (route !== 'cartes' && BJ.Seance && BJ.Seance.i >= BJ.Seance.paquet.length) { BJ.Seance = null; }
     if (route !== 'chapitre') { BJ.Minuteur.arreter(); }

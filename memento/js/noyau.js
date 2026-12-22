@@ -9,7 +9,7 @@ window.BJ = window.BJ || {};
 (function () {
   'use strict';
 
-  BJ.VERSION = '1.0.0';
+  BJ.VERSION = '1.1.0';
   BJ.CLE = 'bj2026_etat_v1';
   BJ.RAPPEL_SAUVEGARDE_JOURS = 3;
   BJ.PAQUET_MAX = 20;
@@ -155,6 +155,11 @@ window.BJ = window.BJ || {};
       carnet: {},
       cartesPerso: [],
       entretiens: [],
+      planning: {},
+      planJour: null,
+      horslivre: {},
+      revisions: {},
+      brouillons: {},
       seances: []
     };
   }

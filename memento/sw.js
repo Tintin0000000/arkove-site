@@ -7,7 +7,7 @@
    sur le téléphone. Sinon l'ancienne version reste servie.
    ================================================================== */
 
-var CACHE = 'memento-v1';
+var CACHE = 'memento-v2';
 
 var FICHIERS = [
   './',
@@ -18,12 +18,14 @@ var FICHIERS = [
   './js/srs.js',
   './js/vues.js',
   './js/protocole.js',
+  './js/planning.js',
   './js/app.js',
   './data/chapters.js',
   './data/cartes.js',
   './data/entretien.js',
   './data/conseils.js',
   './data/horslivre.js',
+  './data/planning.js',
   './icons/icon-192.png',
   './icons/icon-512.png',
   './icons/icon-maskable-512.png',
@@ -33,7 +35,8 @@ var FICHIERS = [
 self.addEventListener('install', function (ev) {
   ev.waitUntil(
     caches.open(CACHE).then(function (c) {
-      return c.addAll(FICHIERS);
+      /* 'reload' : on ne remplit pas le nouveau cache avec d'anciens fichiers. */
+      return c.addAll(FICHIERS.map(function (f) { return new Request(f, { cache: 'reload' }); }));
     }).then(function () {
       return self.skipWaiting();
     })

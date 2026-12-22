@@ -13,8 +13,8 @@ Aucune donnée ne sort de l'appareil.
 5. Écris les 3 questions `avant`, celles auxquelles tu répondras sans avoir lu.
 6. Écris 1 à 4 questions `client`, formulées comme un client les poserait.
 7. Laisse `fiche` vide : tu l'écriras dans l'application, avec tes mots.
-8. Ouvre `data/cartes.js` et ajoute des cartes avec `ch` égal à ton nouvel `id`.
-9. Ouvre `sw.js` et incrémente `memento-v1` en `memento-v2`, sinon le téléphone garde l'ancienne version.
+8. Ajoute des cartes dans `data/cartes.js` (`ch` = ton `id`), et l'`id` à un thème dans `data/planning.js`.
+9. Ouvre `sw.js` et incrémente `memento-v2` en `memento-v3`, sinon le téléphone garde l'ancienne version.
 10. Enregistre, `git commit`, `git push`. Recharge l'app deux fois : la première met à jour le cache.
 
 ## Mise en ligne, GitHub Pages
@@ -58,6 +58,7 @@ Tous éditables à la main, sans toucher au code :
 | `data/entretien.js` | Les questions de recruteur du mode entretien |
 | `data/conseils.js` | Les conseils de méthode affichés au moment utile |
 | `data/horslivre.js` | Ce que le mémento ne couvre pas |
+| `data/planning.js` | Thèmes, date d'entretien, jours et durée des séances |
 
 Règle de conception : **aucun texte recopié du livre**. Uniquement des
 reformulations personnelles. Reformuler est ce qui fait apprendre, et
