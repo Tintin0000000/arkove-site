@@ -1,18 +1,26 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Argent Maîtrisé</title>
-<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="claude:search" content="Page de vente d'un guide de finances personnelles en français intitulé Argent Maîtrisé, vendu 17 euros. Elle présente le sommaire des 32 chapitres, un simulateur d'intérêts composés utilisable directement dans la page, l'offre, une FAQ et les mentions légales. Mise en page sobre sur fond ivoire avec un accent vert sapin, animations d'apparition au défilement et compteurs chiffrés. Autres noms : landing page, page produit, page de lancement d'ebook.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700;12..96,800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap">
 <style>
-/* Page de vente — bandes alternées, colonne de lecture étroite, un seul accent vert */
+/* Page de vente — bandes alternées, colonne de lecture étroite, un seul accent vert.
+   Les apparitions sont masquées par la classe .anim, posée par script : sans JS, tout reste visible. */
 :root{
   --paper:#FBFCFB; --surface:#FFFFFF; --surface-2:#F1F5F4; --deep:#16202A;
   --ink:#16202A; --ink-2:#3A4A57; --ink-3:#6B7A86;
   --gold:#0E6B5C; --gold-2:#7FB9AC; --gold-tint:#E9F4F0;
   --line:#DDE4E6; --warn:#C0392B;
   --shadow:0 1px 2px rgba(22,32,42,.05), 0 10px 30px -14px rgba(22,32,42,.18);
+  --lift:0 2px 4px rgba(22,32,42,.06), 0 20px 44px -22px rgba(22,32,42,.34);
   --font-d:"Bricolage Grotesque","Inter",system-ui,sans-serif;
   --font-b:"Source Serif 4",Charter,Georgia,serif;
+  --ease:cubic-bezier(.16,.84,.44,1);
 }
 @media (prefers-color-scheme:dark){ :root:not([data-theme="light"]){
   --paper:#0E161C; --surface:#16212A; --surface-2:#1C2932; --deep:#0A1116;
@@ -20,6 +28,7 @@
   --gold:#3FA38F; --gold-2:#2A6659; --gold-tint:#12282A;
   --line:#243039; --warn:#E27A66;
   --shadow:0 1px 2px rgba(0,0,0,.4), 0 10px 30px -14px rgba(0,0,0,.7);
+  --lift:0 2px 4px rgba(0,0,0,.5), 0 20px 44px -22px rgba(0,0,0,.9);
   color-scheme:dark;
 }}
 :root[data-theme="dark"]{
@@ -28,6 +37,7 @@
   --gold:#3FA38F; --gold-2:#2A6659; --gold-tint:#12282A;
   --line:#243039; --warn:#E27A66;
   --shadow:0 1px 2px rgba(0,0,0,.4), 0 10px 30px -14px rgba(0,0,0,.7);
+  --lift:0 2px 4px rgba(0,0,0,.5), 0 20px 44px -22px rgba(0,0,0,.9);
   color-scheme:dark;
 }
 *{ box-sizing:border-box; }
@@ -41,7 +51,7 @@ body{
   padding-left:max(16px, env(safe-area-inset-left,0px));
   padding-right:max(16px, env(safe-area-inset-right,0px));
 }
-section{ padding-block:64px; }
+section{ padding-block:72px; }
 section.tint{ background:var(--surface-2); }
 h2{
   font-family:var(--font-d); font-size:clamp(26px,4.6vw,34px); line-height:1.12;
@@ -54,13 +64,37 @@ p{ margin:0 0 1em; }
   font-family:var(--font-d); font-size:11px; font-weight:700; letter-spacing:.17em;
   text-transform:uppercase; color:var(--gold); margin:0 0 12px;
 }
+.eyebrow::before{
+  content:""; display:inline-block; width:26px; height:2px; border-radius:2px;
+  background:var(--gold); margin-right:10px; vertical-align:middle;
+  transform:scaleX(1); transform-origin:left;
+  transition:transform .6s var(--ease) .18s;
+}
+a{ color:var(--gold); }
+
+/* ---- Apparition au défilement ---- */
+.rv{ transition:opacity .66s var(--ease), transform .66s var(--ease); }
+html.anim .rv{ opacity:0; transform:translateY(22px); }
+html.anim .rv.in{ opacity:1; transform:none; }
+html.anim .eyebrow:not(.in)::before{ transform:scaleX(0); }
+.d1{ transition-delay:.06s } .d2{ transition-delay:.12s } .d3{ transition-delay:.18s }
+.d4{ transition-delay:.24s } .d5{ transition-delay:.30s } .d6{ transition-delay:.36s }
+
+/* ---- Jauge de lecture ---- */
+#prog{
+  position:fixed; top:env(safe-area-inset-top,0px); left:0; right:0; height:3px;
+  z-index:40; pointer-events:none;
+}
+#prog > i{ display:block; height:100%; width:0; background:var(--gold); transition:width .1s linear; }
 
 /* ---- Barre ---- */
 #bar{
   position:sticky; top:env(safe-area-inset-top,0px); z-index:30;
   background:color-mix(in srgb, var(--paper) 88%, transparent);
   backdrop-filter:saturate(1.6) blur(12px); border-bottom:1px solid var(--line);
+  transition:box-shadow .32s var(--ease);
 }
+#bar.stuck{ box-shadow:0 10px 26px -20px rgba(22,32,42,.6); }
 body::before{ content:""; position:fixed; inset:0 0 auto; z-index:31;
   height:env(safe-area-inset-top,0px); background:var(--paper); }
 #bar .wrap{ display:flex; align-items:center; gap:14px; padding-block:12px; }
@@ -70,13 +104,19 @@ body::before{ content:""; position:fixed; inset:0 0 auto; z-index:31;
   display:inline-block; font-family:var(--font-d); font-weight:700; font-size:15px;
   background:var(--gold); color:#FFFFFF; border:0; border-radius:9px;
   padding:12px 20px; text-decoration:none; cursor:pointer; white-space:nowrap;
+  transition:transform .2s var(--ease), box-shadow .2s var(--ease), filter .2s;
 }
-.btn:hover{ filter:brightness(1.08); }
+.btn:hover{ filter:brightness(1.07); transform:translateY(-2px);
+  box-shadow:0 12px 26px -14px rgba(14,107,92,.9); }
+.btn:active{ transform:translateY(0); }
+.btn:focus-visible, a:focus-visible, summary:focus-visible{
+  outline:2px solid var(--gold); outline-offset:3px; border-radius:6px; }
 .btn.sm{ padding:9px 15px; font-size:14px; }
 .btn.ghost{ background:transparent; color:var(--gold); border:1.5px solid var(--gold); }
+.btn.ghost:hover{ background:var(--gold-tint); box-shadow:none; }
 
 /* ---- Hero ---- */
-.hero{ padding-block:56px 50px; }
+.hero{ padding-block:60px 54px; }
 .hero h1{
   font-family:var(--font-d); font-size:clamp(36px,7.2vw,56px); line-height:1.0;
   font-weight:800; letter-spacing:-.038em; margin:0 0 20px; text-wrap:balance;
@@ -89,18 +129,32 @@ body::before{ content:""; position:fixed; inset:0 0 auto; z-index:31;
 .price-inline s{ color:var(--ink-3); }
 .trust{ font-family:var(--font-d); font-size:13px; color:var(--ink-3); margin:0; }
 
+/* ---- Courbe du hero ---- */
+.heroviz{
+  margin-top:30px; border:1px solid var(--line); border-radius:14px;
+  background:var(--surface); box-shadow:var(--shadow); padding:16px 18px 10px;
+}
+.heroviz canvas{ display:block; width:100%; height:132px; }
+.hvlab{
+  display:flex; justify-content:space-between; align-items:baseline; gap:12px;
+  font-family:var(--font-d); font-size:12.5px; color:var(--ink-3); margin-top:6px;
+}
+.hvlab b{ font-size:16px; color:var(--gold); font-variant-numeric:tabular-nums; }
+
 /* ---- Grilles ---- */
 .cards{ display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:16px; margin-top:26px; }
 .card{
   background:var(--surface); border:1px solid var(--line); border-radius:13px;
   padding:20px; box-shadow:var(--shadow);
+  transition:transform .26s var(--ease), box-shadow .26s var(--ease), border-color .26s;
 }
+.card:hover{ transform:translateY(-4px); border-color:var(--gold-2); box-shadow:var(--lift); }
 .card .n{
   font-family:var(--font-d); font-size:11px; font-weight:700; letter-spacing:.12em;
   text-transform:uppercase; color:var(--gold); margin-bottom:8px;
 }
 .card p{ font-size:15.5px; line-height:1.55; color:var(--ink-2); margin:0; }
-.stats{ display:grid; grid-template-columns:repeat(auto-fit,minmax(130px,1fr)); gap:18px; margin:30px 0 0; }
+.stats{ display:grid; grid-template-columns:repeat(auto-fit,minmax(118px,1fr)); gap:18px; margin:30px 0 0; }
 .stat .v{
   font-family:var(--font-d); font-size:34px; font-weight:800; letter-spacing:-.03em;
   color:var(--gold); line-height:1; font-variant-numeric:tabular-nums;
@@ -121,18 +175,27 @@ body::before{ content:""; position:fixed; inset:0 0 auto; z-index:31;
 .toc{ margin-top:22px; }
 .toc details{
   border:1px solid var(--line); border-radius:11px; background:var(--surface);
-  margin-bottom:10px; overflow:hidden;
+  margin-bottom:10px; overflow:hidden; transition:border-color .25s, box-shadow .25s;
 }
+.toc details[open]{ border-color:var(--gold-2); box-shadow:var(--shadow); }
 .toc summary{
   cursor:pointer; list-style:none; padding:14px 18px;
   font-family:var(--font-d); font-weight:700; font-size:15.5px; color:var(--ink);
-  display:flex; justify-content:space-between; gap:12px; align-items:center;
+  display:flex; gap:12px; align-items:center;
 }
 .toc summary::-webkit-details-marker{ display:none; }
-.toc summary span{ font-family:var(--font-d); font-weight:500; font-size:13px; color:var(--ink-3); }
+.toc summary span{ font-family:var(--font-d); font-weight:500; font-size:13px; color:var(--ink-3); margin-left:auto; }
+.toc summary::after{
+  content:""; flex:0 0 auto; width:8px; height:8px; margin-left:4px;
+  border-right:2px solid var(--ink-3); border-bottom:2px solid var(--ink-3);
+  transform:rotate(45deg) translate(-2px,-2px); transition:transform .28s var(--ease);
+}
+.toc details[open] summary::after{ transform:rotate(-135deg) translate(-2px,-2px); }
 .toc ol{ margin:0; padding:0 18px 16px 40px; color:var(--ink-2); font-size:15.5px; }
 .toc li{ margin-bottom:5px; }
 .toc li::marker{ color:var(--gold); font-family:var(--font-d); font-size:13px; }
+.toc details[open] > ol, .toc details[open] > p, .faq details[open] > .a{ animation:slideDown .34s var(--ease); }
+@keyframes slideDown{ from{ opacity:0; transform:translateY(-8px); } to{ opacity:1; transform:none; } }
 
 /* ---- Démo ---- */
 .demo{
@@ -164,8 +227,14 @@ body::before{ content:""; position:fixed; inset:0 0 auto; z-index:31;
 /* ---- Offre ---- */
 .offer{
   background:var(--deep); color:#EDF4F2; border-radius:16px; padding:34px 28px;
-  margin-top:26px;
+  margin-top:26px; position:relative; overflow:hidden;
 }
+.offer::before{
+  content:""; position:absolute; width:420px; height:420px; border-radius:50%;
+  background:radial-gradient(circle, rgba(95,201,178,.17) 0%, rgba(95,201,178,0) 70%);
+  top:-200px; right:-140px; pointer-events:none;
+}
+.offer > *{ position:relative; }
 .offer h3{ color:#FFFFFF; font-size:22px; margin-bottom:16px; }
 .offer .price{ display:flex; align-items:baseline; gap:12px; flex-wrap:wrap; margin-bottom:6px; }
 .offer .price .now{ font-family:var(--font-d); font-size:46px; font-weight:800; letter-spacing:-.04em; color:#FFFFFF; }
@@ -181,6 +250,7 @@ body::before{ content:""; position:fixed; inset:0 0 auto; z-index:31;
   border-radius:2px; background:#5FC9B2;
 }
 .offer .btn{ background:#5FC9B2; color:var(--deep); font-size:16.5px; padding:14px 26px; }
+.offer .btn:hover{ box-shadow:0 12px 30px -14px rgba(95,201,178,.8); }
 .offer .fine{ font-family:var(--font-d); font-size:12.5px; color:#8FA8A2; margin:14px 0 0; }
 
 /* ---- FAQ ---- */
@@ -191,12 +261,12 @@ body::before{ content:""; position:fixed; inset:0 0 auto; z-index:31;
   display:flex; justify-content:space-between; gap:14px;
 }
 .faq summary::-webkit-details-marker{ display:none; }
-.faq summary::after{ content:"+"; color:var(--gold); font-weight:700; flex:0 0 auto; }
-.faq details[open] summary::after{ content:"–"; }
+.faq summary::after{ content:"+"; color:var(--gold); font-weight:700; flex:0 0 auto; transition:transform .25s var(--ease); }
+.faq details[open] summary::after{ content:"–"; transform:rotate(180deg); }
 .faq .a{ padding:0 0 16px; color:var(--ink-2); font-size:16px; }
 .faq .a p:last-child{ margin-bottom:0; }
 
-/* ---- Placeholders à compléter ---- */
+/* ---- Emplacements à compléter ---- */
 .todo{
   background:#FFF4D6; color:#6B4E00; border:1px dashed #C9A227; border-radius:4px;
   padding:1px 7px; font-family:var(--font-d); font-size:.86em; font-weight:650;
@@ -214,11 +284,29 @@ footer .legal{ margin-top:16px; padding-top:16px; border-top:1px solid #24323A; 
 
 @media (max-width:560px){
   body{ font-size:16.5px; }
-  section{ padding-block:48px; }
+  section{ padding-block:54px; }
   .offer{ padding:26px 20px; }
+  .heroviz canvas{ height:110px; }
 }
-@media (prefers-reduced-motion:reduce){ *{ animation:none!important; transition:none!important; } }
+@media (prefers-reduced-motion:reduce){
+  html.anim .rv{ opacity:1; transform:none; }
+  html.anim .eyebrow:not(.in)::before{ transform:scaleX(1); }
+  *{ animation-duration:.001ms !important; transition-duration:.001ms !important; }
+}
 </style>
+<script>
+  /* Masquer pour animer, avec filet de sécurité : si le script principal ne démarre pas,
+     la classe tombe au bout de 3 s et toute la page redevient visible. */
+  document.documentElement.classList.add('anim');
+  var __animFail = setTimeout(function () {
+    document.documentElement.classList.remove('anim');
+  }, 3000);
+  window.__animReady = function () { clearTimeout(__animFail); };
+</script>
+</head>
+<body>
+
+<div id="prog"><i></i></div>
 
 <div id="bar"><div class="wrap">
   <div class="logo">Argent<em>Maîtrisé</em></div>
@@ -227,39 +315,43 @@ footer .legal{ margin-top:16px; padding-top:16px; border-top:1px solid #24323A; 
 </div></div>
 
 <section class="hero"><div class="wrap">
-  <p class="eyebrow">Guide pratique · Débutant et intermédiaire</p>
-  <h1>Reprenez la main sur votre argent, <em>en 90 jours</em>.</h1>
-  <p class="sub">Un guide, un classeur de calcul et cinq simulateurs, qui vont de votre premier relevé bancaire à un portefeuille qui travaille pour vous. Sans jargon, sans placement miracle, sans promesse de rendement. Une méthode, des chiffres, et un calendrier.</p>
-  <div class="cta-row">
+  <p class="eyebrow rv">Guide pratique · Débutant et intermédiaire</p>
+  <h1 class="rv d1">Reprenez la main sur votre argent, <em>en 90 jours</em>.</h1>
+  <p class="sub rv d2">Un guide, un classeur de calcul et cinq simulateurs, qui vont de votre premier relevé bancaire à un portefeuille qui travaille pour vous. Sans jargon, sans placement miracle, sans promesse de rendement. Une méthode, des chiffres, et un calendrier.</p>
+  <div class="cta-row rv d3">
     <a class="btn" href="#offre">Obtenir le guide — 17 €</a>
     <a class="btn ghost" href="#sommaire">Voir le sommaire</a>
   </div>
-  <p class="trust">Paiement sécurisé · Téléchargement immédiat · Accès à la version web interactive incluse</p>
-  <div class="stats">
-    <div class="stat"><div class="v">32</div><div class="k">chapitres</div></div>
-    <div class="stat"><div class="v">5</div><div class="k">simulateurs</div></div>
-    <div class="stat"><div class="v">66</div><div class="k">pages</div></div>
-    <div class="stat"><div class="v">90</div><div class="k">jours de plan</div></div>
-    <div class="stat"><div class="v">3</div><div class="k">formats</div></div>
+  <p class="trust rv d4">Paiement sécurisé · Téléchargement immédiat · Accès à la version web interactive incluse</p>
+  <div class="stats rv d5">
+    <div class="stat"><div class="v" data-count="32">32</div><div class="k">chapitres</div></div>
+    <div class="stat"><div class="v" data-count="5">5</div><div class="k">simulateurs</div></div>
+    <div class="stat"><div class="v" data-count="66">66</div><div class="k">pages</div></div>
+    <div class="stat"><div class="v" data-count="90">90</div><div class="k">jours de plan</div></div>
+    <div class="stat"><div class="v" data-count="3">3</div><div class="k">formats</div></div>
+  </div>
+  <div class="heroviz rv d6" id="heroviz">
+    <canvas id="hv" aria-hidden="true"></canvas>
+    <div class="hvlab"><span>300 € par mois, 6 % par an, sur 40 ans</span><b id="hvend">597 447 €</b></div>
   </div>
 </div></section>
 
 <section class="tint"><div class="wrap">
-  <p class="eyebrow">Le constat</p>
-  <h2>Le problème n'est presque jamais l'information.</h2>
-  <p class="lede">Les règles qui comptent en finance personnelle sont peu nombreuses et connues de tous. Ce qui manque, c'est un ordre, des chiffres à soi, et un système qui tourne sans y penser.</p>
+  <p class="eyebrow rv">Le constat</p>
+  <h2 class="rv d1">Le problème n'est presque jamais l'information.</h2>
+  <p class="lede rv d2">Les règles qui comptent en finance personnelle sont peu nombreuses et connues de tous. Ce qui manque, c'est un ordre, des chiffres à soi, et un système qui tourne sans y penser.</p>
   <div class="cards">
-    <div class="card"><div class="n">Ce qui bloque</div><p>Vous ne savez pas combien vous épargnez réellement. Le solde de fin de mois n'est pas une capacité d'épargne : c'est ce qui a survécu.</p></div>
-    <div class="card"><div class="n">Ce qui coûte</div><p>Dix ans d'attente peuvent représenter la moitié du capital final. Et 2,2 points de frais annuels, 94 000 € sur trente ans — soit 87 % de tout ce que vous aurez versé.</p></div>
-    <div class="card"><div class="n">Ce qui fatigue</div><p>PEA, assurance-vie, PER, SCPI, ETF : chaque source dit l'inverse de la précédente, et aucune ne dit par quoi commencer.</p></div>
+    <div class="card rv d1"><div class="n">Ce qui bloque</div><p>Vous ne savez pas combien vous épargnez réellement. Le solde de fin de mois n'est pas une capacité d'épargne : c'est ce qui a survécu.</p></div>
+    <div class="card rv d2"><div class="n">Ce qui coûte</div><p>Dix ans d'attente peuvent représenter la moitié du capital final. Et 2,2 points de frais annuels, 94 000 € sur trente ans — soit 87 % de tout ce que vous aurez versé.</p></div>
+    <div class="card rv d3"><div class="n">Ce qui fatigue</div><p>PEA, assurance-vie, PER, SCPI, ETF : chaque source dit l'inverse de la précédente, et aucune ne dit par quoi commencer.</p></div>
   </div>
 </div></section>
 
 <section><div class="wrap">
-  <p class="eyebrow">Honnêteté d'abord</p>
-  <h2>Pour qui ce guide est fait — et pour qui il ne l'est pas.</h2>
+  <p class="eyebrow rv">Honnêteté d'abord</p>
+  <h2 class="rv d1">Pour qui ce guide est fait — et pour qui il ne l'est pas.</h2>
   <div class="two">
-    <div>
+    <div class="rv d2">
       <h3>Il est fait pour vous si…</h3>
       <ul class="lst">
         <li>Vous avez un revenu et l'impression que votre argent dort.</li>
@@ -268,7 +360,7 @@ footer .legal{ margin-top:16px; padding-top:16px; border-top:1px solid #24323A; 
         <li>Vous êtes prêt à consacrer une heure à relever vos trois derniers relevés.</li>
       </ul>
     </div>
-    <div>
+    <div class="rv d3">
       <h3>Passez votre chemin si…</h3>
       <ul class="lst no">
         <li>Vous cherchez un rendement rapide ou un placement « garanti » à deux chiffres.</li>
@@ -281,10 +373,10 @@ footer .legal{ margin-top:16px; padding-top:16px; border-top:1px solid #24323A; 
 </div></section>
 
 <section class="tint"><div class="wrap">
-  <p class="eyebrow">Le contenu</p>
-  <h2>Six parties, de la première ligne de budget à la transmission.</h2>
-  <p class="lede">Chaque partie se termine par un encadré « L'essentiel ». Relus seuls, ils vous remettent en selle en dix minutes.</p>
-  <div class="toc" id="sommaire">
+  <p class="eyebrow rv">Le contenu</p>
+  <h2 class="rv d1">Six parties, de la première ligne de budget à la transmission.</h2>
+  <p class="lede rv d2">Chaque partie se termine par un encadré « L'essentiel ». Relus seuls, ils vous remettent en selle en dix minutes.</p>
+  <div class="toc rv d3" id="sommaire">
     <details open><summary>Partie I — Les fondations <span>6 chapitres</span></summary><ol start="1">
       <li>Faire le point sur vos entrées et vos sorties</li>
       <li>Savoir où vous en êtes : le bilan en une page</li>
@@ -340,17 +432,17 @@ footer .legal{ margin-top:16px; padding-top:16px; border-top:1px solid #24323A; 
 </div></section>
 
 <section><div class="wrap">
-  <p class="eyebrow">Ce qui n'existe pas ailleurs</p>
-  <h2>Cinq simulateurs, pour appliquer le guide à vos propres chiffres.</h2>
-  <p class="lede">La version web incluse transforme les chapitres en outils. Voici l'un d'eux, en entier, utilisable tout de suite.</p>
+  <p class="eyebrow rv">Ce qui n'existe pas ailleurs</p>
+  <h2 class="rv d1">Cinq simulateurs, pour appliquer le guide à vos propres chiffres.</h2>
+  <p class="lede rv d2">La version web incluse transforme les chapitres en outils. Voici l'un d'eux, en entier, utilisable tout de suite.</p>
 
-  <div class="demo">
+  <div class="demo rv d3">
     <div class="ctl">
-      <div class="lab"><span>Versement mensuel</span><b id="d-m">300 €</b></div>
+      <div class="lab"><label for="r-m">Versement mensuel</label><b id="d-m">300 €</b></div>
       <input type="range" id="r-m" min="25" max="1500" step="25" value="300">
     </div>
     <div class="ctl">
-      <div class="lab"><span>Durée</span><b id="d-y">30 ans</b></div>
+      <div class="lab"><label for="r-y">Durée</label><b id="d-y">30 ans</b></div>
       <input type="range" id="r-y" min="5" max="40" step="1" value="30">
     </div>
     <div class="out">
@@ -363,25 +455,25 @@ footer .legal{ margin-top:16px; padding-top:16px; border-top:1px solid #24323A; 
   </div>
 
   <div class="cards">
-    <div class="card"><div class="n">Inclus</div><p>Épargne de précaution : votre cible et le délai pour l'atteindre.</p></div>
-    <div class="card"><div class="n">Inclus</div><p>Impact des frais : ce que deux points de frais coûtent réellement.</p></div>
-    <div class="card"><div class="n">Inclus</div><p>Part actions, convertie en euros de perte potentielle.</p></div>
-    <div class="card"><div class="n">Inclus</div><p>Cash-flow locatif : coût total, charges, mensualité, effort d'épargne.</p></div>
-    <div class="card"><div class="n">Et le classeur</div><p>Les mêmes calculs dans un fichier Excel que vous gardez, remplissez et conservez d'une année sur l'autre.</p></div>
+    <div class="card rv d1"><div class="n">Inclus</div><p>Épargne de précaution : votre cible et le délai pour l'atteindre.</p></div>
+    <div class="card rv d2"><div class="n">Inclus</div><p>Impact des frais : ce que deux points de frais coûtent réellement.</p></div>
+    <div class="card rv d3"><div class="n">Inclus</div><p>Part actions, convertie en euros de perte potentielle.</p></div>
+    <div class="card rv d4"><div class="n">Inclus</div><p>Cash-flow locatif : coût total, charges, mensualité, effort d'épargne.</p></div>
+    <div class="card rv d5"><div class="n">Et le classeur</div><p>Les mêmes calculs dans un fichier Excel que vous gardez, remplissez et conservez d'une année sur l'autre.</p></div>
   </div>
 </div></section>
 
 <section class="tint"><div class="wrap">
-  <p class="eyebrow">L'auteur</p>
-  <h2><span class="todo">[Votre nom]</span></h2>
-  <p class="lede"><span class="todo">[Deux ou trois phrases : qui vous êtes, pourquoi vous avez écrit ce guide, et ce qui vous rend légitime pour le faire. L'acheteur veut savoir qui parle — c'est le bloc qui fait le plus pour la confiance.]</span></p>
-  <p style="font-size:15.5px;color:var(--ink-2)">Ce guide ne recommande aucun produit, ne nomme aucun établissement, et ne perçoit aucune commission. Il n'a rien à vous vendre d'autre que lui-même.</p>
+  <p class="eyebrow rv">L'auteur</p>
+  <h2 class="rv d1"><span class="todo">[Votre nom]</span></h2>
+  <p class="lede rv d2"><span class="todo">[Deux ou trois phrases : qui vous êtes, pourquoi vous avez écrit ce guide, et ce qui vous rend légitime pour le faire. L'acheteur veut savoir qui parle — c'est le bloc qui fait le plus pour la confiance.]</span></p>
+  <p class="rv d3" style="font-size:15.5px;color:var(--ink-2)">Ce guide ne recommande aucun produit, ne nomme aucun établissement, et ne perçoit aucune commission. Il n'a rien à vous vendre d'autre que lui-même.</p>
 </div></section>
 
 <section id="offre"><div class="wrap">
-  <p class="eyebrow">L'offre</p>
-  <h2>Le guide complet, PDF et version web.</h2>
-  <div class="offer">
+  <p class="eyebrow rv">L'offre</p>
+  <h2 class="rv d1">Le guide complet, PDF et version web.</h2>
+  <div class="offer rv d2">
     <div class="price">
       <span class="now">17 €</span>
       <span class="was">24 €</span>
@@ -402,9 +494,9 @@ footer .legal{ margin-top:16px; padding-top:16px; border-top:1px solid #24323A; 
 </div></section>
 
 <section class="tint"><div class="wrap">
-  <p class="eyebrow">Questions</p>
-  <h2>Ce qu'on nous demande avant d'acheter.</h2>
-  <div class="faq">
+  <p class="eyebrow rv">Questions</p>
+  <h2 class="rv d1">Ce qu'on nous demande avant d'acheter.</h2>
+  <div class="faq rv d2">
     <details><summary>Est-ce du conseil en investissement ?</summary><div class="a">
       <p>Non, et c'est volontaire. Ce guide est un document pédagogique et informatif. Il ne constitue pas un conseil en investissement personnalisé, ni un conseil fiscal ou juridique adapté à votre situation. Il n'y a aucune recommandation de produit ni d'établissement.</p>
       <p>Pour une opération engageante — arbitrage important, achat immobilier, montage de société, transmission — le guide vous dit explicitement d'aller voir un professionnel réglementé, et lequel.</p>
@@ -430,9 +522,9 @@ footer .legal{ margin-top:16px; padding-top:16px; border-top:1px solid #24323A; 
 </div></section>
 
 <section><div class="wrap" style="text-align:center">
-  <h2>Le meilleur moment pour commencer était il y a dix ans.</h2>
-  <p class="lede" style="margin-left:auto;margin-right:auto">Le deuxième meilleur moment, c'est aujourd'hui. Dix ans de retard peuvent représenter la moitié du capital final — et ça, c'est la seule erreur qui ne se rattrape pas.</p>
-  <a class="btn" href="#offre" style="font-size:17px;padding:15px 30px">Obtenir le guide — 17 €</a>
+  <h2 class="rv">Le meilleur moment pour commencer était il y a dix ans.</h2>
+  <p class="lede rv d1" style="margin-left:auto;margin-right:auto">Le deuxième meilleur moment, c'est aujourd'hui. Dix ans de retard peuvent représenter la moitié du capital final — et ça, c'est la seule erreur qui ne se rattrape pas.</p>
+  <div class="rv d2"><a class="btn" href="#offre" style="font-size:17px;padding:15px 30px">Obtenir le guide — 17 €</a></div>
 </div></section>
 
 <footer><div class="wrap">
@@ -451,22 +543,145 @@ footer .legal{ margin-top:16px; padding-top:16px; border-top:1px solid #24323A; 
 
 <script>
 (function () {
+  'use strict';
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var nf = new Intl.NumberFormat('fr-FR', { style: 'currency', currency: 'EUR', maximumFractionDigits: 0 });
   var eur = function (n) { return nf.format(Math.round(n)); };
-  var rm = document.getElementById('r-m'), ry = document.getElementById('r-y');
+  var fv = function (m, r, y) { var i = r / 12, n = y * 12; return m * (Math.pow(1 + i, n) - 1) / i; };
+  var $ = function (id) { return document.getElementById(id); };
 
+  /* ---------- Compteurs ---------- */
+  function countUp(el) {
+    var to = +el.getAttribute('data-count');
+    if (reduce || !isFinite(to)) { el.textContent = to; return; }
+    var t0 = 0, dur = 900;
+    function step(ts) {
+      if (!t0) t0 = ts;
+      var p = Math.min(1, (ts - t0) / dur);
+      el.textContent = Math.round(to * (1 - Math.pow(1 - p, 3)));
+      if (p < 1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  }
+
+  /* ---------- Courbe du hero ---------- */
+  var hvProgress = 0, hvAnimating = false;
+  function drawCurve() {
+    var cv = $('hv');
+    if (!cv) return;
+    var css = getComputedStyle(document.documentElement);
+    var gold = css.getPropertyValue('--gold').trim() || '#0E6B5C';
+    var line = css.getPropertyValue('--line').trim() || '#DDE4E6';
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    var w = cv.clientWidth || 600, h = cv.clientHeight || 132;
+    cv.width = w * dpr; cv.height = h * dpr;
+    var c = cv.getContext('2d');
+    c.setTransform(dpr, 0, 0, dpr, 0, 0);
+    c.clearRect(0, 0, w, h);
+    var P = 6, max = fv(300, 0.06, 40) * 1.04;
+    var X = function (y) { return P + (y / 40) * (w - P * 2); };
+    var Y = function (v) { return h - P - (v / max) * (h - P * 2); };
+    c.strokeStyle = line; c.lineWidth = 1;
+    for (var k = 1; k <= 2; k++) {
+      var yy = Math.round(h - P - (k / 3) * (h - P * 2)) + 0.5;
+      c.beginPath(); c.moveTo(P, yy); c.lineTo(w - P, yy); c.stroke();
+    }
+    var end = 40 * hvProgress;
+    if (end <= 0) return;
+    c.beginPath(); c.moveTo(X(0), Y(0));
+    for (var y = 0; y <= end; y += 0.2) c.lineTo(X(y), Y(fv(300, 0.06, y)));
+    c.lineTo(X(end), Y(0)); c.closePath();
+    var g = c.createLinearGradient(0, 0, 0, h);
+    g.addColorStop(0, 'rgba(14,107,92,.22)'); g.addColorStop(1, 'rgba(14,107,92,0)');
+    c.fillStyle = g; c.fill();
+    c.beginPath();
+    for (var y2 = 0; y2 <= end; y2 += 0.2) {
+      var px = X(y2), py = Y(fv(300, 0.06, y2));
+      if (y2 === 0) c.moveTo(px, py); else c.lineTo(px, py);
+    }
+    c.strokeStyle = gold; c.lineWidth = 2.5; c.lineJoin = 'round'; c.lineCap = 'round'; c.stroke();
+    if (hvProgress > 0.995) {
+      c.fillStyle = gold; c.beginPath(); c.arc(X(40), Y(fv(300, 0.06, 40)), 4, 0, 7); c.fill();
+    }
+  }
+  function animateCurve() {
+    if (hvAnimating) return;
+    hvAnimating = true;
+    if (reduce) { hvProgress = 1; drawCurve(); return; }
+    var t0 = 0, dur = 1500;
+    function step(ts) {
+      if (!t0) t0 = ts;
+      var p = Math.min(1, (ts - t0) / dur);
+      hvProgress = 1 - Math.pow(1 - p, 3);
+      drawCurve();
+      if (p < 1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  }
+
+  /* ---------- Apparitions ---------- */
+  var items = Array.prototype.slice.call(document.querySelectorAll('.rv'));
+  function reveal(el) {
+    if (el.classList.contains('in')) return;
+    el.classList.add('in');
+    var counters = el.querySelectorAll('[data-count]');
+    for (var i = 0; i < counters.length; i++) countUp(counters[i]);
+    if (el.id === 'heroviz') animateCurve();
+  }
+  function inView(el, margin) {
+    var r = el.getBoundingClientRect();
+    return r.top < (window.innerHeight || 0) - (margin || 0) && r.bottom > 0;
+  }
+  items.forEach(function (el) { if (inView(el, 0)) reveal(el); });
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { if (e.isIntersecting) { reveal(e.target); io.unobserve(e.target); } });
+    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+    items.forEach(function (el) { if (!el.classList.contains('in')) io.observe(el); });
+  } else {
+    items.forEach(reveal);
+  }
+  if (window.__animReady) window.__animReady();
+
+  /* ---------- Jauge de lecture et barre collante ---------- */
+  var bar = $('bar'), fill = document.querySelector('#prog > i'), ticking = false;
+  function onScroll() {
+    var h = document.documentElement.scrollHeight - window.innerHeight;
+    if (fill) fill.style.width = (h > 0 ? Math.min(100, window.scrollY / h * 100) : 0) + '%';
+    if (bar) bar.classList.toggle('stuck', window.scrollY > 24);
+    ticking = false;
+  }
+  window.addEventListener('scroll', function () {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(onScroll);
+  }, { passive: true });
+  onScroll();
+
+  var rt;
+  window.addEventListener('resize', function () {
+    clearTimeout(rt);
+    rt = setTimeout(drawCurve, 120);
+  });
+  if (window.matchMedia) {
+    var mq = window.matchMedia('(prefers-color-scheme: dark)');
+    var onTheme = function () { drawCurve(); };
+    if (mq.addEventListener) mq.addEventListener('change', onTheme); else if (mq.addListener) mq.addListener(onTheme);
+  }
+
+  /* ---------- Simulateur ---------- */
+  var rm = $('r-m'), ry = $('r-y');
   function run() {
-    var m = +rm.value, y = +ry.value, i = 0.06 / 12, n = y * 12;
-    var total = m * (Math.pow(1 + i, n) - 1) / i;
-    var versed = m * n, gains = total - versed;
-    document.getElementById('d-m').textContent = eur(m);
-    document.getElementById('d-y').textContent = y + ' ans';
-    document.getElementById('o-t').textContent = eur(total);
-    document.getElementById('o-v').textContent = eur(versed);
-    document.getElementById('o-g').textContent = eur(gains);
-    document.getElementById('o-p').textContent = Math.round(gains / total * 100) + ' %';
-    var late = y > 10 ? m * (Math.pow(1 + i, (y - 10) * 12) - 1) / i : 0;
-    document.getElementById('o-n').textContent = y > 10
+    var m = +rm.value, y = +ry.value;
+    var total = fv(m, 0.06, y), versed = m * y * 12, gains = total - versed;
+    $('d-m').textContent = eur(m);
+    $('d-y').textContent = y + ' ans';
+    $('o-t').textContent = eur(total);
+    $('o-v').textContent = eur(versed);
+    $('o-g').textContent = eur(gains);
+    $('o-p').textContent = Math.round(gains / total * 100) + ' %';
+    var late = y > 10 ? fv(m, 0.06, y - 10) : 0;
+    $('o-n').textContent = y > 10
       ? 'En commençant dix ans plus tard, vous obtiendriez ' + eur(late) + ' — soit ' + eur(total - late) + ' de moins.'
       : 'Hypothèse : 6 % de rendement annuel moyen. Allongez la durée pour voir le coût du report.';
   }
@@ -474,12 +689,15 @@ footer .legal{ margin-top:16px; padding-top:16px; border-top:1px solid #24323A; 
   ry.addEventListener('input', run);
   run();
 
-  document.getElementById('buy').addEventListener('click', function (e) {
+  $('hvend').textContent = eur(fv(300, 0.06, 40));
+
+  $('buy').addEventListener('click', function (e) {
     e.preventDefault();
-    this.textContent = 'Branchez ici votre lien de paiement';
-    setTimeout(function () {
-      document.getElementById('buy').textContent = 'Obtenir le guide — 17 €';
-    }, 2200);
+    var b = this;
+    b.textContent = 'Branchez ici votre lien de paiement';
+    setTimeout(function () { b.textContent = 'Obtenir le guide — 17 €'; }, 2200);
   });
 })();
 </script>
+</body>
+</html>
