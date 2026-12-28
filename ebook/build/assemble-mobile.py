@@ -45,31 +45,31 @@ cover = f"""<!DOCTYPE html>
   @page {{ size:4.5in 8in; margin:0; }}
   html,body {{ margin:0; padding:0; -webkit-print-color-adjust:exact; print-color-adjust:exact; }}
   .cover {{
-    width:4.5in; height:8in; background:#F7F8F6; color:#16202A;
+    width:4.5in; height:8in; background:#FBF8F1; color:#1E1A14;
     display:flex; flex-direction:column; justify-content:space-between;
     padding:0.7in 0.55in; position:relative; overflow:hidden;
     font-family:"Inter Display","Inter","Liberation Sans",sans-serif;
   }}
   .band {{
-    position:absolute; left:0; right:0; top:0; height:0.34in; background:#0E6B5C;
+    position:absolute; left:0; right:0; top:0; height:0.34in; background:#A4761F;
   }}
   .top, .mid, .bot {{ position:relative; z-index:2; }}
-  .mark {{ font-size:9pt; letter-spacing:0.32em; text-transform:uppercase; color:#0E6B5C; }}
-  .rule {{ width:48px; height:3px; background:#0E6B5C; margin:0.28in 0 0.3in; }}
+  .mark {{ font-size:9pt; letter-spacing:0.32em; text-transform:uppercase; color:#A4761F; }}
+  .rule {{ width:48px; height:3px; background:#A4761F; margin:0.28in 0 0.3in; }}
   h1 {{
     font-size:36pt; line-height:0.96; font-weight:800; letter-spacing:-0.038em;
-    margin:0 0 0.26in; color:#16202A;
+    margin:0 0 0.26in; color:#1E1A14;
   }}
-  h1 span {{ display:block; color:#0E6B5C; }}
-  .sub {{ font-size:10.5pt; line-height:1.5; color:#3A4A57; max-width:3in; font-weight:400; }}
-  .bot {{ font-size:8.6pt; line-height:1.75; color:#6B7A86; letter-spacing:0.02em; }}
+  h1 span {{ display:block; color:#A4761F; }}
+  .sub {{ font-size:10.5pt; line-height:1.5; color:#4A4236; max-width:3in; font-weight:400; }}
+  .bot {{ font-size:8.6pt; line-height:1.75; color:#7D7466; letter-spacing:0.02em; }}
   .bot .chips {{ display:flex; gap:0.14in; margin-bottom:0.26in; flex-wrap:wrap; }}
   .chip {{
-    border:1px solid #9FC4BB; border-radius:999px;
-    padding:0.055in 0.15in; font-size:8pt; color:#0E6B5C; letter-spacing:0.07em;
+    border:1px solid #D8BD8A; border-radius:999px;
+    padding:0.055in 0.15in; font-size:8pt; color:#A4761F; letter-spacing:0.07em;
     text-transform:uppercase;
   }}
-  .bot .line {{ height:1px; background:#D9E0E3; margin-bottom:0.2in; }}
+  .bot .line {{ height:1px; background:#E5DFD2; margin-bottom:0.2in; }}
 </style></head>
 <body><div class="cover">
   <div class="band"></div>

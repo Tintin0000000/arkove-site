@@ -1,15 +1,15 @@
 /* ===== Argent Maîtrisé — feuille de style livre ===== */
 :root{
-  --ink:#16202A;
-  --ink-soft:#3A4A57;
-  --ink-mute:#6B7A86;
-  --gold:#0E6B5C;
-  --gold-soft:#7FB9AC;
+  --ink:#1E1A14;
+  --ink-soft:#4A4236;
+  --ink-mute:#7D7466;
+  --gold:#A4761F;
+  --gold-soft:#D8BD8A;
   --paper:#FFFFFF;
-  --tint:#F1F5F4;
-  --tint-warm:#E9F4F0;
+  --tint:#F5F2EA;
+  --tint-warm:#F9F1DF;
   --tint-alert:#FBEFEC;
-  --rule:#D9E0E3;
+  --rule:#E5DFD2;
 }
 @page{ size:4.5in 8in; margin:0.42in 0.36in 0.52in 0.36in; }
 
@@ -169,7 +169,7 @@ div.exemple>p:first-child>strong:first-child{
 
 /* Formules */
 div.formule{
-  background:var(--ink); color:#EDF4F2; border-radius:4px;
+  background:var(--ink); color:#F5F0E4; border-radius:4px;
   font-family:"JetBrains Mono","Liberation Mono",monospace;
   font-size:9.6pt; text-align:center; padding:0.8em 0.7em;
   margin:0.9em 0 1.1em;

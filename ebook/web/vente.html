@@ -4,289 +4,305 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Argent Maîtrisé</title>
-<meta name="claude:search" content="Page de vente d'un guide de finances personnelles en français intitulé Argent Maîtrisé, vendu 17 euros. Elle présente le sommaire des 32 chapitres, un simulateur d'intérêts composés utilisable directement dans la page, l'offre, une FAQ et les mentions légales. Mise en page sobre sur fond ivoire avec un accent vert sapin, animations d'apparition au défilement et compteurs chiffrés. Autres noms : landing page, page produit, page de lancement d'ebook.">
+<meta name="claude:search" content="Page de vente d'un guide de finances personnelles en français intitulé Argent Maîtrisé, vendu 17 euros pendant son lancement. Bandeau d'ouverture sombre avec une courbe d'intérêts composés animée, photos du PDF, du classeur Excel et de la version web, sommaire des 32 chapitres, simulateur utilisable dans la page, garantie de remboursement et FAQ. Autres noms : landing page, page produit, page de lancement d'ebook.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700;12..96,800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap">
 <style>
-/* Page de vente — bandes alternées, colonne de lecture étroite, un seul accent vert.
-   Les apparitions sont masquées par la classe .anim, posée par script : sans JS, tout reste visible. */
+/* Argent Maîtrisé — bandes sombres et claires alternées, colonne de lecture étroite,
+   visuels produit en pleine largeur. Un seul accent : l'or.
+   Les apparitions sont masquées par .anim, posée par script : sans JS, rien n'est caché. */
 :root{
-  --paper:#FBFCFB; --surface:#FFFFFF; --surface-2:#F1F5F4; --deep:#16202A;
-  --ink:#16202A; --ink-2:#3A4A57; --ink-3:#6B7A86;
-  --gold:#0E6B5C; --gold-2:#7FB9AC; --gold-tint:#E9F4F0;
-  --line:#DDE4E6; --warn:#C0392B;
-  --shadow:0 1px 2px rgba(22,32,42,.05), 0 10px 30px -14px rgba(22,32,42,.18);
-  --lift:0 2px 4px rgba(22,32,42,.06), 0 20px 44px -22px rgba(22,32,42,.34);
+  --paper:#FCFBF7; --surface:#FFFFFF; --surface-2:#F5F2EA; --deep:#17140E; --deep-2:#211C13;
+  --ink:#1E1A14; --ink-2:#4A4236; --ink-3:#7D7466;
+  --gold:#A4761F; --gold-2:#D8BD8A; --gold-tint:#F9F1DF; --mint:#E3BC73;
+  --line:#E5DFD2; --onDark:#F3EEE3; --onDark-2:#A89C86;
+  --shadow:0 1px 2px rgba(23,20,14,.05), 0 10px 30px -14px rgba(23,20,14,.2);
+  --lift:0 2px 6px rgba(23,20,14,.07), 0 28px 54px -26px rgba(23,20,14,.42);
   --font-d:"Bricolage Grotesque","Inter",system-ui,sans-serif;
   --font-b:"Source Serif 4",Charter,Georgia,serif;
   --ease:cubic-bezier(.16,.84,.44,1);
 }
 @media (prefers-color-scheme:dark){ :root:not([data-theme="light"]){
-  --paper:#0E161C; --surface:#16212A; --surface-2:#1C2932; --deep:#0A1116;
-  --ink:#EDF4F2; --ink-2:#A8BAB7; --ink-3:#7A8C8A;
-  --gold:#3FA38F; --gold-2:#2A6659; --gold-tint:#12282A;
-  --line:#243039; --warn:#E27A66;
-  --shadow:0 1px 2px rgba(0,0,0,.4), 0 10px 30px -14px rgba(0,0,0,.7);
-  --lift:0 2px 4px rgba(0,0,0,.5), 0 20px 44px -22px rgba(0,0,0,.9);
+  --paper:#14110C; --surface:#1E1A13; --surface-2:#191510; --deep:#0F0D09; --deep-2:#1C1811;
+  --ink:#F2EDE2; --ink-2:#BCB3A3; --ink-3:#8C8375;
+  --gold:#DFB15E; --gold-2:#6E5A2F; --gold-tint:#241E12; --mint:#E3BC73;
+  --line:#302A20; --onDark:#F3EEE3; --onDark-2:#A89C86;
+  --shadow:0 1px 2px rgba(0,0,0,.5), 0 10px 30px -14px rgba(0,0,0,.8);
+  --lift:0 2px 6px rgba(0,0,0,.6), 0 28px 54px -26px rgba(0,0,0,.95);
   color-scheme:dark;
 }}
 :root[data-theme="dark"]{
-  --paper:#0E161C; --surface:#16212A; --surface-2:#1C2932; --deep:#0A1116;
-  --ink:#EDF4F2; --ink-2:#A8BAB7; --ink-3:#7A8C8A;
-  --gold:#3FA38F; --gold-2:#2A6659; --gold-tint:#12282A;
-  --line:#243039; --warn:#E27A66;
-  --shadow:0 1px 2px rgba(0,0,0,.4), 0 10px 30px -14px rgba(0,0,0,.7);
-  --lift:0 2px 4px rgba(0,0,0,.5), 0 20px 44px -22px rgba(0,0,0,.9);
+  --paper:#14110C; --surface:#1E1A13; --surface-2:#191510; --deep:#0F0D09; --deep-2:#1C1811;
+  --ink:#F2EDE2; --ink-2:#BCB3A3; --ink-3:#8C8375;
+  --gold:#DFB15E; --gold-2:#6E5A2F; --gold-tint:#241E12; --mint:#E3BC73;
+  --line:#302A20; --onDark:#F3EEE3; --onDark-2:#A89C86;
+  --shadow:0 1px 2px rgba(0,0,0,.5), 0 10px 30px -14px rgba(0,0,0,.8);
+  --lift:0 2px 6px rgba(0,0,0,.6), 0 28px 54px -26px rgba(0,0,0,.95);
   color-scheme:dark;
 }
 *{ box-sizing:border-box; }
 body{
   margin:0; background:var(--paper); color:var(--ink);
-  font-family:var(--font-b); font-size:17px; line-height:1.65;
+  font-family:var(--font-b); font-size:17.5px; line-height:1.62;
   -webkit-font-smoothing:antialiased;
 }
-.wrap{
-  max-width:46rem; margin:0 auto;
-  padding-left:max(16px, env(safe-area-inset-left,0px));
-  padding-right:max(16px, env(safe-area-inset-right,0px));
-}
-section{ padding-block:72px; }
+.wrap{ max-width:44rem; margin:0 auto;
+  padding-left:max(18px, env(safe-area-inset-left,0px));
+  padding-right:max(18px, env(safe-area-inset-right,0px)); }
+.wide{ max-width:68rem; margin:0 auto;
+  padding-left:max(18px, env(safe-area-inset-left,0px));
+  padding-right:max(18px, env(safe-area-inset-right,0px)); }
+section{ padding-block:84px; }
 section.tint{ background:var(--surface-2); }
-h2{
-  font-family:var(--font-d); font-size:clamp(26px,4.6vw,34px); line-height:1.12;
-  font-weight:800; letter-spacing:-.028em; margin:0 0 10px; text-wrap:balance;
-}
-h3{ font-family:var(--font-d); font-size:18px; font-weight:700; margin:0 0 8px; letter-spacing:-.012em; }
+section.dark{ background:var(--deep); color:var(--onDark); }
+section.dark h2{ color:#FFFFFF; }
+section.dark .lede{ color:var(--onDark-2); }
+
+h1,h2,h3,.num{ font-family:var(--font-d); text-wrap:balance; }
+h2{ font-size:clamp(29px,5.2vw,42px); line-height:1.08; font-weight:800; letter-spacing:-.032em; margin:0 0 14px; }
+h3{ font-size:19px; font-weight:700; margin:0 0 8px; letter-spacing:-.014em; }
 p{ margin:0 0 1em; }
-.lede{ font-size:18.5px; color:var(--ink-2); margin-bottom:30px; max-width:36rem; }
+.lede{ font-size:19px; color:var(--ink-2); margin-bottom:32px; max-width:34rem; }
 .eyebrow{
-  font-family:var(--font-d); font-size:11px; font-weight:700; letter-spacing:.17em;
-  text-transform:uppercase; color:var(--gold); margin:0 0 12px;
+  font-family:var(--font-d); font-size:11px; font-weight:700; letter-spacing:.18em;
+  text-transform:uppercase; color:var(--gold); margin:0 0 14px;
 }
+section.dark .eyebrow{ color:var(--mint); }
 .eyebrow::before{
-  content:""; display:inline-block; width:26px; height:2px; border-radius:2px;
-  background:var(--gold); margin-right:10px; vertical-align:middle;
-  transform:scaleX(1); transform-origin:left;
-  transition:transform .6s var(--ease) .18s;
+  content:""; display:inline-block; width:28px; height:2px; border-radius:2px;
+  background:currentColor; margin-right:11px; vertical-align:middle;
+  transform:scaleX(1); transform-origin:left; transition:transform .6s var(--ease) .18s;
 }
 a{ color:var(--gold); }
 
-/* ---- Apparition au défilement ---- */
-.rv{ transition:opacity .66s var(--ease), transform .66s var(--ease); }
-html.anim .rv{ opacity:0; transform:translateY(22px); }
+/* ---- Apparitions ---- */
+.rv{ transition:opacity .68s var(--ease), transform .68s var(--ease); }
+html.anim .rv{ opacity:0; transform:translateY(24px); }
 html.anim .rv.in{ opacity:1; transform:none; }
 html.anim .eyebrow:not(.in)::before{ transform:scaleX(0); }
-.d1{ transition-delay:.06s } .d2{ transition-delay:.12s } .d3{ transition-delay:.18s }
-.d4{ transition-delay:.24s } .d5{ transition-delay:.30s } .d6{ transition-delay:.36s }
+.d1{transition-delay:.06s}.d2{transition-delay:.12s}.d3{transition-delay:.18s}
+.d4{transition-delay:.24s}.d5{transition-delay:.30s}.d6{transition-delay:.36s}
 
-/* ---- Jauge de lecture ---- */
-#prog{
-  position:fixed; top:env(safe-area-inset-top,0px); left:0; right:0; height:3px;
-  z-index:40; pointer-events:none;
-}
+/* ---- Jauge et barre ---- */
+#prog{ position:fixed; top:env(safe-area-inset-top,0px); left:0; right:0; height:3px; z-index:40; pointer-events:none; }
 #prog > i{ display:block; height:100%; width:0; background:var(--gold); transition:width .1s linear; }
-
-/* ---- Barre ---- */
 #bar{
   position:sticky; top:env(safe-area-inset-top,0px); z-index:30;
-  background:color-mix(in srgb, var(--paper) 88%, transparent);
-  backdrop-filter:saturate(1.6) blur(12px); border-bottom:1px solid var(--line);
+  background:color-mix(in srgb, var(--paper) 86%, transparent);
+  backdrop-filter:saturate(1.7) blur(14px); border-bottom:1px solid var(--line);
   transition:box-shadow .32s var(--ease);
 }
-#bar.stuck{ box-shadow:0 10px 26px -20px rgba(22,32,42,.6); }
+#bar.stuck{ box-shadow:0 12px 30px -24px rgba(23,20,14,.8); }
 body::before{ content:""; position:fixed; inset:0 0 auto; z-index:31;
   height:env(safe-area-inset-top,0px); background:var(--paper); }
-#bar .wrap{ display:flex; align-items:center; gap:14px; padding-block:12px; }
-.logo{ font-family:var(--font-d); font-weight:800; font-size:17px; letter-spacing:-.02em; flex:1 1 auto; }
+#bar .wide{ display:flex; align-items:center; gap:14px; padding-block:13px; }
+.logo{ font-family:var(--font-d); font-weight:800; font-size:17.5px; letter-spacing:-.025em; flex:1 1 auto; }
 .logo em{ font-style:normal; color:var(--gold); }
-.btn{
-  display:inline-block; font-family:var(--font-d); font-weight:700; font-size:15px;
-  background:var(--gold); color:#FFFFFF; border:0; border-radius:9px;
-  padding:12px 20px; text-decoration:none; cursor:pointer; white-space:nowrap;
-  transition:transform .2s var(--ease), box-shadow .2s var(--ease), filter .2s;
-}
-.btn:hover{ filter:brightness(1.07); transform:translateY(-2px);
-  box-shadow:0 12px 26px -14px rgba(14,107,92,.9); }
-.btn:active{ transform:translateY(0); }
-.btn:focus-visible, a:focus-visible, summary:focus-visible{
-  outline:2px solid var(--gold); outline-offset:3px; border-radius:6px; }
-.btn.sm{ padding:9px 15px; font-size:14px; }
-.btn.ghost{ background:transparent; color:var(--gold); border:1.5px solid var(--gold); }
-.btn.ghost:hover{ background:var(--gold-tint); box-shadow:none; }
-
-/* ---- Hero ---- */
-.hero{ padding-block:60px 54px; }
-.hero h1{
-  font-family:var(--font-d); font-size:clamp(36px,7.2vw,56px); line-height:1.0;
-  font-weight:800; letter-spacing:-.038em; margin:0 0 20px; text-wrap:balance;
-}
-.hero h1 em{ font-style:normal; color:var(--gold); }
-.hero .sub{ font-size:19.5px; line-height:1.55; color:var(--ink-2); max-width:34rem; margin:0 0 28px; }
-.cta-row{ display:flex; flex-wrap:wrap; gap:12px; align-items:center; margin-bottom:16px; }
 .price-inline{ font-family:var(--font-d); font-size:14.5px; color:var(--ink-3); }
 .price-inline b{ color:var(--ink); font-size:17px; }
-.price-inline s{ color:var(--ink-3); }
-.trust{ font-family:var(--font-d); font-size:13px; color:var(--ink-3); margin:0; }
 
-/* ---- Courbe du hero ---- */
-.heroviz{
-  margin-top:30px; border:1px solid var(--line); border-radius:14px;
-  background:var(--surface); box-shadow:var(--shadow); padding:16px 18px 10px;
+.btn{
+  display:inline-block; font-family:var(--font-d); font-weight:700; font-size:15.5px;
+  background:var(--gold); color:#FFFFFF; border:0; border-radius:10px;
+  padding:13px 22px; text-decoration:none; cursor:pointer; white-space:nowrap;
+  transition:transform .2s var(--ease), box-shadow .2s var(--ease), filter .2s;
 }
-.heroviz canvas{ display:block; width:100%; height:132px; }
-.hvlab{
-  display:flex; justify-content:space-between; align-items:baseline; gap:12px;
-  font-family:var(--font-d); font-size:12.5px; color:var(--ink-3); margin-top:6px;
-}
-.hvlab b{ font-size:16px; color:var(--gold); font-variant-numeric:tabular-nums; }
+.btn:hover{ filter:brightness(1.08); transform:translateY(-2px); box-shadow:0 14px 30px -14px rgba(164,118,31,.9); }
+.btn:active{ transform:translateY(0); }
+.btn:focus-visible, a:focus-visible, summary:focus-visible{ outline:2px solid var(--gold); outline-offset:3px; border-radius:6px; }
+.btn.sm{ padding:9px 16px; font-size:14px; }
+.btn.big{ font-size:17.5px; padding:17px 34px; }
+.btn.ghost{ background:transparent; color:var(--gold); border:1.5px solid var(--gold); }
+.btn.ghost:hover{ background:var(--gold-tint); box-shadow:none; }
+.btn.mint{ background:var(--mint); color:#1E1A14; }
+.btn.mint:hover{ box-shadow:0 14px 32px -14px rgba(227,188,115,.85); }
+section.dark .btn.ghost{ color:var(--mint); border-color:rgba(227,188,115,.55); }
+section.dark .btn.ghost:hover{ background:rgba(227,188,115,.1); }
 
-/* ---- Grilles ---- */
-.cards{ display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:16px; margin-top:26px; }
+/* ---- Hero sombre ---- */
+.hero{ background:var(--deep); color:var(--onDark); padding-block:76px 0; position:relative; overflow:hidden; }
+.hero::before{
+  content:""; position:absolute; width:900px; height:900px; border-radius:50%;
+  background:radial-gradient(circle, rgba(227,188,115,.15) 0%, rgba(227,188,115,0) 68%);
+  top:-480px; right:-280px; pointer-events:none;
+}
+.hero > *{ position:relative; }
+.hero .eyebrow{ color:var(--mint); }
+.hero h1{
+  font-size:clamp(40px,7.6vw,68px); line-height:.99; font-weight:800;
+  letter-spacing:-.042em; margin:0 0 22px; color:#FFFFFF; max-width:16ch;
+}
+.hero h1 em{ font-style:normal; color:var(--mint); }
+.hero .sub{ font-size:20px; line-height:1.52; color:var(--onDark-2); max-width:33rem; margin:0 0 30px; }
+.cta-row{ display:flex; flex-wrap:wrap; gap:13px; align-items:center; margin-bottom:18px; }
+.trust{ font-family:var(--font-d); font-size:13px; color:var(--onDark-2); margin:0 0 42px; }
+.stats{ display:grid; grid-template-columns:repeat(auto-fit,minmax(104px,1fr)); gap:20px;
+  border-top:1px solid rgba(243,238,227,.12); padding-top:28px; }
+.stat .v{ font-family:var(--font-d); font-size:36px; font-weight:800; letter-spacing:-.035em;
+  color:var(--mint); line-height:1; font-variant-numeric:tabular-nums; }
+.stat .k{ font-family:var(--font-d); font-size:12.5px; color:var(--onDark-2); margin-top:7px; }
+
+.herogrid{ display:grid; grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr); gap:52px; align-items:center; }
+.herobook{ justify-self:center; }
+.herobook img{ display:block; width:100%; max-width:318px; height:auto; border-radius:10px;
+  box-shadow:0 34px 76px -32px rgba(0,0,0,.95), 0 2px 0 rgba(243,238,227,.08);
+  transform:rotate(1.6deg); transition:transform .4s var(--ease); }
+.herobook img:hover{ transform:rotate(0deg) translateY(-6px); }
+@media (max-width:880px){ .herogrid{ grid-template-columns:1fr; gap:0; } .herobook{ display:none; } }
+.heroviz{ margin-top:46px; padding-bottom:0; }
+.heroviz canvas{ display:block; width:100%; height:170px; }
+.hvlab{ display:flex; justify-content:space-between; align-items:baseline; gap:12px;
+  font-family:var(--font-d); font-size:12.5px; color:var(--onDark-2); padding-bottom:30px; }
+.hvlab b{ font-size:17px; color:var(--mint); font-variant-numeric:tabular-nums; }
+
+/* ---- Compte à rebours ---- */
+.cd{
+  display:inline-flex; align-items:center; gap:12px; flex-wrap:wrap;
+  font-family:var(--font-d); font-size:13.5px; font-weight:600;
+  background:rgba(227,188,115,.13); border:1px solid rgba(227,188,115,.3);
+  color:var(--mint); border-radius:999px; padding:8px 16px; margin-bottom:22px;
+}
+.cd b{ font-variant-numeric:tabular-nums; font-size:15px; color:#FFFFFF; }
+.cd[hidden]{ display:none; }
+
+/* ---- Visuels produit ---- */
+.shots{ display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:26px; margin-top:38px; align-items:end; }
+.shot{ text-align:center; }
+.shot .frame{
+  border-radius:12px; overflow:hidden; background:var(--surface);
+  box-shadow:var(--lift); border:1px solid var(--line); display:block;
+  transition:transform .3s var(--ease), box-shadow .3s var(--ease);
+}
+.shot:hover .frame{ transform:translateY(-6px) rotate(-.4deg); }
+.shot img{ display:block; width:100%; height:auto; }
+.shot .cap{ font-family:var(--font-d); font-size:13px; color:var(--ink-3); margin-top:14px; }
+.shot .cap b{ display:block; font-size:15px; color:var(--ink); margin-bottom:2px; }
+.shot.phone .frame{ border-radius:22px; max-width:232px; margin:0 auto; border:6px solid var(--ink); }
+
+/* ---- Cartes ---- */
+.cards{ display:grid; grid-template-columns:repeat(auto-fit,minmax(248px,1fr)); gap:18px; margin-top:30px; }
 .card{
-  background:var(--surface); border:1px solid var(--line); border-radius:13px;
-  padding:20px; box-shadow:var(--shadow);
+  background:var(--surface); border:1px solid var(--line); border-radius:14px; padding:22px;
+  box-shadow:var(--shadow);
   transition:transform .26s var(--ease), box-shadow .26s var(--ease), border-color .26s;
 }
 .card:hover{ transform:translateY(-4px); border-color:var(--gold-2); box-shadow:var(--lift); }
-.card .n{
-  font-family:var(--font-d); font-size:11px; font-weight:700; letter-spacing:.12em;
-  text-transform:uppercase; color:var(--gold); margin-bottom:8px;
-}
+.card .n{ font-family:var(--font-d); font-size:11px; font-weight:700; letter-spacing:.13em;
+  text-transform:uppercase; color:var(--gold); margin-bottom:9px; }
 .card p{ font-size:15.5px; line-height:1.55; color:var(--ink-2); margin:0; }
-.stats{ display:grid; grid-template-columns:repeat(auto-fit,minmax(118px,1fr)); gap:18px; margin:30px 0 0; }
-.stat .v{
-  font-family:var(--font-d); font-size:34px; font-weight:800; letter-spacing:-.03em;
-  color:var(--gold); line-height:1; font-variant-numeric:tabular-nums;
-}
-.stat .k{ font-family:var(--font-d); font-size:13px; color:var(--ink-3); margin-top:6px; }
 
-/* ---- Listes oui / non ---- */
-.two{ display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:18px; margin-top:24px; }
+/* ---- Listes ---- */
+.two{ display:grid; grid-template-columns:repeat(auto-fit,minmax(268px,1fr)); gap:22px; margin-top:26px; }
 .lst{ list-style:none; padding:0; margin:0; }
-.lst li{ position:relative; padding-left:28px; margin-bottom:10px; font-size:16px; color:var(--ink-2); }
-.lst li::before{
-  content:""; position:absolute; left:0; top:.52em; width:14px; height:3px;
-  border-radius:2px; background:var(--gold);
-}
-.lst.no li::before{ background:var(--ink-3); opacity:.5; }
+.lst li{ position:relative; padding-left:28px; margin-bottom:11px; font-size:16.5px; color:var(--ink-2); }
+.lst li::before{ content:""; position:absolute; left:0; top:.54em; width:14px; height:3px; border-radius:2px; background:var(--gold); }
+.lst.no li::before{ background:var(--ink-3); opacity:.45; }
 
 /* ---- Sommaire ---- */
-.toc{ margin-top:22px; }
-.toc details{
-  border:1px solid var(--line); border-radius:11px; background:var(--surface);
-  margin-bottom:10px; overflow:hidden; transition:border-color .25s, box-shadow .25s;
-}
+.toc{ margin-top:26px; }
+.toc details{ border:1px solid var(--line); border-radius:12px; background:var(--surface);
+  margin-bottom:10px; overflow:hidden; transition:border-color .25s, box-shadow .25s; }
 .toc details[open]{ border-color:var(--gold-2); box-shadow:var(--shadow); }
-.toc summary{
-  cursor:pointer; list-style:none; padding:14px 18px;
+.toc summary{ cursor:pointer; list-style:none; padding:15px 19px;
   font-family:var(--font-d); font-weight:700; font-size:15.5px; color:var(--ink);
-  display:flex; gap:12px; align-items:center;
-}
+  display:flex; gap:12px; align-items:center; }
 .toc summary::-webkit-details-marker{ display:none; }
 .toc summary span{ font-family:var(--font-d); font-weight:500; font-size:13px; color:var(--ink-3); margin-left:auto; }
-.toc summary::after{
-  content:""; flex:0 0 auto; width:8px; height:8px; margin-left:4px;
+.toc summary::after{ content:""; flex:0 0 auto; width:8px; height:8px; margin-left:4px;
   border-right:2px solid var(--ink-3); border-bottom:2px solid var(--ink-3);
-  transform:rotate(45deg) translate(-2px,-2px); transition:transform .28s var(--ease);
-}
+  transform:rotate(45deg) translate(-2px,-2px); transition:transform .28s var(--ease); }
 .toc details[open] summary::after{ transform:rotate(-135deg) translate(-2px,-2px); }
-.toc ol{ margin:0; padding:0 18px 16px 40px; color:var(--ink-2); font-size:15.5px; }
+.toc ol{ margin:0; padding:0 19px 17px 42px; color:var(--ink-2); font-size:15.5px; }
 .toc li{ margin-bottom:5px; }
 .toc li::marker{ color:var(--gold); font-family:var(--font-d); font-size:13px; }
 .toc details[open] > ol, .toc details[open] > p, .faq details[open] > .a{ animation:slideDown .34s var(--ease); }
-@keyframes slideDown{ from{ opacity:0; transform:translateY(-8px); } to{ opacity:1; transform:none; } }
+@keyframes slideDown{ from{opacity:0;transform:translateY(-8px)} to{opacity:1;transform:none} }
 
 /* ---- Démo ---- */
-.demo{
-  background:var(--surface); border:1px solid var(--gold-2); border-radius:14px;
-  padding:22px; box-shadow:var(--shadow); margin-top:26px;
-}
-.demo .ctl{ margin-bottom:16px; }
-.demo .lab{
-  display:flex; justify-content:space-between; align-items:baseline; gap:12px;
-  font-family:var(--font-d); font-size:13.5px; font-weight:550; color:var(--ink-2); margin-bottom:7px;
-}
+.demo{ background:var(--surface); border:1px solid var(--gold-2); border-radius:15px;
+  padding:24px; box-shadow:var(--lift); margin-top:30px; }
+.demo .ctl{ margin-bottom:17px; }
+.demo .lab{ display:flex; justify-content:space-between; align-items:baseline; gap:12px;
+  font-family:var(--font-d); font-size:13.5px; font-weight:550; color:var(--ink-2); margin-bottom:8px; }
 .demo .lab b{ font-size:15px; color:var(--ink); font-variant-numeric:tabular-nums; }
 .demo input[type=range]{ width:100%; margin:0; accent-color:var(--gold); height:22px; cursor:pointer; }
-.demo .out{
-  display:grid; grid-template-columns:repeat(auto-fit,minmax(110px,1fr)); gap:14px;
-  padding-top:16px; margin-top:4px; border-top:1px solid var(--line);
-}
-.demo .out .k{
-  font-family:var(--font-d); font-size:10.5px; font-weight:650; letter-spacing:.09em;
-  text-transform:uppercase; color:var(--ink-3); margin-bottom:3px;
-}
-.demo .out .v{
-  font-family:var(--font-d); font-size:23px; font-weight:800; letter-spacing:-.025em;
-  color:var(--ink); font-variant-numeric:tabular-nums; line-height:1.1;
-}
+.demo .out{ display:grid; grid-template-columns:repeat(auto-fit,minmax(112px,1fr)); gap:15px;
+  padding-top:17px; margin-top:4px; border-top:1px solid var(--line); }
+.demo .out .k{ font-family:var(--font-d); font-size:10.5px; font-weight:650; letter-spacing:.1em;
+  text-transform:uppercase; color:var(--ink-3); margin-bottom:4px; }
+.demo .out .v{ font-family:var(--font-d); font-size:24px; font-weight:800; letter-spacing:-.028em;
+  color:var(--ink); font-variant-numeric:tabular-nums; line-height:1.1; }
 .demo .out .v.g{ color:var(--gold); }
-.demo .note{ font-family:var(--font-d); font-size:13.5px; color:var(--ink-3); margin:14px 0 0; }
+.demo .note{ font-family:var(--font-d); font-size:13.5px; color:var(--ink-3); margin:15px 0 0; }
 
 /* ---- Offre ---- */
-.offer{
-  background:var(--deep); color:#EDF4F2; border-radius:16px; padding:34px 28px;
-  margin-top:26px; position:relative; overflow:hidden;
-}
-.offer::before{
-  content:""; position:absolute; width:420px; height:420px; border-radius:50%;
-  background:radial-gradient(circle, rgba(95,201,178,.17) 0%, rgba(95,201,178,0) 70%);
-  top:-200px; right:-140px; pointer-events:none;
-}
+.offer{ background:var(--deep-2); color:var(--onDark); border-radius:18px; padding:38px 32px;
+  position:relative; overflow:hidden; box-shadow:var(--lift); }
+.offer::before{ content:""; position:absolute; width:460px; height:460px; border-radius:50%;
+  background:radial-gradient(circle, rgba(227,188,115,.18) 0%, rgba(227,188,115,0) 70%);
+  top:-230px; right:-150px; pointer-events:none; }
 .offer > *{ position:relative; }
-.offer h3{ color:#FFFFFF; font-size:22px; margin-bottom:16px; }
-.offer .price{ display:flex; align-items:baseline; gap:12px; flex-wrap:wrap; margin-bottom:6px; }
-.offer .price .now{ font-family:var(--font-d); font-size:46px; font-weight:800; letter-spacing:-.04em; color:#FFFFFF; }
-.offer .price .was{ font-family:var(--font-d); font-size:20px; color:#8FA8A2; text-decoration:line-through; }
-.offer .price .tag{
-  font-family:var(--font-d); font-size:12px; font-weight:700; letter-spacing:.08em;
-  text-transform:uppercase; color:var(--deep); background:#5FC9B2; border-radius:999px; padding:5px 11px;
-}
-.offer .inc{ list-style:none; padding:0; margin:20px 0 24px; }
-.offer .inc li{ position:relative; padding-left:26px; margin-bottom:9px; font-size:16px; color:#D3E3DF; }
-.offer .inc li::before{
-  content:""; position:absolute; left:0; top:.5em; width:13px; height:3px;
-  border-radius:2px; background:#5FC9B2;
-}
-.offer .btn{ background:#5FC9B2; color:var(--deep); font-size:16.5px; padding:14px 26px; }
-.offer .btn:hover{ box-shadow:0 12px 30px -14px rgba(95,201,178,.8); }
-.offer .fine{ font-family:var(--font-d); font-size:12.5px; color:#8FA8A2; margin:14px 0 0; }
+.offer .price{ display:flex; align-items:baseline; gap:13px; flex-wrap:wrap; margin-bottom:6px; }
+.offer .price .now{ font-family:var(--font-d); font-size:54px; font-weight:800; letter-spacing:-.045em; color:#FFFFFF; }
+.offer .price .was{ font-family:var(--font-d); font-size:20px; color:var(--onDark-2); text-decoration:line-through; }
+.offer .price .tag{ font-family:var(--font-d); font-size:12px; font-weight:700; letter-spacing:.08em;
+  text-transform:uppercase; color:#1E1A14; background:var(--mint); border-radius:999px; padding:6px 12px; }
+.offer .inc{ list-style:none; padding:0; margin:22px 0 26px; }
+.offer .inc li{ position:relative; padding-left:28px; margin-bottom:11px; font-size:16.5px; color:#E2D7C2; }
+.offer .inc li::before{ content:""; position:absolute; left:0; top:.52em; width:14px; height:3px; border-radius:2px; background:var(--mint); }
+.offer .fine{ font-family:var(--font-d); font-size:12.5px; color:var(--onDark-2); margin:16px 0 0; }
+.guarantee{ display:flex; gap:16px; align-items:flex-start; margin-top:26px; padding-top:24px;
+  border-top:1px solid rgba(243,238,227,.14); }
+.guarantee .ic{ flex:0 0 auto; width:44px; height:44px; border-radius:50%; background:rgba(227,188,115,.16);
+  display:grid; place-items:center; color:var(--mint); font-family:var(--font-d); font-weight:800; font-size:15px; }
+.guarantee div strong{ color:#FFFFFF; font-family:var(--font-d); font-size:16px; display:block; margin-bottom:3px; }
+.guarantee p{ margin:0; font-size:14.5px; color:var(--onDark-2); font-family:var(--font-d); line-height:1.5; }
+
+/* ---- Avis ---- */
+.rail{ display:flex; gap:18px; overflow-x:auto; scroll-snap-type:x mandatory;
+  padding:4px 4px 18px; margin-top:28px; -webkit-overflow-scrolling:touch; }
+.rail > *{ scroll-snap-align:start; flex:0 0 clamp(250px, 76vw, 340px); min-width:0; }
+.quote{ background:var(--surface); border:1px solid var(--line); border-radius:14px; padding:22px;
+  box-shadow:var(--shadow); display:flex; flex-direction:column; gap:14px; }
+.quote p{ margin:0; font-size:16.5px; color:var(--ink-2); }
+.quote .who{ font-family:var(--font-d); font-size:13.5px; color:var(--ink-3); }
+.railnav{ display:flex; gap:10px; margin-top:4px; }
+.railnav button{ width:38px; height:38px; border-radius:10px; border:1px solid var(--line);
+  background:var(--surface); color:var(--ink); cursor:pointer; font-size:16px; line-height:1;
+  transition:border-color .2s, transform .2s var(--ease); }
+.railnav button:hover{ border-color:var(--gold); transform:translateY(-2px); }
 
 /* ---- FAQ ---- */
 .faq details{ border-bottom:1px solid var(--line); padding:4px 0; }
-.faq summary{
-  cursor:pointer; list-style:none; padding:15px 0;
-  font-family:var(--font-d); font-weight:650; font-size:16.5px; color:var(--ink);
-  display:flex; justify-content:space-between; gap:14px;
-}
+.faq summary{ cursor:pointer; list-style:none; padding:16px 0;
+  font-family:var(--font-d); font-weight:650; font-size:17px; color:var(--ink);
+  display:flex; justify-content:space-between; gap:14px; }
 .faq summary::-webkit-details-marker{ display:none; }
 .faq summary::after{ content:"+"; color:var(--gold); font-weight:700; flex:0 0 auto; transition:transform .25s var(--ease); }
 .faq details[open] summary::after{ content:"–"; transform:rotate(180deg); }
-.faq .a{ padding:0 0 16px; color:var(--ink-2); font-size:16px; }
+.faq .a{ padding:0 0 18px; color:var(--ink-2); font-size:16.5px; }
 .faq .a p:last-child{ margin-bottom:0; }
 
-/* ---- Emplacements à compléter ---- */
-.todo{
-  background:#FFF4D6; color:#6B4E00; border:1px dashed #C9A227; border-radius:4px;
-  padding:1px 7px; font-family:var(--font-d); font-size:.86em; font-weight:650;
-  font-style:normal; white-space:normal;
-}
+/* ---- À compléter ---- */
+.todo{ background:#FFF4D6; color:#6B4E00; border:1px dashed #C9A227; border-radius:4px;
+  padding:1px 7px; font-family:var(--font-d); font-size:.86em; font-weight:650; font-style:normal; }
+section.dark .todo, .offer .todo{ background:#3A2F0A; color:#F0D98A; border-color:#8A7320; }
 @media (prefers-color-scheme:dark){ :root:not([data-theme="light"]) .todo{
   background:#3A2F0A; color:#F0D98A; border-color:#8A7320; }}
 :root[data-theme="dark"] .todo{ background:#3A2F0A; color:#F0D98A; border-color:#8A7320; }
 
-/* ---- Pied ---- */
-footer{ background:var(--deep); color:#8FA8A2; padding-block:40px; }
+footer{ background:var(--deep); color:var(--onDark-2); padding-block:46px; }
 footer .wrap{ font-family:var(--font-d); font-size:13px; line-height:1.7; }
-footer a{ color:#B9CFC9; }
-footer .legal{ margin-top:16px; padding-top:16px; border-top:1px solid #24323A; font-size:12px; color:#7A918C; }
+footer a{ color:#CFC2A8; }
+footer .legal{ margin-top:18px; padding-top:18px; border-top:1px solid rgba(243,238,227,.12); font-size:12px; color:#8C8273; }
 
-@media (max-width:560px){
-  body{ font-size:16.5px; }
-  section{ padding-block:54px; }
-  .offer{ padding:26px 20px; }
-  .heroviz canvas{ height:110px; }
+@media (max-width:620px){
+  body{ font-size:17px; }
+  section{ padding-block:60px; }
+  .hero{ padding-block:54px 0; }
+  .offer{ padding:28px 22px; }
+  .heroviz canvas{ height:130px; }
 }
 @media (prefers-reduced-motion:reduce){
   html.anim .rv{ opacity:1; transform:none; }
@@ -295,12 +311,8 @@ footer .legal{ margin-top:16px; padding-top:16px; border-top:1px solid #24323A; 
 }
 </style>
 <script>
-  /* Masquer pour animer, avec filet de sécurité : si le script principal ne démarre pas,
-     la classe tombe au bout de 3 s et toute la page redevient visible. */
   document.documentElement.classList.add('anim');
-  var __animFail = setTimeout(function () {
-    document.documentElement.classList.remove('anim');
-  }, 3000);
+  var __animFail = setTimeout(function () { document.documentElement.classList.remove('anim'); }, 3000);
   window.__animReady = function () { clearTimeout(__animFail); };
 </script>
 </head>
@@ -308,21 +320,32 @@ footer .legal{ margin-top:16px; padding-top:16px; border-top:1px solid #24323A; 
 
 <div id="prog"><i></i></div>
 
-<div id="bar"><div class="wrap">
+<div id="bar"><div class="wide">
   <div class="logo">Argent<em>Maîtrisé</em></div>
-  <span class="price-inline"><b>17 €</b> <s>24 €</s></span>
+  <span class="price-inline"><b>17 €</b></span>
   <a class="btn sm" href="#offre">Obtenir le guide</a>
 </div></div>
 
-<section class="hero"><div class="wrap">
+<section class="hero"><div class="wide">
+  <div class="herogrid">
+  <div class="herotext">
   <p class="eyebrow rv">Guide pratique · Débutant et intermédiaire</p>
+  <!-- Mettez ici la vraie date de fin du prix de lancement, au format AAAA-MM-JJ -->
+  <div class="cd rv d1" id="cd" data-until="2027-02-15" hidden>
+    <span>Prix de lancement — il reste</span><b id="cdv">—</b>
+  </div>
   <h1 class="rv d1">Reprenez la main sur votre argent, <em>en 90 jours</em>.</h1>
-  <p class="sub rv d2">Un guide, un classeur de calcul et cinq simulateurs, qui vont de votre premier relevé bancaire à un portefeuille qui travaille pour vous. Sans jargon, sans placement miracle, sans promesse de rendement. Une méthode, des chiffres, et un calendrier.</p>
+  <p class="sub rv d2">Un guide de 66 pages, un classeur de calcul et cinq simulateurs, qui vont de votre premier relevé bancaire à un portefeuille qui travaille pour vous. Sans jargon, sans placement miracle, sans promesse de rendement.</p>
   <div class="cta-row rv d3">
-    <a class="btn" href="#offre">Obtenir le guide — 17 €</a>
+    <a class="btn big" href="#offre">Obtenir le guide — 17 €</a>
     <a class="btn ghost" href="#sommaire">Voir le sommaire</a>
   </div>
-  <p class="trust rv d4">Paiement sécurisé · Téléchargement immédiat · Accès à la version web interactive incluse</p>
+  <p class="trust rv d4">Paiement sécurisé · Téléchargement immédiat · Remboursé sur demande sous 30 jours</p>
+  </div>
+  <div class="herobook rv d3">
+    <img src="img/livre.jpg" alt="Couverture du guide Argent Maîtrisé" width="620" height="930">
+  </div>
+  </div>
   <div class="stats rv d5">
     <div class="stat"><div class="v" data-count="32">32</div><div class="k">chapitres</div></div>
     <div class="stat"><div class="v" data-count="5">5</div><div class="k">simulateurs</div></div>
@@ -333,6 +356,22 @@ footer .legal{ margin-top:16px; padding-top:16px; border-top:1px solid #24323A; 
   <div class="heroviz rv d6" id="heroviz">
     <canvas id="hv" aria-hidden="true"></canvas>
     <div class="hvlab"><span>300 € par mois, 6 % par an, sur 40 ans</span><b id="hvend">597 447 €</b></div>
+  </div>
+</div></section>
+
+<section><div class="wide">
+  <div class="wrap" style="padding-left:0;padding-right:0">
+    <p class="eyebrow rv">Ce que vous recevez</p>
+    <h2 class="rv d1">Trois formats, un seul paiement.</h2>
+    <p class="lede rv d2">Le même contenu, sous la forme qui vous arrange : à imprimer, à lire sur le téléphone, à remplir dans un tableur.</p>
+  </div>
+  <div class="shots">
+    <div class="shot rv d1"><span class="frame"><img src="img/livre.jpg" alt="Couverture du guide Argent Maîtrisé" width="620" height="930" loading="lazy"></span>
+      <div class="cap"><b>Le PDF, 66 pages</b>32 chapitres, 5 annexes, sommaire cliquable</div></div>
+    <div class="shot phone rv d2"><span class="frame"><img src="img/web.jpg" alt="La version web du guide sur un téléphone, avec un simulateur" width="560" height="1120" loading="lazy"></span>
+      <div class="cap"><b>La version web</b>Texte intégral et 5 simulateurs</div></div>
+    <div class="shot rv d3"><span class="frame"><img src="img/classeur.jpg" alt="Le classeur de calcul, feuille des entrées et sorties" width="760" height="878" loading="lazy"></span>
+      <div class="cap"><b>Le classeur Excel</b>7 feuilles, formules déjà écrites</div></div>
   </div>
 </div></section>
 
@@ -426,15 +465,15 @@ footer .legal{ margin-top:16px; padding-top:16px; border-top:1px solid #24323A; 
       <li>La revue annuelle : une heure par an</li>
       <li>Pour aller plus loin, et rester à jour</li>
     </ol>
-    <p style="padding:0 18px 4px 18px;font-size:15px;color:var(--ink-3)">Plus cinq annexes : lexique, tableaux de référence, checklists, formules de calcul, mentions légales.</p>
+    <p style="padding:0 19px 5px 19px;font-size:15px;color:var(--ink-3)">Plus cinq annexes : lexique, tableaux de référence, checklists, formules de calcul, mentions légales.</p>
     </details>
   </div>
 </div></section>
 
 <section><div class="wrap">
-  <p class="eyebrow rv">Ce qui n'existe pas ailleurs</p>
-  <h2 class="rv d1">Cinq simulateurs, pour appliquer le guide à vos propres chiffres.</h2>
-  <p class="lede rv d2">La version web incluse transforme les chapitres en outils. Voici l'un d'eux, en entier, utilisable tout de suite.</p>
+  <p class="eyebrow rv">Essayez avant d'acheter</p>
+  <h2 class="rv d1">Un des cinq simulateurs, en entier, tout de suite.</h2>
+  <p class="lede rv d2">La version web transforme les chapitres en outils. Celui-ci est complet et fonctionne dans cette page.</p>
 
   <div class="demo rv d3">
     <div class="ctl">
@@ -459,37 +498,62 @@ footer .legal{ margin-top:16px; padding-top:16px; border-top:1px solid #24323A; 
     <div class="card rv d2"><div class="n">Inclus</div><p>Impact des frais : ce que deux points de frais coûtent réellement.</p></div>
     <div class="card rv d3"><div class="n">Inclus</div><p>Part actions, convertie en euros de perte potentielle.</p></div>
     <div class="card rv d4"><div class="n">Inclus</div><p>Cash-flow locatif : coût total, charges, mensualité, effort d'épargne.</p></div>
-    <div class="card rv d5"><div class="n">Et le classeur</div><p>Les mêmes calculs dans un fichier Excel que vous gardez, remplissez et conservez d'une année sur l'autre.</p></div>
   </div>
 </div></section>
 
-<section class="tint"><div class="wrap">
+<section class="tint"><div class="wide">
+  <div class="wrap" style="padding-left:0;padding-right:0">
+    <p class="eyebrow rv">Ce qu'en disent les lecteurs</p>
+    <h2 class="rv d1">Les premiers retours.</h2>
+    <p class="lede rv d2"><span class="todo">[À REMPLIR AVEC DE VRAIS AVIS. Envoyez le guide à dix personnes de votre entourage, demandez un retour honnête, et recopiez-les ici avec leur prénom et leur accord. Publier des avis inventés est une pratique commerciale trompeuse : jusqu'à 300 000 € d'amende et deux ans d'emprisonnement. Supprimez toute cette section tant qu'elle est vide.]</span></p>
+  </div>
+  <div class="rail rv d3" id="rail" tabindex="0" aria-label="Avis de lecteurs, défilement horizontal">
+    <div class="quote"><p>« <span class="todo">[Avis réel n° 1 — ce que la personne a concrètement changé après lecture]</span> »</p><div class="who"><span class="todo">[Prénom, âge, situation]</span></div></div>
+    <div class="quote"><p>« <span class="todo">[Avis réel n° 2]</span> »</p><div class="who"><span class="todo">[Prénom, âge, situation]</span></div></div>
+    <div class="quote"><p>« <span class="todo">[Avis réel n° 3]</span> »</p><div class="who"><span class="todo">[Prénom, âge, situation]</span></div></div>
+  </div>
+  <div class="wrap" style="padding-left:0;padding-right:0">
+    <div class="railnav rv d4">
+      <button type="button" id="rprev" aria-label="Avis précédent">←</button>
+      <button type="button" id="rnext" aria-label="Avis suivant">→</button>
+    </div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
   <p class="eyebrow rv">L'auteur</p>
   <h2 class="rv d1"><span class="todo">[Votre nom]</span></h2>
   <p class="lede rv d2"><span class="todo">[Deux ou trois phrases : qui vous êtes, pourquoi vous avez écrit ce guide, et ce qui vous rend légitime pour le faire. L'acheteur veut savoir qui parle — c'est le bloc qui fait le plus pour la confiance.]</span></p>
-  <p class="rv d3" style="font-size:15.5px;color:var(--ink-2)">Ce guide ne recommande aucun produit, ne nomme aucun établissement, et ne perçoit aucune commission. Il n'a rien à vous vendre d'autre que lui-même.</p>
+  <p class="rv d3" style="font-size:16px;color:var(--ink-2)">Ce guide ne recommande aucun produit, ne nomme aucun établissement, et ne perçoit aucune commission. Il n'a rien à vous vendre d'autre que lui-même.</p>
 </div></section>
 
-<section id="offre"><div class="wrap">
+<section id="offre" class="dark"><div class="wrap">
   <p class="eyebrow rv">L'offre</p>
-  <h2 class="rv d1">Le guide complet, PDF et version web.</h2>
+  <h2 class="rv d1">Tout le pack, un seul paiement.</h2>
   <div class="offer rv d2">
     <div class="price">
       <span class="now">17 €</span>
       <span class="was">24 €</span>
       <span class="tag">Prix de lancement</span>
     </div>
-    <p style="color:#8FA8A2;font-family:var(--font-d);font-size:13.5px;margin:0 0 4px">Paiement unique. Pas d'abonnement.</p>
+    <p style="color:var(--onDark-2);font-family:var(--font-d);font-size:13.5px;margin:0 0 4px">
+      Paiement unique, pas d'abonnement. <span class="todo">[Le prix passe bien à 24 € à la fin du lancement : sinon, retirez le prix barré.]</span>
+    </p>
     <ul class="inc">
       <li><strong style="color:#fff">Le PDF de 66 pages</strong> — 32 chapitres, 5 annexes, sommaire cliquable, prêt à imprimer.</li>
       <li><strong style="color:#fff">La version web interactive</strong> — le texte intégral, plus long que le PDF, avec les 5 simulateurs et les checklists cochables.</li>
       <li><strong style="color:#fff">Le classeur Excel</strong> — sept feuilles prêtes à remplir : entrées-sorties, bilan, suivi trimestriel, allocation, cash-flow locatif, plan 90 jours. Les formules sont déjà écrites.</li>
       <li><strong style="color:#fff">Les 5 illustrations</strong> et les tableaux de référence des plafonds et barèmes.</li>
-      <li><strong style="color:#fff">Les mises à jour</strong> — les chiffres fiscaux changent chaque année ; vous recevez les révisions.</li>
     </ul>
-    <a class="btn" href="#" id="buy">Obtenir le guide — 17 €</a>
+    <a class="btn mint big" href="#" id="buy">Obtenir le guide — 17 €</a>
     <p class="fine"><span class="todo">[Lien à remplacer par votre page de paiement]</span></p>
-    <p class="fine">Téléchargement immédiat après paiement. <span class="todo">[Si vous offrez une garantie : « Remboursé sur simple demande sous 30 jours. »]</span></p>
+    <div class="guarantee">
+      <div class="ic">30</div>
+      <div>
+        <strong>Remboursé sur simple demande sous 30 jours</strong>
+        <p>Vous lisez le guide, vous remplissez le classeur, et si rien ne vous sert, vous écrivez un mot et vous êtes remboursé. Sans justification à fournir.</p>
+      </div>
+    </div>
   </div>
 </div></section>
 
@@ -509,14 +573,14 @@ footer .legal{ margin-top:16px; padding-top:16px; border-top:1px solid #24323A; 
       <p>L'audit de frais du chapitre 6 rembourse souvent le prix du guide plusieurs centaines de fois.</p>
     </div></details>
     <details><summary>Les chiffres fiscaux seront-ils encore bons dans un an ?</summary><div class="a">
-      <p>Les taux, plafonds et barèmes changent, parfois en cours d'année. C'est pourquoi ils sont tous regroupés dans une seule annexe, avec un avertissement et la liste des sources officielles où les vérifier. Vous recevez les mises à jour.</p>
+      <p>Les taux, plafonds et barèmes changent, parfois en cours d'année. C'est pourquoi ils sont tous regroupés dans une seule annexe, avec un avertissement et la liste des sources officielles où les vérifier en deux minutes.</p>
       <p>Le reste du guide — mécanique des intérêts composés, logique des enveloppes, construction d'un portefeuille — ne bouge pas.</p>
     </div></details>
     <details><summary>C'est valable hors de France ?</summary><div class="a">
       <p>Les parties I, II et IV sont universelles. Les parties III et V portent sur les enveloppes et la fiscalité françaises : PEA, assurance-vie, PER, LMNP, droits de donation. Si vous n'êtes pas résident fiscal français, environ la moitié du guide ne s'appliquera pas directement.</p>
     </div></details>
-    <details><summary>Quel format, et puis-je l'imprimer ?</summary><div class="a">
-      <p>Trois formats. Un PDF au format 6 × 9 pouces, mis en page pour la lecture à l'écran comme pour l'impression, avec sommaire cliquable et signets. Un accès web qui fonctionne sur téléphone, tablette et ordinateur. Et un classeur Excel de sept feuilles, compatible avec LibreOffice et Google Sheets.</p>
+    <details><summary>Et si ça ne me sert à rien ?</summary><div class="a">
+      <p>Vous demandez le remboursement sous 30 jours, sans avoir à vous justifier. Vous gardez les fichiers : les reprendre n'aurait aucun sens pour un PDF, et vous faire perdre du temps non plus.</p>
     </div></details>
   </div>
 </div></section>
@@ -524,12 +588,12 @@ footer .legal{ margin-top:16px; padding-top:16px; border-top:1px solid #24323A; 
 <section><div class="wrap" style="text-align:center">
   <h2 class="rv">Le meilleur moment pour commencer était il y a dix ans.</h2>
   <p class="lede rv d1" style="margin-left:auto;margin-right:auto">Le deuxième meilleur moment, c'est aujourd'hui. Dix ans de retard peuvent représenter la moitié du capital final — et ça, c'est la seule erreur qui ne se rattrape pas.</p>
-  <div class="rv d2"><a class="btn" href="#offre" style="font-size:17px;padding:15px 30px">Obtenir le guide — 17 €</a></div>
+  <div class="rv d2"><a class="btn big" href="#offre">Obtenir le guide — 17 €</a></div>
 </div></section>
 
 <footer><div class="wrap">
-  <div><strong style="color:#D3E3DF">Argent Maîtrisé</strong> — guide de finances personnelles.</div>
-  <div style="margin-top:8px">
+  <div><strong style="color:#E2D7C2">Argent Maîtrisé</strong> — guide de finances personnelles.</div>
+  <div style="margin-top:9px">
     <a href="#"><span class="todo">[Mentions légales]</span></a> ·
     <a href="#"><span class="todo">[CGV]</span></a> ·
     <a href="#"><span class="todo">[Politique de confidentialité]</span></a> ·
@@ -550,6 +614,21 @@ footer .legal{ margin-top:16px; padding-top:16px; border-top:1px solid #24323A; 
   var fv = function (m, r, y) { var i = r / 12, n = y * 12; return m * (Math.pow(1 + i, n) - 1) / i; };
   var $ = function (id) { return document.getElementById(id); };
 
+  /* ---------- Compte à rebours, sur une date réelle ---------- */
+  var cd = $('cd');
+  function tickCd() {
+    if (!cd) return;
+    var end = Date.parse(cd.getAttribute('data-until') + 'T23:59:59');
+    if (!isFinite(end)) { cd.hidden = true; return; }
+    var left = end - Date.now();
+    if (left <= 0) { cd.hidden = true; return; }   /* la date passée, le bandeau disparaît */
+    var d = Math.floor(left / 864e5), h = Math.floor(left / 36e5) % 24, m = Math.floor(left / 6e4) % 60;
+    $('cdv').textContent = d > 0 ? (d + (d > 1 ? ' jours' : ' jour')) : (h + ' h ' + String(m).padStart(2, '0'));
+    cd.hidden = false;
+  }
+  tickCd();
+  setInterval(tickCd, 30000);
+
   /* ---------- Compteurs ---------- */
   function countUp(el) {
     var to = +el.getAttribute('data-count');
@@ -564,55 +643,52 @@ footer .legal{ margin-top:16px; padding-top:16px; border-top:1px solid #24323A; 
     requestAnimationFrame(step);
   }
 
-  /* ---------- Courbe du hero ---------- */
-  var hvProgress = 0, hvAnimating = false;
+  /* ---------- Courbe du bandeau ---------- */
+  var hvP = 0, hvGo = false;
   function drawCurve() {
     var cv = $('hv');
     if (!cv) return;
-    var css = getComputedStyle(document.documentElement);
-    var gold = css.getPropertyValue('--gold').trim() || '#0E6B5C';
-    var line = css.getPropertyValue('--line').trim() || '#DDE4E6';
     var dpr = Math.min(window.devicePixelRatio || 1, 2);
-    var w = cv.clientWidth || 600, h = cv.clientHeight || 132;
+    var w = cv.clientWidth || 600, h = cv.clientHeight || 170;
     cv.width = w * dpr; cv.height = h * dpr;
     var c = cv.getContext('2d');
     c.setTransform(dpr, 0, 0, dpr, 0, 0);
     c.clearRect(0, 0, w, h);
-    var P = 6, max = fv(300, 0.06, 40) * 1.04;
+    var P = 6, max = fv(300, 0.06, 40) * 1.05;
     var X = function (y) { return P + (y / 40) * (w - P * 2); };
     var Y = function (v) { return h - P - (v / max) * (h - P * 2); };
-    c.strokeStyle = line; c.lineWidth = 1;
-    for (var k = 1; k <= 2; k++) {
-      var yy = Math.round(h - P - (k / 3) * (h - P * 2)) + 0.5;
+    c.strokeStyle = 'rgba(243,238,227,.12)'; c.lineWidth = 1;
+    for (var k = 1; k <= 3; k++) {
+      var yy = Math.round(h - P - (k / 4) * (h - P * 2)) + 0.5;
       c.beginPath(); c.moveTo(P, yy); c.lineTo(w - P, yy); c.stroke();
     }
-    var end = 40 * hvProgress;
+    var end = 40 * hvP;
     if (end <= 0) return;
     c.beginPath(); c.moveTo(X(0), Y(0));
     for (var y = 0; y <= end; y += 0.2) c.lineTo(X(y), Y(fv(300, 0.06, y)));
     c.lineTo(X(end), Y(0)); c.closePath();
     var g = c.createLinearGradient(0, 0, 0, h);
-    g.addColorStop(0, 'rgba(14,107,92,.22)'); g.addColorStop(1, 'rgba(14,107,92,0)');
+    g.addColorStop(0, 'rgba(227,188,115,.3)'); g.addColorStop(1, 'rgba(227,188,115,0)');
     c.fillStyle = g; c.fill();
     c.beginPath();
     for (var y2 = 0; y2 <= end; y2 += 0.2) {
       var px = X(y2), py = Y(fv(300, 0.06, y2));
       if (y2 === 0) c.moveTo(px, py); else c.lineTo(px, py);
     }
-    c.strokeStyle = gold; c.lineWidth = 2.5; c.lineJoin = 'round'; c.lineCap = 'round'; c.stroke();
-    if (hvProgress > 0.995) {
-      c.fillStyle = gold; c.beginPath(); c.arc(X(40), Y(fv(300, 0.06, 40)), 4, 0, 7); c.fill();
+    c.strokeStyle = '#E3BC73'; c.lineWidth = 3; c.lineJoin = 'round'; c.lineCap = 'round'; c.stroke();
+    if (hvP > 0.995) {
+      c.fillStyle = '#E3BC73'; c.beginPath(); c.arc(X(40), Y(fv(300, 0.06, 40)), 5, 0, 7); c.fill();
     }
   }
-  function animateCurve() {
-    if (hvAnimating) return;
-    hvAnimating = true;
-    if (reduce) { hvProgress = 1; drawCurve(); return; }
-    var t0 = 0, dur = 1500;
+  function animCurve() {
+    if (hvGo) return;
+    hvGo = true;
+    if (reduce) { hvP = 1; drawCurve(); return; }
+    var t0 = 0, dur = 1600;
     function step(ts) {
       if (!t0) t0 = ts;
       var p = Math.min(1, (ts - t0) / dur);
-      hvProgress = 1 - Math.pow(1 - p, 3);
+      hvP = 1 - Math.pow(1 - p, 3);
       drawCurve();
       if (p < 1) requestAnimationFrame(step);
     }
@@ -624,50 +700,52 @@ footer .legal{ margin-top:16px; padding-top:16px; border-top:1px solid #24323A; 
   function reveal(el) {
     if (el.classList.contains('in')) return;
     el.classList.add('in');
-    var counters = el.querySelectorAll('[data-count]');
-    for (var i = 0; i < counters.length; i++) countUp(counters[i]);
-    if (el.id === 'heroviz') animateCurve();
+    var cs = el.querySelectorAll('[data-count]');
+    for (var i = 0; i < cs.length; i++) countUp(cs[i]);
+    if (el.id === 'heroviz') animCurve();
   }
-  function inView(el, margin) {
+  function inView(el) {
     var r = el.getBoundingClientRect();
-    return r.top < (window.innerHeight || 0) - (margin || 0) && r.bottom > 0;
+    return r.top < (window.innerHeight || 0) && r.bottom > 0;
   }
-  items.forEach(function (el) { if (inView(el, 0)) reveal(el); });
+  items.forEach(function (el) { if (inView(el)) reveal(el); });
   if ('IntersectionObserver' in window) {
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (e) { if (e.isIntersecting) { reveal(e.target); io.unobserve(e.target); } });
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) { reveal(e.target); io.unobserve(e.target); } });
     }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
     items.forEach(function (el) { if (!el.classList.contains('in')) io.observe(el); });
-  } else {
-    items.forEach(reveal);
-  }
+  } else { items.forEach(reveal); }
   if (window.__animReady) window.__animReady();
 
-  /* ---------- Jauge de lecture et barre collante ---------- */
-  var bar = $('bar'), fill = document.querySelector('#prog > i'), ticking = false;
+  /* ---------- Jauge et barre ---------- */
+  var bar = $('bar'), fill = document.querySelector('#prog > i'), tick = false;
   function onScroll() {
     var h = document.documentElement.scrollHeight - window.innerHeight;
     if (fill) fill.style.width = (h > 0 ? Math.min(100, window.scrollY / h * 100) : 0) + '%';
     if (bar) bar.classList.toggle('stuck', window.scrollY > 24);
-    ticking = false;
+    tick = false;
   }
   window.addEventListener('scroll', function () {
-    if (ticking) return;
-    ticking = true;
-    requestAnimationFrame(onScroll);
+    if (tick) return; tick = true; requestAnimationFrame(onScroll);
   }, { passive: true });
   onScroll();
 
   var rt;
-  window.addEventListener('resize', function () {
-    clearTimeout(rt);
-    rt = setTimeout(drawCurve, 120);
-  });
-  if (window.matchMedia) {
-    var mq = window.matchMedia('(prefers-color-scheme: dark)');
-    var onTheme = function () { drawCurve(); };
-    if (mq.addEventListener) mq.addEventListener('change', onTheme); else if (mq.addListener) mq.addListener(onTheme);
+  window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(drawCurve, 120); });
+
+  /* ---------- Rail d'avis ---------- */
+  var rail = $('rail');
+  function slide(dir) {
+    if (!rail) return;
+    var step = rail.firstElementChild ? rail.firstElementChild.getBoundingClientRect().width + 18 : 300;
+    rail.scrollBy({ left: dir * step, behavior: reduce ? 'auto' : 'smooth' });
   }
+  if ($('rprev')) $('rprev').addEventListener('click', function () { slide(-1); });
+  if ($('rnext')) $('rnext').addEventListener('click', function () { slide(1); });
+  if (rail) rail.addEventListener('keydown', function (e) {
+    if (e.key === 'ArrowLeft') { e.preventDefault(); slide(-1); }
+    if (e.key === 'ArrowRight') { e.preventDefault(); slide(1); }
+  });
 
   /* ---------- Simulateur ---------- */
   var rm = $('r-m'), ry = $('r-y');

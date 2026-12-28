@@ -5,7 +5,7 @@ from openpyxl.styles import Font, PatternFill, Alignment, Border, Side
 from openpyxl.formatting.rule import CellIsRule
 from openpyxl.utils import get_column_letter
 
-INK, GREEN, IVORY, TINT, LINE, RED = "16202A", "0E6B5C", "F7F8F6", "E9F4F0", "D9E0E3", "C0392B"
+INK, GREEN, IVORY, TINT, LINE, RED = "1E1A14", "A4761F", "FBF8F1", "F9F1DF", "E5DFD2", "C0392B"
 F = "Arial"
 EUR, EUR0, PCT, PTS = '#,##0 "€"', '#,##0.00 "€"', '0.0%', '+0.0;-0.0;0.0'
 
@@ -16,7 +16,7 @@ topline = Border(top=Side(style="thin", color=INK))
 def title(ws, row, text, sub=""):
     ws.cell(row, 1, text).font = Font(F, 16, bold=True, color=INK)
     if sub:
-        ws.cell(row + 1, 1, sub).font = Font(F, 9, italic=True, color="6B7A86")
+        ws.cell(row + 1, 1, sub).font = Font(F, 9, italic=True, color="7D7466")
     return row + (3 if sub else 2)
 
 def header(ws, row, cols, widths=None):
@@ -50,7 +50,7 @@ def inp(ws, row, label, value, col=2, fmt=EUR, note=None):
     c.border = box
     if note:
         n = ws.cell(row, col + 1, note)
-        n.font = Font(F, 9, italic=True, color="6B7A86")
+        n.font = Font(F, 9, italic=True, color="7D7466")
     return row + 1
 
 def calc(ws, row, label, formula, col=2, fmt=EUR, bold=True, big=False):
@@ -151,7 +151,7 @@ r += 1
 r = section(ws, r, "SORTIES — DÉPENSES ANNUELLES (le bloc que tout le monde oublie)", 3)
 hr = r
 for i, t in enumerate(["Poste", "Montant ANNUEL", "Ramené au mois"], start=1):
-    c = ws.cell(hr, i, t); c.font = Font(F, 9, bold=True, color="6B7A86"); c.border = box
+    c = ws.cell(hr, i, t); c.font = Font(F, 9, bold=True, color="7D7466"); c.border = box
 r += 1
 a0 = r
 for lab, val in [("Taxe foncière", 980), ("Impôt sur le revenu non mensualisé", 0),
@@ -267,7 +267,7 @@ for i in range(16):
     r += 1
 last = r - 1
 r += 1
-ws.cell(r, 1, "La colonne « effet marché » sépare ce que vous avez construit de ce que les marchés ont fait.").font = Font(F, 9, italic=True, color="6B7A86")
+ws.cell(r, 1, "La colonne « effet marché » sépare ce que vous avez construit de ce que les marchés ont fait.").font = Font(F, 9, italic=True, color="7D7466")
 ws.freeze_panes = "A4"
 
 # ============================= 4. Allocation =============================
@@ -311,7 +311,7 @@ r = calc(ws, r, "Baisse envisageable en crise (part actions × 45 %)", f"=C{TOTC
 BA = r - 1
 r = calc(ws, r, "Valeur du portefeuille au plus bas", f"=C{TOTC}-B{BA}", big=True)
 r += 1
-ws.cell(r, 1, "Si ce montant vous ferait vendre, votre part actions est trop élevée. Baissez-la.").font = Font(F, 9, italic=True, color="6B7A86")
+ws.cell(r, 1, "Si ce montant vous ferait vendre, votre part actions est trop élevée. Baissez-la.").font = Font(F, 9, italic=True, color="7D7466")
 ws.conditional_formatting.add(f"E{p0}:E{p1}",
     CellIsRule(operator="greaterThan", formula=["5"], font=Font(F, 10, bold=True, color=RED)))
 ws.conditional_formatting.add(f"E{p0}:E{p1}",
@@ -373,7 +373,7 @@ c = ws.cell(r, 1, f'=IF(B{CF}>=0,"Cash-flow positif — vérifiez que les provis
 c.font = Font(F, 10, bold=True, color=INK)
 ws.merge_cells(start_row=r, start_column=1, end_row=r, end_column=3)
 r += 1
-ws.cell(r, 1, "Faites valider le régime fiscal par un expert-comptable avant de signer.").font = Font(F, 9, italic=True, color="6B7A86")
+ws.cell(r, 1, "Faites valider le régime fiscal par un expert-comptable avant de signer.").font = Font(F, 9, italic=True, color="7D7466")
 ws.conditional_formatting.add(f"B{CF}",
     CellIsRule(operator="lessThan", formula=["0"], font=Font(F, 12, bold=True, color=RED)))
 ws.freeze_panes = "A4"
