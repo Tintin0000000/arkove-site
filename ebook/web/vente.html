@@ -259,6 +259,28 @@ section.dark .btn.ghost:hover{ background:rgba(227,188,115,.1); }
 .guarantee div strong{ color:#FFFFFF; font-family:var(--font-d); font-size:16px; display:block; margin-bottom:3px; }
 .guarantee p{ margin:0; font-size:14.5px; color:var(--onDark-2); font-family:var(--font-d); line-height:1.5; }
 
+/* ---- Extrait gratuit ---- */
+.grab{ background:var(--deep-2); color:var(--onDark); border-radius:18px; padding:36px 32px;
+  position:relative; overflow:hidden; box-shadow:var(--lift); display:grid;
+  grid-template-columns:minmax(0,1fr) auto; gap:34px; align-items:center; }
+.grab::before{ content:""; position:absolute; width:420px; height:420px; border-radius:50%;
+  background:radial-gradient(circle, rgba(227,188,115,.16) 0%, rgba(227,188,115,0) 70%);
+  bottom:-250px; left:-140px; pointer-events:none; }
+.grab > *{ position:relative; }
+.grab h3{ color:#FFFFFF; font-size:24px; margin-bottom:10px; letter-spacing:-.02em; }
+.grab p{ color:var(--onDark-2); font-size:16px; margin:0 0 20px; }
+.grabform{ display:flex; gap:10px; flex-wrap:wrap; }
+.grabform input[type=email]{
+  flex:1 1 220px; min-width:0; font-family:var(--font-d); font-size:15.5px;
+  padding:13px 15px; border-radius:10px; border:1px solid rgba(243,238,227,.22);
+  background:rgba(243,238,227,.06); color:#FFFFFF; }
+.grabform input[type=email]::placeholder{ color:#9A8F7C; }
+.grabform input[type=email]:focus{ outline:2px solid var(--mint); outline-offset:1px; }
+.grabnote{ font-family:var(--font-d); font-size:12.5px; color:var(--onDark-2); margin:14px 0 0; }
+.grabshot img{ display:block; width:178px; height:auto; border-radius:8px;
+  box-shadow:0 26px 54px -26px rgba(0,0,0,.95); transform:rotate(-2deg); }
+@media (max-width:760px){ .grab{ grid-template-columns:1fr; gap:24px; } .grabshot{ display:none; } }
+
 /* ---- Avis ---- */
 .rail{ display:flex; gap:18px; overflow-x:auto; scroll-snap-type:x mandatory;
   padding:4px 4px 18px; margin-top:28px; -webkit-overflow-scrolling:touch; }
@@ -498,6 +520,24 @@ footer .legal{ margin-top:18px; padding-top:18px; border-top:1px solid rgba(243,
     <div class="card rv d2"><div class="n">Inclus</div><p>Impact des frais : ce que deux points de frais coûtent réellement.</p></div>
     <div class="card rv d3"><div class="n">Inclus</div><p>Part actions, convertie en euros de perte potentielle.</p></div>
     <div class="card rv d4"><div class="n">Inclus</div><p>Cash-flow locatif : coût total, charges, mensualité, effort d'épargne.</p></div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <p class="eyebrow rv">Essai gratuit</p>
+  <h2 class="rv d1">Lisez le chapitre 1 avant d'acheter.</h2>
+  <p class="lede rv d2">Huit pages : le premier chapitre en entier, celui qui vous fait calculer votre solde mensuel réel, plus le sommaire complet du guide. Appliquez-le ce soir sur vos trois derniers relevés.</p>
+  <div class="grab rv d3">
+    <div>
+      <h3>L'extrait, gratuitement</h3>
+      <p>Si ce chapitre ne vous apporte rien, n'achetez pas la suite : c'est le même auteur, le même ton et la même méthode sur trente-deux chapitres.</p>
+      <form class="grabform" id="grabform" novalidate>
+        <input type="email" id="grab-mail" name="email" placeholder="votre@adresse.fr" autocomplete="email" required aria-label="Votre adresse e-mail">
+        <button class="btn mint" type="submit">Recevoir l'extrait</button>
+      </form>
+      <p class="grabnote" id="grabmsg"><span class="todo">[Formulaire à brancher sur votre outil d'e-mailing — voir COLLECTE-AVIS.md]</span></p>
+    </div>
+    <div class="grabshot"><img src="img/livre.jpg" alt="Couverture de l'extrait gratuit" width="620" height="930" loading="lazy"></div>
   </div>
 </div></section>
 
@@ -769,6 +809,19 @@ footer .legal{ margin-top:18px; padding-top:18px; border-top:1px solid rgba(243,
 
   $('hvend').textContent = eur(fv(300, 0.06, 40));
 
+  var gf = $('grabform');
+  if (gf) gf.addEventListener('submit', function (e) {
+    e.preventDefault();   /* aucune destination tant que l'outil d'e-mailing n'est pas branché */
+    var mail = $('grab-mail').value.trim();
+    var msg = $('grabmsg');
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(mail)) {
+      msg.textContent = "Cette adresse n'a pas l'air valide. Vérifiez-la et réessayez.";
+      $('grab-mail').focus();
+      return;
+    }
+    msg.textContent = "Formulaire non branché : connectez-le à votre outil d'e-mailing pour que l'extrait parte vraiment.";
+  });
+
   $('buy').addEventListener('click', function (e) {
     e.preventDefault();
     var b = this;
@@ -777,5 +830,6 @@ footer .legal{ margin-top:18px; padding-top:18px; border-top:1px solid rgba(243,
   });
 })();
 </script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
 </body>
 </html>

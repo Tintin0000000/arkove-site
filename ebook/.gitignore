@@ -21,3 +21,9 @@ build/cover-mobile.html
 build/part-cover-mobile.pdf
 build/part-body-mobile.pdf
 video/apercu-*.jpg
+build/book-extrait.md
+build/body-extrait.html
+build/cover-extrait.html
+build/part-cover-extrait.pdf
+build/part-body-extrait.pdf
+apercu-tableau-*.png
