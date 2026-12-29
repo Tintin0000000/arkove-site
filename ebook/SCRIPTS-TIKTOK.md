@@ -1,4 +1,6 @@
-# Argent Maîtrisé — 12 premiers scripts TikTok
+# Épargne Malin — scripts et vidéos TikTok
+
+Douze scripts à tourner, et douze vidéos déjà produites (section finale).
 
 Tirés des chapitres du guide. Chaque script tient en 30 à 50 secondes.
 
@@ -183,3 +185,65 @@ ce soit.
 **Ne vends pas avant la vidéo 20.** Les dix ou quinze premières servent à savoir
 ce qui accroche et à exister. Un compte à 200 abonnés qui vend dès la troisième
 vidéo ne vend rien et perd sa crédibilité.
+
+---
+
+# Les 12 vidéos produites
+
+Ces fichiers sont dans `video/`, prêts à publier : 1080 × 1920, muets, 20 secondes
+(27 pour la première). La colonne de droite et le bas de l'image sont laissés
+libres, parce que TikTok y superpose son interface.
+
+**Muettes, c'est voulu.** Une large part des vues se fait sans le son, et une voix
+de synthèse se repère. Ajoute ta voix si tu veux, ou laisse-les ainsi : le texte
+à l'écran se suffit.
+
+| Fichier | Sujet | Légende à coller |
+|---|---|---|
+| `video-01` | Le coût d'attendre | Attendre dix ans, ça coûte 296 000 €. Le calcul est dans la vidéo. |
+| `video-02-frais` | Les frais | 1,3 % de frais en plus, 56 813 € en moins. Regarde la ligne « frais courants » de ton contrat. |
+| `video-03-petit-montant` | Les petits montants | « Je n'ai pas assez pour investir. » 161 € par mois, et voilà ce que ça donne. |
+| `video-04-livret-a` | Le livret A | Ton livret A te fait perdre de l'argent. Pas en euros — en pouvoir d'achat. |
+| `video-05-precaution` | L'épargne de précaution | Combien garder de côté avant d'investir ? Pas un montant rond. |
+| `video-06-pea-cto` | PEA ou compte-titres | Même placement, même gain, 1 280 € d'écart d'impôt. L'enveloppe change tout. |
+| `video-07-locatif` | Le locatif | 750 € de loyer, 1 029 € de crédit. Fais le calcul avant de signer. |
+| `video-08-endettement` | Les 35 % | Avant de visiter : voilà ce que la banque te prêtera. |
+| `video-09-temps` | Le temps bat le montant | Il a versé deux fois moins que l'autre. Il finit devant. |
+| `video-10-donation` | La donation | Un couple transmet 400 000 € sans un euro de droits. À condition d'anticiper. |
+| `video-11-perte` | La tolérance au risque | « 60 % d'actions », ça veut dire quoi concrètement ? Ça veut dire ça. |
+| `video-12-assurance-vie` | L'assurance-vie à 8 ans | Ouvre-en une aujourd'hui même avec 50 €. Tu comprendras dans huit ans. |
+
+## Les mots-clics
+
+Trois à cinq, pas davantage. Mélange un terme large et deux précis :
+
+`#financespersonnelles` `#épargne` `#investir` `#budget` `#pea` `#assurancevie`
+`#immobilier` `#argent` `#éducationfinancière`
+
+N'utilise **jamais** `#conseilfinancier` ni `#conseilenplacement` : ce sont des
+activités réglementées, et te présenter ainsi t'expose.
+
+## Dans quel ordre publier
+
+Les quatre premières décident de tout : l'algorithme apprend à qui te montrer.
+Commence par les sujets les plus larges, garde les plus techniques pour après.
+
+| Semaine | Vidéos |
+|---|---|
+| 1 | 03 (petits montants), 04 (livret A), 02 (frais) |
+| 2 | 05 (précaution), 09 (le temps), 08 (les 35 %) |
+| 3 | 01 (le coût d'attendre), 06 (PEA), 11 (tolérance) |
+| 4 | 07 (locatif), 12 (assurance-vie), 10 (donation) |
+
+Trois par semaine, à heure régulière. Si une vidéo marche nettement mieux que les
+autres, refais-en une sur le même sujet sous un autre angle plutôt que de passer
+à la suivante.
+
+## En commentaire
+
+Tu auras des questions personnelles. La réponse est toujours la même, et elle te
+protège : **« Je ne peux pas me prononcer sur ta situation — ce serait du conseil
+personnalisé, et ça demande un agrément que je n'ai pas. »**
+
+Réponds en revanche volontiers aux questions sur les mécanismes : c'est ce qui
+fait vivre une vidéo dans l'algorithme, et c'est là que se voit ta solidité.
