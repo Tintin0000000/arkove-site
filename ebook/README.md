@@ -125,6 +125,36 @@ et 200 pixels à droite. La zone de contenu s'arrête avant.
 Les vidéos sont **muettes**. La voix et le visage sont à ajouter au montage :
 c'est ce qui convertit sur un compte finance.
 
+## Livraison au client
+
+```bash
+rm -rf livraison && mkdir livraison
+# copier les 5 fichiers + LISEZ-MOI.txt, puis :
+cd livraison && zip -r ../Argent-Maitrise-pack.zip . && cd ..
+```
+
+Le dossier `livraison/` est **ce que reçoit l'acheteur**, et rien d'autre :
+
+| Fichier | Ce que c'est |
+|---|---|
+| `1 - Guide ... (66 pages).pdf` | l'édition essentielle |
+| `2 - Guide - format telephone.pdf` | la même, en pages d'écran de téléphone |
+| `3 - Classeur de calcul.xlsx` | les 7 feuilles |
+| `4 - Version web interactive.html` | le texte long + les 5 simulateurs |
+| `5 - Les cinq simulateurs.html` | le banc d'essai seul |
+| `LISEZ-MOI.txt` | par où commencer, et l'avertissement |
+
+**Les deux fichiers HTML sont autonomes.** Ils n'ont besoin ni d'hébergement, ni
+de connexion, ni de compte : l'acheteur double-clique, ça s'ouvre dans son
+navigateur. Vérifié polices Google coupées — le rendu tient sur les polices de
+secours et les cinq simulateurs calculent.
+
+C'est ce qui rend la promesse « version web interactive » tenable sans serveur.
+Ne la remplacez pas par un lien vers un artefact claude.ai : ceux-ci sont privés
+et vos clients ne pourraient pas les ouvrir.
+
+L'adresse de contact dans `LISEZ-MOI.txt` est à renseigner avant la mise en vente.
+
 ## Banc d'essai des simulateurs
 
 ```bash
