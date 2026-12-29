@@ -1,0 +1,195 @@
+[
+ {
+  "id": "02-frais",
+  "layout": "duel",
+  "kick": "Les frais",
+  "hook": "1,3 % de frais<br>en plus",
+  "teaser": "ça coûte",
+  "teaserValue": 56813,
+  "hypothese": "300 €/mois · 30 ans · 7,2 % brut",
+  "unite": "€",
+  "a": {
+   "label": "Avec 0,2 % de frais",
+   "value": 284629
+  },
+  "b": {
+   "label": "Avec 1,5 % de frais",
+   "value": 227816
+  },
+  "lesson": "Les frais ne se voient pas.<br>Ils coûtent des années."
+ },
+ {
+  "id": "03-petit-montant",
+  "layout": "seuil",
+  "kick": "« Je n'ai pas assez »",
+  "hook": "161 € par mois,<br>ça donne quoi ?",
+  "teaser": "au bout de 25 ans",
+  "teaserValue": 130000,
+  "hypothese": "161 €/mois · 25 ans · 7 % par an",
+  "unite": "€",
+  "a": {
+   "label": "Capital à 25 ans",
+   "value": 130000
+  },
+  "detail": "dont 48 300 € versés par vous",
+  "lesson": "Le problème n'est pas<br>le montant. C'est la durée."
+ },
+ {
+  "id": "04-livret-a",
+  "layout": "duel",
+  "kick": "Le piège du livret A",
+  "hook": "10 000 € dormants<br>pendant 10 ans",
+  "teaser": "vous perdez",
+  "teaserValue": 1140,
+  "hypothese": "Livret A 1,7 % · inflation 2 %",
+  "unite": "€",
+  "a": {
+   "label": "Sur le papier",
+   "value": 11840
+  },
+  "b": {
+   "label": "En pouvoir d'achat",
+   "value": 10700
+  },
+  "lesson": "Moins que l'inflation,<br>c'est perdre de l'argent.",
+  "accent": "b"
+ },
+ {
+  "id": "05-precaution",
+  "layout": "seuil",
+  "kick": "L'épargne de précaution",
+  "hook": "Combien garder<br>de côté ?",
+  "teaser": "votre cible",
+  "teaserValue": 10350,
+  "hypothese": "2 300 € de dépenses · CDI avec enfants",
+  "unite": "€",
+  "a": {
+   "label": "Épargne de précaution",
+   "value": 10350
+  },
+  "detail": "soit 4,5 mois de dépenses",
+  "lesson": "Pas un montant rond.<br>Vos dépenses × 4,5."
+ },
+ {
+  "id": "06-pea-cto",
+  "layout": "duel",
+  "kick": "PEA ou compte-titres",
+  "hook": "10 000 €<br>de plus-value",
+  "teaser": "l'écart d'impôt",
+  "teaserValue": 1280,
+  "hypothese": "PEA de plus de 5 ans · flat tax 2026",
+  "unite": "€",
+  "a": {
+   "label": "Net en PEA",
+   "value": 8140
+  },
+  "b": {
+   "label": "Net en compte-titres",
+   "value": 6860
+  },
+  "lesson": "Même gain, même placement.<br>L'enveloppe change tout."
+ },
+ {
+  "id": "07-locatif",
+  "layout": "duel",
+  "kick": "L'immobilier locatif",
+  "hook": "750 € de loyer,<br>1 029 € de crédit",
+  "teaser": "chaque mois, vous sortez",
+  "teaserValue": 592,
+  "hypothese": "150 000 € · 20 ans · 3,5 % + assurance",
+  "unite": "€",
+  "a": {
+   "label": "Ce qui rentre",
+   "value": 720
+  },
+  "b": {
+   "label": "Ce qui sort",
+   "value": 1312
+  },
+  "lesson": "Un locatif se finance.<br>Calculez avant de signer.",
+  "accent": "b"
+ },
+ {
+  "id": "08-endettement",
+  "layout": "seuil",
+  "kick": "Avant de visiter",
+  "hook": "Combien la banque<br>vous prêtera",
+  "teaser": "mensualité maximale",
+  "teaserValue": 1050,
+  "hypothese": "3 000 € de revenus nets · règle des 35 %",
+  "unite": "€",
+  "a": {
+   "label": "Mensualité maximale",
+   "value": 1050
+  },
+  "detail": "assurance emprunteur comprise",
+  "lesson": "35 % de vos revenus.<br>Pas un euro de plus."
+ },
+ {
+  "id": "09-temps",
+  "layout": "duel",
+  "kick": "Le temps bat le montant",
+  "hook": "Qui finit<br>devant ?",
+  "teaser": "écart final",
+  "teaserValue": 21000,
+  "hypothese": "7 % par an, jusqu'à 50 ans",
+  "unite": "€",
+  "a": {
+   "label": "161 € pendant 25 ans",
+   "value": 130000
+  },
+  "b": {
+   "label": "400 € pendant 12 ans",
+   "value": 109000
+  },
+  "lesson": "Il a versé deux fois moins<br>et il finit devant."
+ },
+ {
+  "id": "10-donation",
+  "layout": "seuil",
+  "kick": "Transmettre",
+  "hook": "Donner sans<br>payer d'impôt",
+  "teaser": "par parent et par enfant",
+  "teaserValue": 100000,
+  "hypothese": "Abattement renouvelable",
+  "unite": "€",
+  "a": {
+   "label": "Tous les 15 ans",
+   "value": 100000
+  },
+  "detail": "soit 400 000 € pour deux enfants",
+  "lesson": "400 000 € sans droits<br>pour un couple. Anticipez."
+ },
+ {
+  "id": "11-perte",
+  "layout": "seuil",
+  "kick": "Votre vraie tolérance",
+  "hook": "60 % d'actions,<br>ça veut dire quoi ?",
+  "teaser": "en cas de krach",
+  "teaserValue": 27000,
+  "hypothese": "100 000 € · baisse de 45 % des actions",
+  "unite": "€",
+  "a": {
+   "label": "Perte temporaire",
+   "value": 27000
+  },
+  "detail": "sur un portefeuille de 100 000 €",
+  "lesson": "Si ce chiffre vous gêne,<br>baissez la voilure."
+ },
+ {
+  "id": "12-assurance-vie",
+  "layout": "seuil",
+  "kick": "Assurance-vie",
+  "hook": "Après 8 ans,<br>ce qui change",
+  "teaser": "de gains exonérés par an",
+  "teaserValue": 9200,
+  "hypothese": "Couple · abattement annuel",
+  "unite": "€",
+  "a": {
+   "label": "Abattement annuel",
+   "value": 9200
+  },
+  "detail": "4 600 € pour une personne seule",
+  "lesson": "Ouvrez-en une maintenant.<br>L'horloge tourne."
+ }
+]

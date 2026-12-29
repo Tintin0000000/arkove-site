@@ -70,6 +70,8 @@ cover = f"""<!DOCTYPE html>
     text-transform:uppercase;
   }}
   .bot .line {{ height:1px; background:#E5DFD2; margin-bottom:0.2in; }}
+  .bot .by {{ margin-top:0.22in; font-size:8.4pt; letter-spacing:0.26em;
+    text-transform:uppercase; color:#A4761F; font-weight:700; }}
 </style></head>
 <body><div class="cover">
   <div class="band"></div>
@@ -83,7 +85,9 @@ cover = f"""<!DOCTYPE html>
       <span class="chip">Débutant</span><span class="chip">Intermédiaire</span>
       <span class="chip">32 chapitres</span><span class="chip">Plan 90 jours</span>
     </div>
-    <div class="line"></div>
+    <div class="line">
+    <div class="by">Épargne Malin</div>
+  </div>
     Budget · Épargne · Investissement · PEA, assurance-vie, PER · Immobilier · Fiscalité · Transmission
   </div>
 </div></body></html>"""

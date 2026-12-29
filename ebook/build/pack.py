@@ -59,7 +59,7 @@ Tout le reste du guide depend du chiffre que vous allez obtenir.
 
 UNE QUESTION, UN PROBLEME DE FICHIER
 
-[VOTRE ADRESSE E-MAIL]
+epargnemalin.contact@gmail.com
 
 
 AVERTISSEMENT

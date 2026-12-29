@@ -106,7 +106,35 @@ Reprend le chapitre 1 de `content-court/` **sans le recopier** : il est extrait
 du fichier source à chaque build, donc jamais désynchronisé. L'adresse de la page
 de vente est à renseigner en bas de `build/assemble-extrait.py`.
 
+## Marque
+
+Le produit est signé **Épargne Malin**, contact
+`epargnemalin.contact@gmail.com`. La marque figure sur les couvertures, dans les
+métadonnées des PDF et de l'EPUB, dans le LISEZ-MOI du pack et en signature des
+e-mails.
+
+**Elle ne dispense pas des mentions légales.** Une vente en ligne en France
+exige le nom réel du vendeur et son SIRET : un nom de marque n'y suffit pas. Le
+bloc `[Éditeur : …]` de la page de vente attend ces informations.
+
 ## Vidéos TikTok
+
+```bash
+node video/build.js             # les 11 vidéos décrites dans video/scenes.json
+node video/build.js 02-frais    # une seule
+node video/build.js 02-frais --planche   # 6 images clés, pour vérifier sans encoder
+```
+
+`video/scenes.json` décrit chaque vidéo : accroche, hypothèse, une ou deux
+valeurs, règle finale. `video/scene.html` est le moteur — deux mises en page,
+`duel` (deux cartes et deux barres comparées) et `seuil` (un chiffre unique).
+Ajouter une vidéo, c'est ajouter un objet au fichier JSON, pas écrire du code.
+
+Format 1080 × 1920, 24 im/s, 20 s. La colonne de droite et le bas de l'image
+sont laissés libres : TikTok y superpose son interface.
+
+La première vidéo, `scene1.html`, reste une scène écrite à la main avec son
+graphique animé ; elle se rend avec `capture.js`.
 
 ```bash
 cd video

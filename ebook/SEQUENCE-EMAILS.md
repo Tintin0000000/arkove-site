@@ -7,9 +7,10 @@ de cause si le guide complet lui sert.
 Aucun faux avis, aucune fausse rareté, aucune date inventée. Ce qui est annoncé
 doit être vrai le jour de l'envoi.
 
-**À remplacer partout :** `[PRÉNOM]` si ton outil le gère, `[LIEN]` (page de
-vente), `[DATE]` (fin réelle du prix de lancement, la même que le compte à
-rebours de la page), `[TON NOM]`.
+**À remplacer :** `[LIEN]` (page de vente) et `[DATE]` (fin réelle du prix de
+lancement, la même que le compte à rebours de la page). `[PRÉNOM]` si ton outil
+le gère. La signature est déjà celle d'Épargne Malin, et l'adresse d'expéditeur
+à régler dans l'outil est epargnemalin.contact@gmail.com.
 
 ---
 
@@ -33,7 +34,7 @@ rebours de la page), `[TON NOM]`.
 >
 > Vous pouvez vous désinscrire en bas de chaque message, sans rancune.
 >
-> [TON NOM]
+> L'équipe Épargne Malin
 
 *Pourquoi ça marche : une seule action, un délai honnête, et on annonce le
 nombre exact d'e-mails. Les gens restent abonnés quand ils savent où ça s'arrête.*
@@ -64,7 +65,7 @@ nombre exact d'e-mails. Les gens restent abonnés quand ils savent où ça s'arr
 >
 > Si vous ne faites qu'une chose cette semaine, faites celle-là.
 >
-> [TON NOM]
+> L'équipe Épargne Malin
 >
 > PS — Avez-vous rempli le tableau de la page 4 ? Si oui, répondez-moi avec votre
 > solde mensuel. Je lis tout.
@@ -99,7 +100,7 @@ délivrabilité et donne de la matière pour les futurs avis.*
 > Commencez petit, mais commencez. Vous optimiserez après — c'est bien plus facile
 > dans cet ordre.
 >
-> [TON NOM]
+> L'équipe Épargne Malin
 
 *Pourquoi ça marche : l'objection est nommée franchement, et la réponse est un
 calcul, pas un encouragement. On reconnaît que 161 € est peu avant de montrer ce
@@ -135,7 +136,7 @@ que la durée en fait.*
 >
 > [LIEN]
 >
-> [TON NOM]
+> L'équipe Épargne Malin
 
 *Pourquoi ça marche : dire à qui le produit ne convient pas est le signal de
 sérieux le plus fort qui existe, et ça réduit les remboursements. La garantie est
@@ -164,7 +165,7 @@ réelle : honore-la sans discuter.*
 >
 > Merci de m'avoir lu jusqu'ici.
 >
-> [TON NOM]
+> L'équipe Épargne Malin
 
 *Pourquoi ça marche : la date est vraie, et on explique pourquoi il n'y a pas de
 rareté plutôt que d'en inventer une. Dire à quelqu'un de ne pas acheter, dans le

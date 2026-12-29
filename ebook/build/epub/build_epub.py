@@ -5,7 +5,7 @@ import pathlib, re, subprocess, sys, json
 HERE = pathlib.Path(__file__).resolve().parent
 ROOT = HERE.parent.parent
 
-AUTEUR = "À COMPLÉTER — votre nom"   # <<< une seule ligne à changer
+AUTEUR = "Épargne Malin"   # <<< une seule ligne à changer
 TITRE  = "Argent Maîtrisé"
 STITRE = "Du premier euro épargné au patrimoine qui travaille pour vous"
 
