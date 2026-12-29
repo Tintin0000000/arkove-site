@@ -9,6 +9,7 @@ Guide de finances personnelles (français), niveaux débutant et intermédiaire.
 | **Complète** (PDF long) | `content/` | `Argent-Maitrise-ebook.pdf` | 145 p., 25 330 mots |
 | **Web interactive** | `content/` | `web/argent-maitrise.html` | texte long + 5 simulateurs |
 | **Page de vente** | écrite à la main | `web/vente.html` | page autonome à déposer sur le domaine |
+| **Banc d'essai** | `build/web.css` + `build/web.js` | `web/simulateurs.html` | les 5 simulateurs sur une page |
 | **Classeur compagnon** | `classeur/build_classeur.py` | `classeur/Argent-Maitrise-classeur.xlsx` | 7 feuilles, 97 formules |
 | **EPUB Kindle** | `content-court/` via `build/epub/` | `Argent-Maitrise-kindle.epub` | pour Amazon KDP |
 | **Mobile** (vente TikTok) | `content-court/` | `Argent-Maitrise-mobile.pdf` | 94 p., format 4,5 × 8 po |
@@ -123,6 +124,20 @@ et 200 pixels à droite. La zone de contenu s'arrête avant.
 
 Les vidéos sont **muettes**. La voix et le visage sont à ajouter au montage :
 c'est ce qui convertit sur un compte finance.
+
+## Banc d'essai des simulateurs
+
+```bash
+python3 build/bancbuild.py
+```
+
+Rassemble les cinq simulateurs sur une page autonome, en réutilisant **la même
+feuille de style et le même script** que l'édition web : si un calcul change
+dans `build/web.js`, le banc le reflète au prochain build. Sert à vérifier les
+cinq calculateurs d'un coup, sans parcourir 32 chapitres.
+
+Dans le guide, ils sont aux chapitres 4 (précaution), 6 (intérêts composés et
+frais), 19 (part actions) et 26 (cash-flow locatif).
 
 ## Charte : or sur fonds chauds
 
