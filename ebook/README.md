@@ -5,14 +5,14 @@ Guide de finances personnelles (français), niveaux débutant et intermédiaire.
 
 | Édition | Source | Sortie | Volume |
 |---|---|---|---|
-| **Essentielle** (PDF vendu) | `content-court/` | `Argent-Maitrise-essentiel.pdf` | 66 p., 15 350 mots |
-| **Complète** (PDF long) | `content/` | `Argent-Maitrise-ebook.pdf` | 145 p., 25 330 mots |
+| **Essentielle** (PDF vendu) | `content-court/` | `Argent-Maitrise-essentiel.pdf` | 67 p., 15 900 mots |
+| **Complète** (PDF long) | `content/` | `Argent-Maitrise-ebook.pdf` | 148 p., 25 900 mots |
 | **Web interactive** | `content/` | `web/argent-maitrise.html` | texte long + 5 simulateurs |
 | **Page de vente** | écrite à la main | `web/vente.html` | page autonome à déposer sur le domaine |
 | **Banc d'essai** | `build/web.css` + `build/web.js` | `web/simulateurs.html` | les 5 simulateurs sur une page |
 | **Classeur compagnon** | `classeur/build_classeur.py` | `classeur/Argent-Maitrise-classeur.xlsx` | 7 feuilles, 97 formules |
 | **EPUB Kindle** | `content-court/` via `build/epub/` | `Argent-Maitrise-kindle.epub` | pour Amazon KDP |
-| **Mobile** (vente TikTok) | `content-court/` | `Argent-Maitrise-mobile.pdf` | 94 p., format 4,5 × 8 po |
+| **Mobile** (vente TikTok) | `content-court/` | `Argent-Maitrise-mobile.pdf` | 96 p., format 4,5 × 8 po |
 | **Extrait gratuit** | `content-court/` ch. 1 | `Argent-Maitrise-extrait.pdf` | 8 p., appât à e-mails |
 
 L'édition essentielle couvre les mêmes 32 chapitres, resserrés : développements
@@ -137,7 +137,7 @@ Le dossier `livraison/` est **ce que reçoit l'acheteur**, et rien d'autre :
 
 | Fichier | Ce que c'est |
 |---|---|
-| `1 - Guide ... (66 pages).pdf` | l'édition essentielle |
+| `1 - Guide ... (67 pages).pdf` | l'édition essentielle |
 | `2 - Guide - format telephone.pdf` | la même, en pages d'écran de téléphone |
 | `3 - Classeur de calcul.xlsx` | les 7 feuilles |
 | `4 - Version web interactive.html` | le texte long + les 5 simulateurs |

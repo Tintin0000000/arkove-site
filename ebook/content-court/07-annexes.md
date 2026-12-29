@@ -86,11 +86,69 @@ Les taux du livret A, du LDDS et du LEP sont révisés périodiquement selon une
 
 ### Transmission et immobilier
 
+**Abattements**
+
+| Lien de parenté | En donation | En succession |
+|---|---|---|
+| Parent → enfant | 100 000 € | 100 000 € |
+| Grand-parent → petit-enfant | 31 865 € | 1 594 € |
+| Arrière-grand-parent → arrière-petit-enfant | 5 310 € | 1 594 € |
+| Époux ou partenaire de PACS | 80 724 € | Succession exonérée |
+| Frère ou sœur | 15 932 € | 15 932 € |
+| Neveu ou nièce | 7 967 € | 7 967 € |
+| Personne handicapée | 159 325 €, cumulable avec l'abattement ci-dessus | Idem |
+
+Les abattements se renouvellent **tous les 15 ans**. S'y ajoute le **don familial
+de sommes d'argent** de 31 865 €, si le donateur a moins de 80 ans et le
+donataire est majeur.
+
+**Barème des droits en ligne directe**
+
+| Fraction taxable, après abattement | Taux |
+|---|---|
+| Jusqu'à 8 072 € | 5 % |
+| 8 072 à 12 109 € | 10 % |
+| 12 109 à 15 932 € | 15 % |
+| 15 932 à 552 324 € | 20 % |
+| 552 324 à 902 838 € | 30 % |
+| 902 838 à 1 805 677 € | 40 % |
+| Au-delà de 1 805 677 € | 45 % |
+
+**Les autres liens** ne suivent pas ce barème : frères et sœurs, 35 % jusqu'à
+24 430 € puis 45 % ; neveux, nièces et parents jusqu'au 4ᵉ degré, 55 % ;
+au-delà du 4ᵉ degré et entre non-parents, 60 %.
+
+**Valeur de l'usufruit selon l'âge**
+
+| Âge révolu de l'usufruitier | Usufruit | Nue-propriété |
+|---|---|---|
+| Moins de 21 ans | 90 % | 10 % |
+| Moins de 31 ans | 80 % | 20 % |
+| Moins de 41 ans | 70 % | 30 % |
+| Moins de 51 ans | 60 % | 40 % |
+| Moins de 61 ans | 50 % | 50 % |
+| Moins de 71 ans | 40 % | 60 % |
+| Moins de 81 ans | 30 % | 70 % |
+| Moins de 91 ans | 20 % | 80 % |
+| 91 ans et plus | 10 % | 90 % |
+
+C'est ce barème qui rend la donation avec réserve d'usufruit si efficace : à
+62 ans, vous donnez une nue-propriété taxée sur 60 % de la valeur du bien, et au
+décès le nu-propriétaire récupère la pleine propriété sans droit supplémentaire.
+
+**Délais**
+
+La **déclaration de succession** se dépose dans les **6 mois** suivant le décès.
+En sont dispensés les héritiers en ligne directe, le conjoint et le partenaire de
+PACS si l'actif brut est inférieur à 50 000 €, et les autres héritiers s'il est
+inférieur à 3 000 €. Une **donation** se déclare par le formulaire 2735 ou en
+ligne, même quand aucun droit n'est dû : c'est ce qui lui donne date certaine, et
+donc ce qui fait courir le délai de 15 ans.
+
+**Autres repères**
+
 | Élément | Valeur indiquée |
 |---|---|
-| Donation parent → enfant | 100 000 €, renouvelable tous les 15 ans |
-| Don familial de sommes d'argent | 31 865 €, sous conditions, cumulable |
-| Donation grand-parent → petit-enfant | 31 865 € |
 | Transmission d'entreprise (sous conditions) | Abattement de 75 % |
 | Seuil de l'IFI | 1 300 000 € de patrimoine immobilier net |
 | Frais d'acquisition, ancien / neuf | 7 à 8 % / 2 à 3 % |

@@ -265,6 +265,23 @@ Traiter le sujet à 55 ans ouvre des options qui n'existent plus à 80 ans.
 
 ### Les outils principaux
 
+### Ce dont vous pouvez disposer, et ce qui ne vous appartient plus
+
+Avant tout montage, une limite : la loi réserve une part de votre patrimoine à
+vos enfants, et à défaut à votre conjoint.
+
+| Héritiers réservataires | Réserve héréditaire | Quotité disponible |
+|---|---|---|
+| 1 enfant | 1/2 | 1/2 |
+| 2 enfants | 2/3 | 1/3 |
+| 3 enfants et plus | 3/4 | 1/4 |
+| Conjoint, en l'absence de descendant | 1/4 | 3/4 |
+
+La **réserve** revient obligatoirement à ces héritiers : vous ne pouvez pas en
+disposer. La **quotité disponible** est la part dont vous faites ce que vous
+voulez. Une libéralité qui déborde sur la réserve est réduite, et les plus
+récentes sont réduites les premières.
+
 **La donation en ligne directe.** Un abattement s'applique par parent et par enfant, renouvelable par période de quinze ans. Un couple avec deux enfants peut ainsi transmettre un montant significatif en franchise de droits, puis recommencer quinze ans plus tard. L'arithmétique est simple et l'effet, sur deux ou trois cycles, considérable.
 
 **Le don familial de sommes d'argent.** Un dispositif distinct et cumulable avec l'abattement précédent permet de donner une somme d'argent en franchise de droits, sous conditions d'âge du donateur et de majorité du bénéficiaire.

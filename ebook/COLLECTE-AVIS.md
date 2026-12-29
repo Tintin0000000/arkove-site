@@ -45,7 +45,7 @@ des gens qui liront.**
 
 > Salut [Prénom],
 >
-> J'ai écrit un guide de finances personnelles — 66 pages, de la première ligne
+> J'ai écrit un guide de finances personnelles — 67 pages, de la première ligne
 > de budget jusqu'à la transmission. Je te l'envoie gratuitement.
 >
 > Je te demande juste une chose en retour : un retour honnête. Ce qui t'a servi,
