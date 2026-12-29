@@ -4,7 +4,7 @@
 
 ## 7. Rendement et risque : ce que les mots cachent
 
-Un rendement annoncé est toujours brut. **Rendement net = brut − frais − fiscalité − inflation.** Un placement à 5 % brut avec 1,5 % de frais, 17,2 % de prélèvements sociaux et 2 % d'inflation délivre environ **0,9 % réel**. Le même actif à 0,2 % de frais dans un PEA mature délivre environ **2,2 % réel** — plus du double, pour un actif identique. L'emballage compte autant que le contenu.
+Un rendement annoncé est toujours brut. **Rendement net = brut − frais − fiscalité − inflation.** Un placement à 5 % brut avec 1,5 % de frais, 18,6 % de prélèvements sociaux et 2 % d'inflation délivre environ **0,8 % réel**. Le même actif à 0,2 % de frais dans un PEA mature délivre environ **1,9 % réel** — plus du double, pour un actif identique. L'emballage compte autant que le contenu.
 
 ### Les quatre visages du risque
 

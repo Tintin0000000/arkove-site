@@ -51,7 +51,7 @@ Avant de choisir une enveloppe, répondez à trois questions sur l'argent concer
 
 Le Plan d'Épargne en Actions est une enveloppe dédiée aux actions européennes. Son principe fiscal est remarquablement simple et avantageux : **tant que l'argent reste dans le plan, vous ne payez aucun impôt**, quels que soient vos achats, ventes et dividendes. Vous pouvez arbitrer librement pendant vingt ans sans déclencher une seule imposition.
 
-Après **5 ans** de détention du plan, les gains sortent **exonérés d'impôt sur le revenu**. Seuls les prélèvements sociaux (17,2 %) restent dus sur les gains retirés.
+Après **5 ans** de détention du plan, les gains sortent **exonérés d'impôt sur le revenu**. Seuls les prélèvements sociaux (18,6 %) restent dus sur les gains retirés.
 
 ### Les règles à connaître
 
@@ -235,7 +235,7 @@ Le CTO n'a **aucun avantage fiscal** et **aucune limite** : aucun plafond de ver
 
 ### La fiscalité
 
-Les gains sont imposés **au moment de la vente** (et les dividendes à leur versement), au prélèvement forfaitaire unique de **30 %** (12,8 % d'impôt + 17,2 % de prélèvements sociaux). Il est possible d'opter pour l'imposition au barème progressif, mais cette option est **globale** pour l'ensemble de vos revenus de capitaux de l'année : elle n'est avantageuse qu'avec un TMI faible, et mérite une simulation.
+Les gains sont imposés **au moment de la vente** (et les dividendes à leur versement), au prélèvement forfaitaire unique de **31,4 %** (12,8 % d'impôt + 18,6 % de prélèvements sociaux). Il est possible d'opter pour l'imposition au barème progressif, mais cette option est **globale** pour l'ensemble de vos revenus de capitaux de l'année : elle n'est avantageuse qu'avec un TMI faible, et mérite une simulation.
 
 Un mécanisme utile : les **moins-values sont imputables** sur les plus-values de même nature de l'année, et reportables pendant dix ans. Concrétiser une moins-value latente pour neutraliser une plus-value imposable est une pratique légitime, à condition d'avoir une raison patrimoniale réelle de céder la ligne.
 
@@ -349,7 +349,7 @@ Les SCPI permettent d'investir dans l'immobilier professionnel sans gestion, à 
 |---|---|---|---|---|
 | **Plafond** | 150 000 € | Aucun | Plafond de déduction annuel | Aucun |
 | **Disponibilité** | Oui (clôture avant 5 ans) | Oui, à tout moment | Bloqué jusqu'à la retraite | Totale |
-| **Fiscalité des gains** | Exonérés d'IR après 5 ans ; 17,2 % de PS | 30 % avant 8 ans ; abattement puis taux réduit après | Barème à la sortie sur les versements déduits | 30 % |
+| **Fiscalité des gains** | Exonérés d'IR après 5 ans ; 18,6 % de PS | 30 % avant 8 ans ; abattement puis taux réduit après | Barème à la sortie sur les versements déduits | 30 % |
 | **Avantage à l'entrée** | Aucun | Aucun | Déduction du revenu imposable | Aucun |
 | **Univers d'investissement** | Actions et ETF éligibles | Très large | Large | Total |
 | **Transmission** | Aucun avantage | Régime très favorable | Variable selon le contrat | Aucun avantage |

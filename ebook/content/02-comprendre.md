@@ -10,7 +10,7 @@ Un rendement annoncé est presque toujours brut. Entre l'affiche et votre compte
 
 **Rendement net = Rendement brut − frais − fiscalité − inflation**
 
-Un placement à 5 % brut, avec 1,5 % de frais, 17,2 % de prélèvements sociaux sur les gains et 2 % d'inflation, délivre un rendement réel proche de **0,9 %**. Le même placement à 5 % brut dans un PEA mature, avec 0,2 % de frais, délivre environ **2,2 % réel** — plus du double, pour un actif identique.
+Un placement à 5 % brut, avec 1,5 % de frais, 18,6 % de prélèvements sociaux sur les gains et 2 % d'inflation, délivre un rendement réel proche de **0,8 %**. Le même placement à 5 % brut dans un PEA mature, avec 0,2 % de frais, délivre environ **1,9 % réel** — plus du double, pour un actif identique.
 
 C'est pourquoi les Parties III et V de ce guide consacrent autant de place aux enveloppes et à la fiscalité qu'au choix des supports : à actif constant, l'emballage détermine une part considérable du résultat.
 

@@ -22,7 +22,7 @@ Trois questions avant d'ouvrir quoi que ce soit : **quand en aurai-je besoin ?**
 
 ## 12. Le PEA : le meilleur outil pour les actions
 
-Le principe fiscal est remarquablement simple : **tant que l'argent reste dans le plan, vous ne payez aucun impôt**, quels que soient vos achats, ventes et dividendes. Vous pouvez arbitrer pendant vingt ans sans déclencher une seule imposition. Après **5 ans**, les gains sortent **exonérés d'impôt sur le revenu** ; seuls les prélèvements sociaux de 17,2 % restent dus.
+Le principe fiscal est remarquablement simple : **tant que l'argent reste dans le plan, vous ne payez aucun impôt**, quels que soient vos achats, ventes et dividendes. Vous pouvez arbitrer pendant vingt ans sans déclencher une seule imposition. Après **5 ans**, les gains sortent **exonérés d'impôt sur le revenu** ; seuls les prélèvements sociaux de 18,6 % restent dus.
 
 | Caractéristique | Règle |
 |---|---|
@@ -97,7 +97,7 @@ Quatre erreurs classiques : ouvrir un PER avec un TMI de 11 % ; oublier l'imposi
 
 **Aucun avantage fiscal, aucune limite.** Accès à l'intégralité des marchés mondiaux : actions américaines en direct, obligations, ETF non éligibles au PEA, matières premières.
 
-Les gains sont imposés **au moment de la vente** au prélèvement forfaitaire unique de **30 %** (12,8 % + 17,2 %). L'option pour le barème progressif existe mais est **globale** pour l'ensemble de vos revenus de capitaux de l'année : intéressante seulement avec un TMI faible.
+Les gains sont imposés **au moment de la vente** au prélèvement forfaitaire unique de **31,4 %** (12,8 % + 18,6 %). L'option pour le barème progressif existe mais est **globale** pour l'ensemble de vos revenus de capitaux de l'année : intéressante seulement avec un TMI faible.
 
 Mécanisme utile : les **moins-values s'imputent** sur les plus-values de même nature et se reportent **dix ans**. Concrétiser une moins-value latente pour neutraliser une plus-value imposable est légitime, à condition d'avoir une vraie raison patrimoniale de céder la ligne.
 
@@ -151,7 +151,7 @@ Ne construisez aucun projet locatif sur un chiffre lu dans un guide, y compris c
 |---|---|---|---|---|
 | **Plafond** | 150 000 € | Aucun | Plafond annuel de déduction | Aucun |
 | **Disponibilité** | Oui (clôture avant 5 ans) | À tout moment | Bloqué jusqu'à la retraite | Totale |
-| **Fiscalité des gains** | Exonérés d'IR après 5 ans ; PS 17,2 % | 30 % avant 8 ans ; abattement puis taux réduit après | Barème à la sortie sur les versements déduits | 30 % |
+| **Fiscalité des gains** | Exonérés d'IR après 5 ans ; PS 18,6 % | 30 % avant 8 ans ; abattement puis taux réduit après | Barème à la sortie sur les versements déduits | 30 % |
 | **Avantage à l'entrée** | Aucun | Aucun | Déduction du revenu | Aucun |
 | **Univers** | Actions et ETF éligibles | Très large | Large | Total |
 | **Transmission** | Aucun avantage | Très favorable | Variable | Aucun avantage |

@@ -25,7 +25,7 @@
 **PEA** — Plan d'épargne en actions : exonéré d'impôt sur le revenu après 5 ans.
 **PER** — Plan d'épargne retraite : versements déductibles, capital bloqué jusqu'à la retraite sauf cas limités.
 **PFU (flat tax)** — Prélèvement forfaitaire unique de 30 % sur les revenus du capital.
-**Prélèvements sociaux** — 17,2 % sur les revenus du capital.
+**Prélèvements sociaux** — 18,6 % sur les revenus du capital depuis le 1ᵉʳ janvier 2026, contre 17,2 % auparavant — taux qui reste appliqué à l'assurance-vie.
 **Prévoyance** — Assurance couvrant incapacité, invalidité et décès.
 **Réplication synthétique** — Performance d'un indice obtenue par contrat d'échange plutôt qu'en détenant les titres.
 **Réserve héréditaire** — Part de la succession revenant obligatoirement aux héritiers protégés.
@@ -62,14 +62,28 @@ Les taux du livret A, du LDDS et du LEP sont révisés périodiquement selon une
 |---|---|---|---|---|---|
 | Plafond | 150 000 € | 225 000 € (cumul plafonné) | Aucun | Plafond annuel de déduction | Aucun |
 | Durée pour l'avantage | 5 ans | 5 ans | 8 ans | Retraite | — |
-| Gains | Exonérés d'IR après 5 ans ; PS 17,2 % | Idem | 30 % avant 8 ans ; abattement + taux réduit après | Barème à la sortie sur les versements déduits | 30 % |
+| Gains | Exonérés d'IR après 5 ans ; PS 18,6 % | Idem | 30 % avant 8 ans ; abattement + taux réduit après | Barème à la sortie sur les versements déduits | 30 % |
 
 ### Revenus du capital
 
+::: {.alerte}
+**Ce qui a changé au 1ᵉʳ janvier 2026.** La CSG sur les revenus du patrimoine est
+passée de 9,2 % à 10,6 %. Les prélèvements sociaux passent donc de 17,2 % à
+**18,6 %**, et la flat tax de 30 % à **31,4 %**. Les tableaux qui suivent
+appliquent ce nouveau taux aux plus-values mobilières, aux dividendes, aux
+intérêts et au PEA.
+
+Le champ exact du relèvement reste discuté pour l'assurance-vie, les revenus
+fonciers et les SCPI, que plusieurs sources maintiennent à 17,2 % — c'est le taux
+retenu ici pour l'assurance-vie. Le taux applicable est celui en vigueur **à la
+date du fait générateur**, c'est-à-dire du rachat ou de la cession :
+vérifiez-le pour votre support au jour de votre opération.
+:::
+
 | Élément | Valeur indiquée |
 |---|---|
-| PFU | 30 % (12,8 % IR + 17,2 % PS) |
-| Prélèvements sociaux seuls | 17,2 % |
+| PFU | 31,4 % (12,8 % IR + 18,6 % PS) |
+| Prélèvements sociaux seuls | 18,6 % |
 | Option au barème progressif | Possible, **globale** pour l'année |
 | Report des moins-values mobilières | 10 ans |
 
@@ -77,6 +91,7 @@ Les taux du livret A, du LDDS et du LEP sont révisés périodiquement selon une
 
 | Situation | Régime indiqué |
 |---|---|
+| Taux de PS retenu | 17,2 % — l'assurance-vie paraît hors du relèvement de 2026, à confirmer |
 | Rachat avant 8 ans | 12,8 % + 17,2 % sur la part de gains |
 | Abattement annuel après 8 ans | 4 600 € (seul) / 9 200 € (couple) |
 | Au-delà de l'abattement | 7,5 % + 17,2 % jusqu'à 150 000 € de primes ; 12,8 % + 17,2 % au-delà |
