@@ -136,6 +136,21 @@ sont laissés libres : TikTok y superpose son interface.
 La première vidéo, `scene1.html`, reste une scène écrite à la main avec son
 graphique animé ; elle se rend avec `capture.js`.
 
+**Les vidéos sont muettes**, et c'est voulu : une musique incrustée entre en
+conflit avec le son ajouté dans TikTok, et une piste protégée se fait couper.
+Le son s'ajoute au moment de publier — soit une voix enregistrée, soit un son
+de la bibliothèque TikTok, qui est licencié et aide à la distribution.
+
+```bash
+python3 build/voix.py
+```
+
+Produit `VOIX-VIDEOS.md` : le texte à dire sur chaque vidéo, découpé selon les
+créneaux d'animation de `scene.html`. Le script **vérifie que chaque réplique
+tient dans son créneau** à un débit de 2,6 mots par seconde, et échoue si une
+seule déborde. Les créneaux y sont recopiés des constantes d'animation : si la
+minuterie change dans `scene.html`, elle doit changer dans `voix.py`.
+
 ```bash
 cd video
 node capture.js <dossier-images>     # 648 images à 24 i/s sur 27 s
