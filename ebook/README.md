@@ -12,6 +12,7 @@ Guide de finances personnelles (français), niveaux débutant et intermédiaire.
 | **Classeur compagnon** | `classeur/build_classeur.py` | `classeur/Argent-Maitrise-classeur.xlsx` | 7 feuilles, 97 formules |
 | **EPUB Kindle** | `content-court/` via `build/epub/` | `Argent-Maitrise-kindle.epub` | pour Amazon KDP |
 | **Mobile** (vente TikTok) | `content-court/` | `Argent-Maitrise-mobile.pdf` | 94 p., format 4,5 × 8 po |
+| **Extrait gratuit** | `content-court/` ch. 1 | `Argent-Maitrise-extrait.pdf` | 8 p., appât à e-mails |
 
 L'édition essentielle couvre les mêmes 32 chapitres, resserrés : développements
 coupés, moins d'exemples, un encadré « L'essentiel » par partie au lieu d'un par
@@ -55,6 +56,7 @@ Conventions de balisage, en plus du Markdown standard :
 ## Édition Kindle
 
 ```bash
+python3 build/epub/extract_figs.py  # extrait les 5 figures du contenu
 node build/epub/render.js      # les 5 figures SVG -> PNG
 node build/epub/shotcover.js   # la couverture 1600x2560
 python3 build/epub/build_epub.py
@@ -92,6 +94,19 @@ dépasser en hauteur. Les deux listes doivent rester vides.
 Animations 9:16 rendues en HTML/Canvas, capturées image par image par Chromium,
 encodées en H.264 par ffmpeg. Aucune dépendance externe.
 
+## Extrait gratuit
+
+```bash
+python3 build/assemble-extrait.py
+node build/topdf-extrait.js
+```
+
+Reprend le chapitre 1 de `content-court/` **sans le recopier** : il est extrait
+du fichier source à chaque build, donc jamais désynchronisé. L'adresse de la page
+de vente est à renseigner en bas de `build/assemble-extrait.py`.
+
+## Vidéos TikTok
+
 ```bash
 cd video
 node capture.js <dossier-images>     # 648 images à 24 i/s sur 27 s
@@ -108,6 +123,19 @@ et 200 pixels à droite. La zone de contenu s'arrête avant.
 
 Les vidéos sont **muettes**. La voix et le visage sont à ajouter au montage :
 c'est ce qui convertit sur un compte finance.
+
+## Charte : or sur fonds chauds
+
+Accent `#A4761F`, encre `#1E1A14`, papier `#FBF8F1`. Sur fond sombre, l'accent
+passe à `#DFB15E` pour rester lisible.
+
+La charte vit dans quatre feuilles (`book.css`, `book-court.css`,
+`book-mobile.css`, `web.css`), dans les couvertures des trois `assemble*.py`,
+dans `classeur/build_classeur.py`, dans `build/epub/style.css` et
+`build/epub/cover.html`, dans `video/scene1.html`, et dans les figures SVG au
+sein du Markdown. **Un changement de couleur doit passer partout**, sinon les
+visuels du produit jurent avec la page de vente. `build/vers_or.py` garde la
+trace de la dernière bascule.
 
 ## Audit de cohérence
 

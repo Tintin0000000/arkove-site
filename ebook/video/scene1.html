@@ -1,7 +1,7 @@
 <!doctype html><html lang="fr"><head><meta charset="utf-8">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&display=swap">
 <style>
-  :root{--ink:#16202A;--green:#0E6B5C;--paper:#F7F8F6;--mute:#6B7A86;--soft:#9FC4BB;}
+  :root{--ink:#1E1A14;--green:#A4761F;--paper:#FBF8F1;--mute:#7D7466;--soft:#D8BD8A;}
   *{margin:0;padding:0;box-sizing:border-box;}
   body{width:1080px;height:1920px;background:var(--paper);color:var(--ink);
        font-family:"Bricolage Grotesque",sans-serif;overflow:hidden;position:relative;}
@@ -70,22 +70,22 @@ function chart(p, showGap){
     return end;
   };
   trace(10,30,'#B4CFC8',9);
-  trace(0,40,'#0E6B5C',11);
+  trace(0,40,'#A4761F',11);
   if(p>.98){
-    x.fillStyle='#0E6B5C'; x.beginPath(); x.arc(X(40),Y(A),11,0,7); x.fill();
+    x.fillStyle='#A4761F'; x.beginPath(); x.arc(X(40),Y(A),11,0,7); x.fill();
     x.fillStyle='#8FB3AB'; x.beginPath(); x.arc(X(40),Y(B),11,0,7); x.fill();
   }
   if(showGap>0){
     const xg=X(40)+22, y1=Y(A), y2=Y(B);
     x.globalAlpha=showGap;
-    x.strokeStyle='#0E6B5C'; x.lineWidth=4;
+    x.strokeStyle='#A4761F'; x.lineWidth=4;
     x.beginPath(); x.moveTo(xg,y1); x.lineTo(xg,y2); x.stroke();
     x.beginPath(); x.moveTo(xg-12,y1); x.lineTo(xg+12,y1); x.stroke();
     x.beginPath(); x.moveTo(xg-12,y2); x.lineTo(xg+12,y2); x.stroke();
     x.globalAlpha=1;
   }
   // axe des âges
-  x.fillStyle='#6B7A86'; x.font='500 26px "Bricolage Grotesque",sans-serif';
+  x.fillStyle='#7D7466'; x.font='500 26px "Bricolage Grotesque",sans-serif';
   [[0,'25 ans','left'],[20,'45 ans','center'],[40,'65 ans','right']].forEach(([y,l,a])=>{
     x.textAlign=a; x.fillText(l,X(y),700-6);
   });
@@ -105,7 +105,7 @@ window.render=function(t){
   const p=clamp(seg(t,5.2,8.5),0,1);
   E('v1').textContent=p>0?eur(fv(300,0.06,40*p)):'—';
   E('v2').textContent=p>0?eur(fv(300,0.06,30*p)):'—';
-  E('v1').style.color='#0E6B5C'; E('v2').style.color='#16202A';
+  E('v1').style.color='#A4761F'; E('v2').style.color='#1E1A14';
   chart(p, seg(t,14.5,1.2)*(1-seg(t,21.5,.5)));
   // 21,5 - 27 s : la règle et l'appel
   S('f',seg(t,21.8,.6));
