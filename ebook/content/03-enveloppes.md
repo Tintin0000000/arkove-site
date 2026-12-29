@@ -349,7 +349,7 @@ Les SCPI permettent d'investir dans l'immobilier professionnel sans gestion, à 
 |---|---|---|---|---|
 | **Plafond** | 150 000 € | Aucun | Plafond de déduction annuel | Aucun |
 | **Disponibilité** | Oui (clôture avant 5 ans) | Oui, à tout moment | Bloqué jusqu'à la retraite | Totale |
-| **Fiscalité des gains** | Exonérés d'IR après 5 ans ; 18,6 % de PS | 30 % avant 8 ans ; abattement puis taux réduit après | Barème à la sortie sur les versements déduits | 30 % |
+| **Fiscalité des gains** | Exonérés d'IR après 5 ans ; 18,6 % de PS | 30 % avant 8 ans ; abattement puis taux réduit après | Barème à la sortie sur les versements déduits | 31,4 % |
 | **Avantage à l'entrée** | Aucun | Aucun | Déduction du revenu imposable | Aucun |
 | **Univers d'investissement** | Actions et ETF éligibles | Très large | Large | Total |
 | **Transmission** | Aucun avantage | Régime très favorable | Variable selon le contrat | Aucun avantage |

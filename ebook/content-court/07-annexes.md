@@ -62,7 +62,7 @@ Les taux du livret A, du LDDS et du LEP sont révisés périodiquement selon une
 |---|---|---|---|---|---|
 | Plafond | 150 000 € | 225 000 € (cumul plafonné) | Aucun | Plafond annuel de déduction | Aucun |
 | Durée pour l'avantage | 5 ans | 5 ans | 8 ans | Retraite | — |
-| Gains | Exonérés d'IR après 5 ans ; PS 18,6 % | Idem | 30 % avant 8 ans ; abattement + taux réduit après | Barème à la sortie sur les versements déduits | 30 % |
+| Gains | Exonérés d'IR après 5 ans ; PS 18,6 % | Idem | 30 % avant 8 ans ; abattement + taux réduit après | Barème à la sortie sur les versements déduits | 31,4 % |
 
 ### Revenus du capital
 
@@ -77,7 +77,8 @@ Le champ exact du relèvement reste discuté pour l'assurance-vie, les revenus
 fonciers et les SCPI, que plusieurs sources maintiennent à 17,2 % — c'est le taux
 retenu ici pour l'assurance-vie. Le taux applicable est celui en vigueur **à la
 date du fait générateur**, c'est-à-dire du rachat ou de la cession :
-vérifiez-le pour votre support au jour de votre opération.
+vérifiez-le pour votre support au jour de votre opération, sur impots.gouv.fr
+ou service-public.fr.
 :::
 
 | Élément | Valeur indiquée |

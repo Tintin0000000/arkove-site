@@ -151,7 +151,7 @@ Ne construisez aucun projet locatif sur un chiffre lu dans un guide, y compris c
 |---|---|---|---|---|
 | **Plafond** | 150 000 € | Aucun | Plafond annuel de déduction | Aucun |
 | **Disponibilité** | Oui (clôture avant 5 ans) | À tout moment | Bloqué jusqu'à la retraite | Totale |
-| **Fiscalité des gains** | Exonérés d'IR après 5 ans ; PS 18,6 % | 30 % avant 8 ans ; abattement puis taux réduit après | Barème à la sortie sur les versements déduits | 30 % |
+| **Fiscalité des gains** | Exonérés d'IR après 5 ans ; PS 18,6 % | 30 % avant 8 ans ; abattement puis taux réduit après | Barème à la sortie sur les versements déduits | 31,4 % |
 | **Avantage à l'entrée** | Aucun | Aucun | Déduction du revenu | Aucun |
 | **Univers** | Actions et ETF éligibles | Très large | Large | Total |
 | **Transmission** | Aucun avantage | Très favorable | Variable | Aucun avantage |

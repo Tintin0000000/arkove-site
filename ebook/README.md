@@ -6,7 +6,7 @@ Guide de finances personnelles (français), niveaux débutant et intermédiaire.
 | Édition | Source | Sortie | Volume |
 |---|---|---|---|
 | **Essentielle** (PDF vendu) | `content-court/` | `Argent-Maitrise-essentiel.pdf` | 68 p., 16 200 mots |
-| **Complète** (PDF long) | `content/` | `Argent-Maitrise-ebook.pdf` | 148 p., 25 900 mots |
+| **Complète** (PDF long) | `content/` | `Argent-Maitrise-ebook.pdf` | 149 p., 26 200 mots |
 | **Web interactive** | `content/` | `web/argent-maitrise.html` | texte long + 5 simulateurs |
 | **Page de vente** | écrite à la main | `web/vente.html` | page autonome à déposer sur le domaine |
 | **Banc d'essai** | `build/web.css` + `build/web.js` | `web/simulateurs.html` | les 5 simulateurs sur une page |
@@ -128,10 +128,11 @@ c'est ce qui convertit sur un compte finance.
 ## Livraison au client
 
 ```bash
-rm -rf livraison && mkdir livraison
-# copier les 5 fichiers + LISEZ-MOI.txt, puis :
-cd livraison && zip -r ../Argent-Maitrise-pack.zip . && cd ..
+python3 build/pack.py
 ```
+
+Le nombre de pages et le LISEZ-MOI sont **dérivés du PDF construit**, jamais
+retapés : le dossier ne peut pas annoncer une pagination que le fichier dément.
 
 Le dossier `livraison/` est **ce que reçoit l'acheteur**, et rien d'autre :
 
@@ -181,6 +182,19 @@ dans `classeur/build_classeur.py`, dans `build/epub/style.css` et
 sein du Markdown. **Un changement de couleur doit passer partout**, sinon les
 visuels du produit jurent avec la page de vente. `build/vers_or.py` garde la
 trace de la dernière bascule.
+
+## Fiche de vérification réglementaire
+
+```bash
+python3 build/fiche_verif.py
+```
+
+Produit `VERIFICATION-ANNEXE-B.md` : les 47 valeurs réglementaires de l'annexe B,
+chacune avec sa valeur annoncée, la source officielle où la confronter et une
+case à cocher. Générée depuis le contenu réel, donc jamais en retard sur le livre.
+
+C'est le dernier risque sérieux du produit : un plafond périmé repéré par un
+acheteur, c'est un remboursement et un commentaire public.
 
 ## Audit de cohérence
 
